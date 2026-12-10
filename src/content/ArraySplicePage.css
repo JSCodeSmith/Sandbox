@@ -1,0 +1,236 @@
+/* =========================================================
+   Estilos específicos para ArraySplicePage
+   (Complementa ArrayPopPage.css / estilos base de sección)
+   ========================================================= */
+
+.splice-array {
+  gap: 12px;
+  min-height: 102px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding-top: 14px;
+}
+
+/* Marcador visual de punto de corte start */
+.sp-cut-badge {
+  position: absolute;
+  top: -13px;
+  left: -6px;
+  background: #1d4ed8;
+  color: #dbeafe;
+  border: 1px solid rgba(96, 165, 250, 0.7);
+  font-size: 9px;
+  font-weight: 700;
+  font-family: monospace;
+  padding: 1px 6px;
+  border-radius: 6px;
+  white-space: nowrap;
+  z-index: 3;
+}
+
+/* Celda marcada para eliminación (rojo/rosa) */
+.sim-cell.sp-delete {
+  border-color: rgba(244, 63, 94, 0.75);
+  background: rgba(244, 63, 94, 0.12);
+  box-shadow: 0 0 16px rgba(244, 63, 94, 0.16);
+}
+
+.sp-del-tag {
+  position: absolute;
+  top: -11px;
+  right: -4px;
+  background: #881337;
+  color: #fecdd3;
+  border: 1px solid rgba(251, 113, 133, 0.6);
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  white-space: nowrap;
+  z-index: 2;
+}
+
+/* Celda recién insertada (verde) */
+.sim-cell.sp-inserted {
+  border-color: rgba(74, 222, 128, 0.75);
+  background: rgba(74, 222, 128, 0.1);
+  box-shadow: 0 0 18px rgba(74, 222, 128, 0.16);
+}
+
+.sp-ins-tag {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #14532d;
+  color: #86efac;
+  border: 1px solid rgba(74, 222, 128, 0.55);
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* Celda desplazada tras splice */
+.sim-cell.sp-shifted {
+  border-color: rgba(251, 191, 36, 0.55);
+  background: rgba(251, 191, 36, 0.06);
+}
+
+.sp-move-tag {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #27272a;
+  color: #fde047;
+  border: 1px solid rgba(250, 204, 21, 0.45);
+  font-size: 9px;
+  font-family: monospace;
+  padding: 1px 6px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* Controles numéricos de start y deleteCount */
+.sp-params-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.sp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+
+.sp-field label {
+  font-size: 11px;
+  font-family: monospace;
+  color: #a1a1aa;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sp-field-hint {
+  font-size: 10px;
+  color: #60a5fa;
+}
+
+.sp-num-input {
+  width: 100%;
+  background: #141416;
+  border: 1px solid #3f3f46;
+  color: #ffffff;
+  border-radius: 7px;
+  padding: 6px 8px;
+  font-family: monospace;
+  font-size: 13px;
+}
+
+.sp-num-input:focus {
+  outline: none;
+  border-color: #4a9eff;
+}
+
+.sp-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.sp-preset-label {
+  font-size: 12px;
+  color: #a1a1aa;
+}
+
+.sp-preset-btn {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #e4e4e7;
+  font-size: 11px;
+  font-family: monospace;
+  padding: 4px 9px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sp-preset-btn:hover:not(:disabled) {
+  background: rgba(74, 158, 255, 0.15);
+  border-color: rgba(74, 158, 255, 0.5);
+  color: #ffffff;
+}
+
+.sp-preset-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Badges de estado */
+.state-badge.sp-splicing {
+  color: #fda4af;
+}
+
+.state-badge.sp-mutated {
+  color: #4ade80;
+}
+
+.state-badge.sp-idle {
+  color: #a1a1aa;
+}
+
+/* Celdas en diagrama de mutación */
+.mut-cell.sp-mut-del {
+  border-color: rgba(244, 63, 94, 0.75);
+  background: rgba(244, 63, 94, 0.14);
+}
+
+.mut-cell.sp-mut-new {
+  border-color: rgba(74, 222, 128, 0.75);
+  background: rgba(74, 222, 128, 0.12);
+}
+
+.mut-cell.sp-mut-shift {
+  border-color: rgba(251, 191, 36, 0.55);
+}
+
+.sp-mut-badge-del {
+  margin-top: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #fda4af;
+  background: rgba(244, 63, 94, 0.18);
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+
+.sp-mut-badge-new {
+  margin-top: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #4ade80;
+  background: rgba(74, 222, 128, 0.16);
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+
+.sp-mut-badge-was {
+  margin-top: 4px;
+  font-size: 10px;
+  font-family: monospace;
+  color: #fbbf24;
+  background: rgba(251, 191, 36, 0.14);
+  padding: 1px 6px;
+  border-radius: 6px;
+}

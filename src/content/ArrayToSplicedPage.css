@@ -1,0 +1,253 @@
+/* =========================================================
+   Estilos específicos para ArrayToSplicedPage
+   (Complementa ArrayPopPage.css / estilos base de sección)
+   ========================================================= */
+
+.ts-dual-arrays {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ts-row-box {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.ts-row-box.result {
+  border-color: rgba(74, 222, 128, 0.25);
+  background: rgba(74, 222, 128, 0.03);
+}
+
+.ts-array {
+  gap: 11px;
+  min-height: 94px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding-top: 14px;
+}
+
+/* Marcador del punto de corte start */
+.ts-cut-badge {
+  position: absolute;
+  top: -13px;
+  left: -6px;
+  background: #1d4ed8;
+  color: #dbeafe;
+  border: 1px solid rgba(96, 165, 250, 0.7);
+  font-size: 9px;
+  font-weight: 700;
+  font-family: monospace;
+  padding: 1px 6px;
+  border-radius: 6px;
+  white-space: nowrap;
+  z-index: 3;
+}
+
+/* Celda omitida/reemplazada en el arreglo original */
+.sim-cell.ts-skipped {
+  border-color: rgba(244, 63, 94, 0.75);
+  background: rgba(244, 63, 94, 0.12);
+}
+
+.ts-skip-tag {
+  position: absolute;
+  top: -11px;
+  right: -4px;
+  background: #881337;
+  color: #fecdd3;
+  border: 1px solid rgba(251, 113, 133, 0.6);
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  white-space: nowrap;
+  z-index: 2;
+}
+
+/* Celda nueva insertada en el arreglo retornado */
+.sim-cell.ts-inserted {
+  border-color: rgba(74, 222, 128, 0.75);
+  background: rgba(74, 222, 128, 0.11);
+  box-shadow: 0 0 16px rgba(74, 222, 128, 0.15);
+}
+
+.ts-ins-tag {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #14532d;
+  color: #86efac;
+  border: 1px solid rgba(74, 222, 128, 0.55);
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* Celda copiada del original con índice desplazado */
+.sim-cell.ts-shifted {
+  border-color: rgba(251, 191, 36, 0.55);
+  background: rgba(251, 191, 36, 0.06);
+}
+
+.ts-move-tag {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #27272a;
+  color: #fde047;
+  border: 1px solid rgba(250, 204, 21, 0.45);
+  font-size: 9px;
+  font-family: monospace;
+  padding: 1px 6px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* Controles de parámetros */
+.ts-params-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.ts-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+
+.ts-field label {
+  font-size: 11px;
+  font-family: monospace;
+  color: #a1a1aa;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ts-field-hint {
+  font-size: 10px;
+  color: #60a5fa;
+}
+
+.ts-num-input {
+  width: 100%;
+  background: #141416;
+  border: 1px solid #3f3f46;
+  color: #ffffff;
+  border-radius: 7px;
+  padding: 6px 8px;
+  font-family: monospace;
+  font-size: 13px;
+}
+
+.ts-num-input:focus {
+  outline: none;
+  border-color: #4a9eff;
+}
+
+.ts-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.ts-preset-label {
+  font-size: 12px;
+  color: #a1a1aa;
+}
+
+.ts-preset-btn {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #e4e4e7;
+  font-size: 11px;
+  font-family: monospace;
+  padding: 4px 9px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ts-preset-btn:hover:not(:disabled) {
+  background: rgba(74, 158, 255, 0.15);
+  border-color: rgba(74, 158, 255, 0.5);
+  color: #ffffff;
+}
+
+.ts-preset-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Badges de estado */
+.state-badge.ts-computing {
+  color: #93c5fd;
+}
+
+.state-badge.ts-ready {
+  color: #4ade80;
+}
+
+.state-badge.ts-idle {
+  color: #a1a1aa;
+}
+
+/* Etiquetas en diagrama de mutación */
+.ts-mut-badge-skip {
+  margin-top: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #fda4af;
+  background: rgba(244, 63, 94, 0.18);
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+
+.ts-mut-badge-new {
+  margin-top: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #4ade80;
+  background: rgba(74, 222, 128, 0.16);
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+
+.ts-mut-badge-was {
+  margin-top: 4px;
+  font-size: 10px;
+  font-family: monospace;
+  color: #fbbf24;
+  background: rgba(251, 191, 36, 0.14);
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+
+.mut-cell.ts-mut-skip {
+  border-color: rgba(244, 63, 94, 0.75);
+  background: rgba(244, 63, 94, 0.14);
+}
+
+.mut-cell.ts-mut-new {
+  border-color: rgba(74, 222, 128, 0.75);
+  background: rgba(74, 222, 128, 0.12);
+}
+
+.mut-cell.ts-mut-shift {
+  border-color: rgba(251, 191, 36, 0.55);
+}

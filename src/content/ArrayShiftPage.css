@@ -1,0 +1,58 @@
+/* Estilos propios de la página shift() (prefijo sh-) */
+
+/* Etiqueta de desplazamiento sobre las celdas restantes */
+.sh-move-tag {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  padding: 1px 6px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-hover);
+  color: var(--muted);
+  font-family: ui-monospace, monospace;
+  transition: all 0.3s;
+}
+.sh-move-tag.live {
+  background: #4a9eff;
+  border-color: #4a9eff;
+  color: #fff;
+  animation: sh-blink 0.7s ease infinite;
+}
+.sim-cell.sh-sliding {
+  border-color: #4a9eff;
+  box-shadow: 0 0 0 2px rgba(74, 158, 255, 0.25);
+}
+.sim-cell {
+  position: relative;
+}
+
+/* Etiqueta "antes [n]" en el diagrama de mutación */
+.sh-was {
+  position: absolute;
+  bottom: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 8px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 10px;
+  background: #4a9eff;
+  color: #fff;
+}
+
+@keyframes sh-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}

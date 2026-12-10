@@ -1,0 +1,167 @@
+/* =========================================================
+   Estilos específicos para ArraySortPage
+   (Complementa ArrayPopPage.css / estilos base de sección)
+   ========================================================= */
+
+.sort-array {
+  gap: 12px;
+  min-height: 102px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding-top: 14px;
+}
+
+/* Celda que cambió de índice al ordenarse */
+.sim-cell.so-moved {
+  border-color: rgba(74, 222, 128, 0.7);
+  background: rgba(74, 222, 128, 0.09);
+  box-shadow: 0 0 16px rgba(74, 222, 128, 0.14);
+}
+
+/* Celda que mantuvo su índice */
+.sim-cell.so-stayed {
+  border-color: rgba(96, 165, 250, 0.45);
+  background: rgba(96, 165, 250, 0.05);
+}
+
+/* Celda undefined enviada al final */
+.sim-cell.so-undef {
+  border-color: rgba(244, 63, 94, 0.65);
+  background: rgba(244, 63, 94, 0.1);
+}
+
+.so-pos-tag {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #14532d;
+  color: #86efac;
+  border: 1px solid rgba(74, 222, 128, 0.55);
+  font-size: 9px;
+  font-family: monospace;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  white-space: nowrap;
+  z-index: 2;
+}
+
+.so-pos-tag.same {
+  background: #1e3a8a;
+  color: #bfdbfe;
+  border-color: rgba(96, 165, 250, 0.55);
+}
+
+.so-pos-tag.undef {
+  background: #881337;
+  color: #fecdd3;
+  border-color: rgba(251, 113, 133, 0.6);
+}
+
+/* Etiqueta inferior con clave UTF-16 cuando se usa sin compareFn */
+.so-utf-sub {
+  margin-top: 3px;
+  font-size: 10px;
+  font-family: monospace;
+  color: #fbbf24;
+  background: rgba(251, 191, 36, 0.12);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+/* Selector de datasets y modos de ordenamiento */
+.so-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.so-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.so-row-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #a1a1aa;
+  min-width: 76px;
+}
+
+.so-pill-btn {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #e4e4e7;
+  font-size: 11px;
+  font-family: monospace;
+  padding: 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.so-pill-btn:hover:not(:disabled) {
+  background: rgba(74, 158, 255, 0.14);
+  border-color: rgba(74, 158, 255, 0.45);
+  color: #ffffff;
+}
+
+.so-pill-btn.active {
+  background: rgba(74, 222, 128, 0.16);
+  border-color: rgba(74, 222, 128, 0.65);
+  color: #86efac;
+  font-weight: 700;
+}
+
+.so-pill-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Badges de estado */
+.state-badge.so-sorting {
+  color: #fde047;
+}
+
+.state-badge.so-sorted {
+  color: #4ade80;
+}
+
+.state-badge.so-idle {
+  color: #a1a1aa;
+}
+
+/* Etiquetas en diagrama de mutación */
+.mut-cell.so-mut-moved {
+  border-color: rgba(74, 222, 128, 0.7);
+  background: rgba(74, 222, 128, 0.1);
+}
+
+.mut-cell.so-mut-undef {
+  border-color: rgba(244, 63, 94, 0.65);
+  background: rgba(244, 63, 94, 0.1);
+}
+
+.so-mut-badge-was {
+  margin-top: 4px;
+  font-size: 10px;
+  font-family: monospace;
+  color: #4ade80;
+  background: rgba(74, 222, 128, 0.14);
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+
+.so-mut-badge-undef {
+  margin-top: 4px;
+  font-size: 10px;
+  font-family: monospace;
+  color: #fda4af;
+  background: rgba(244, 63, 94, 0.18);
+  padding: 1px 6px;
+  border-radius: 6px;
+}

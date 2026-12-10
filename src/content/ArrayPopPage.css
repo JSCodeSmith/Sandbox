@@ -1,0 +1,306 @@
+/* ══════════════════════════════════════════════
+   Página pop() — estilos propios (prefijo pop-)
+   Reutiliza las variables y clases de App.css
+   ══════════════════════════════════════════════ */
+
+/* ---------- Simulador: candidato a salir ---------- */
+.pop-array {
+  padding-top: 22px;
+}
+.sim-cell.pop-candidate {
+  position: relative;
+  border-color: #fbbf24;
+  box-shadow:
+    0 0 0 2px rgba(251, 191, 36, 0.22),
+    0 0 18px rgba(251, 191, 36, 0.12);
+}
+.sim-cell.pop-leaving {
+  border-color: #f87171;
+  box-shadow:
+    0 0 0 2px rgba(248, 113, 113, 0.35),
+    0 0 26px rgba(248, 113, 113, 0.3);
+}
+.pop-candidate-tag {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 1px 7px;
+  border-radius: 10px;
+  background: #fbbf24;
+  color: #0a0a0a;
+}
+.pop-empty-note {
+  align-self: center;
+  color: var(--muted);
+  font-style: italic;
+  font-family: ui-monospace, monospace;
+  font-size: 13px;
+  padding: 4px 8px;
+}
+.pop-candidate-line {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--text-soft);
+  line-height: 1.5;
+}
+.pop-candidate-line code {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 12px;
+  background: var(--surface-2);
+  padding: 1px 6px;
+  border-radius: 4px;
+  color: #fbbf24;
+}
+.pop-candidate-line strong {
+  color: #fff;
+}
+
+/* ---------- Contenedor de valor de retorno ---------- */
+.pop-return {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  background: var(--bg);
+  border: 1px dashed var(--border-hover);
+  border-radius: 10px;
+  transition:
+    border-color 0.3s,
+    background 0.3s;
+}
+.pop-return.has {
+  border: 1px solid rgba(74, 222, 128, 0.5);
+  background: rgba(74, 222, 128, 0.05);
+}
+.pop-return.is-empty {
+  border-color: rgba(248, 113, 113, 0.6);
+  background: rgba(248, 113, 113, 0.06);
+}
+.pop-return-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.pop-return-value {
+  min-width: 70px;
+  text-align: center;
+  padding: 6px 16px;
+  font-size: 22px;
+  font-weight: 800;
+  font-family: ui-monospace, monospace;
+  color: #4ade80;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.pop-return.is-empty .pop-return-value {
+  color: #f87171;
+}
+.pop-return-type {
+  font-size: 11px;
+  color: var(--muted);
+  font-family: ui-monospace, monospace;
+}
+.pop-refill {
+  margin-top: 10px;
+}
+
+/* ---------- Estado ---------- */
+.state-badge.pop-idle {
+  color: var(--muted);
+  font-size: 13px;
+}
+.state-badge.pop-extracting {
+  color: #fbbf24;
+  font-size: 13px;
+}
+.state-badge.pop-mutated {
+  color: #4ade80;
+  font-size: 13px;
+}
+.state-badge.pop-empty {
+  color: #f87171;
+  font-size: 13px;
+}
+
+/* ---------- Diagrama de secuencia ---------- */
+.vflow-interact.skipped {
+  opacity: 0.22;
+}
+.pop-toggle {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg);
+}
+.pop-toggle button {
+  padding: 10px 14px;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.pop-toggle button + button {
+  border-left: 1px solid var(--border);
+}
+.pop-toggle button.on {
+  background: rgba(74, 158, 255, 0.15);
+  color: #fff;
+}
+.pop-toggle button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.sim-btn-primary:disabled,
+.sim-btn-ghost:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ---------- Diagrama de mutación ---------- */
+.pop-mut-candidate {
+  border-color: #fbbf24;
+}
+.pop-extracted {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px dashed var(--border-hover);
+  border-radius: 8px;
+  transition: all 0.3s;
+}
+.pop-extracted.show {
+  border: 1px solid rgba(74, 222, 128, 0.5);
+  background: rgba(74, 222, 128, 0.06);
+}
+.pop-extracted-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.pop-extracted-value {
+  font-size: 20px;
+  font-weight: 800;
+  color: #4ade80;
+  font-family: ui-monospace, monospace;
+}
+
+/* ---------- Mapa conceptual ---------- */
+.pop-concept {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.pop-concept-flow {
+  height: 460px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg);
+}
+.concept-selected-badge {
+  font-size: 10px;
+  color: #4a9eff;
+  font-weight: 700;
+  margin-top: 2px;
+}
+.pop-detail {
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.pop-detail-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+.pop-detail-emoji {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.pop-detail-title {
+  margin: 0;
+  font-size: 18px;
+  font-family: ui-monospace, monospace;
+  color: #fff;
+}
+.pop-detail-sub {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.pop-detail-role {
+  margin: 0 0 6px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+.pop-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.pop-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.pop-meta-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.pop-meta-value {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  font-family: ui-monospace, monospace;
+}
+.pop-detail-hint {
+  margin: 14px 0 0;
+  font-size: 12px;
+  color: var(--muted-2);
+}
+
+/* ---------- Reutilizados de la página push (por si no están globales) ---------- */
+.muted {
+  color: var(--muted);
+}
+.push-section-body p.muted {
+  color: var(--muted);
+}
