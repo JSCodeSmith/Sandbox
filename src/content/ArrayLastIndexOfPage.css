@@ -1,0 +1,537 @@
+/* ══════════════════════════════════════════════
+   Página lastIndexOf() — estilos propios (prefijo lio-)
+   Reutiliza las variables y clases de App.css
+   ══════════════════════════════════════════════ */
+
+/* ---------- Subbloques internos ---------- */
+:root {
+  --bg: #191919;
+  --surface: #202020;
+  --surface-hover: #252525;
+  --surface-2: #2a2a2a;
+  --border: #2f2f2f;
+  --border-hover: #3d3d3d;
+  --text: #ffffff;
+  --text-soft: #e8e8e8;
+  --muted: #b4b4b4;
+  --muted-2: #8a8a8a;
+  --accent: #4a9eff;
+}
+
+.lio-subblock {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.lio-subtitle {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* ---------- Lista de parámetros ---------- */
+.lio-param-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--text-soft);
+  line-height: 1.55;
+}
+.lio-param-list ul {
+  margin-top: 6px;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* ---------- Simulador: presets y entradas ---------- */
+.lio-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.lio-presets-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.lio-preset-btn {
+  padding: 5px 10px;
+  font-size: 12px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  background: var(--bg);
+  color: var(--text-soft);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.lio-preset-btn:hover {
+  border-color: var(--border-hover);
+  color: #fff;
+}
+.lio-preset-btn.active {
+  background: rgba(74, 158, 255, 0.15);
+  border-color: #4a9eff;
+  color: #fff;
+  font-weight: 700;
+}
+
+.lio-expr-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 8px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+.lio-expr-prefix {
+  font-size: 12px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  color: #a78bfa;
+  font-weight: 600;
+}
+.lio-search-input {
+  flex: 1;
+  min-width: 140px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 13px;
+}
+.lio-from-input {
+  width: 90px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 13px;
+}
+.lio-expr-hint {
+  margin-bottom: 10px;
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.lio-expr-hint code {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 11px;
+  background: var(--surface-2);
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: var(--text-soft);
+}
+.lio-expr-error {
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: #f87171;
+}
+
+/* ---------- Celdas numeradas del arreglo ---------- */
+.lio-array {
+  padding-top: 24px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.sim-cell.lio-cell {
+  position: relative;
+  min-width: 78px;
+  padding: 10px 12px;
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s,
+    opacity 0.25s,
+    background 0.25s;
+}
+.lio-idx-pill {
+  font-weight: 800;
+  color: #4a9eff;
+}
+.lio-idx-pill.win {
+  color: #4ade80;
+  font-size: 12px;
+}
+.lio-cell-val {
+  font-size: 13.5px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+}
+.lio-cell-type {
+  display: block;
+  margin-top: 2px;
+  font-size: 9.5px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  color: var(--muted);
+  text-align: center;
+}
+.sim-cell.lio-start {
+  border-color: rgba(74, 158, 255, 0.7);
+  border-style: dashed;
+}
+.sim-cell.lio-excluded {
+  opacity: 0.35;
+  border-style: dotted;
+}
+.sim-cell.lio-evaluating {
+  border-color: #4a9eff;
+  box-shadow: 0 0 0 2px rgba(74, 158, 255, 0.3);
+}
+.sim-cell.lio-falsy {
+  border-color: rgba(248, 113, 113, 0.55);
+  background: rgba(248, 113, 113, 0.06);
+}
+.sim-cell.lio-match {
+  border-color: #4ade80;
+  background: rgba(74, 222, 128, 0.12);
+  box-shadow:
+    0 0 0 2px rgba(74, 222, 128, 0.32),
+    0 0 20px rgba(74, 222, 128, 0.18);
+}
+.sim-cell.lio-skipped {
+  opacity: 0.3;
+  border-style: dashed;
+}
+
+.lio-cell-badge {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 1px 7px;
+  border-radius: 10px;
+}
+.lio-cell-badge.start {
+  background: #4a9eff;
+  color: #06101c;
+}
+.lio-cell-badge.match {
+  background: #4ade80;
+  color: #08120b;
+}
+.lio-cell-badge.falsy {
+  background: #f87171;
+  color: #140707;
+}
+.lio-cell-badge.excluded,
+.lio-cell-badge.skipped {
+  background: var(--surface-2);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.lio-trace-line {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--text-soft);
+  line-height: 1.5;
+}
+.lio-trace-line code {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 12px;
+  background: var(--surface-2);
+  padding: 1px 6px;
+  border-radius: 4px;
+  color: #4a9eff;
+}
+.lio-txt-truthy {
+  color: #4ade80;
+}
+.lio-txt-falsy {
+  color: #f87171;
+}
+.lio-txt-miss {
+  color: #f87171;
+}
+
+/* ---------- Bloque de retorno (índice >= 0 o -1 en rojo/ámbar) ---------- */
+.lio-return {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  background: var(--bg);
+  border: 1px dashed var(--border-hover);
+  border-radius: 10px;
+  transition:
+    border-color 0.3s,
+    background 0.3s;
+}
+.lio-return.has {
+  border: 1px solid rgba(74, 222, 128, 0.55);
+  background: rgba(74, 222, 128, 0.06);
+}
+.lio-return.is-miss {
+  border: 1px solid rgba(248, 113, 113, 0.65);
+  background: linear-gradient(
+    135deg,
+    rgba(248, 113, 113, 0.08),
+    rgba(251, 191, 36, 0.06)
+  );
+}
+.lio-return-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.lio-return-value {
+  min-width: 84px;
+  text-align: center;
+  padding: 6px 18px;
+  font-size: 22px;
+  font-weight: 800;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  color: #4ade80;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.lio-return.is-miss .lio-return-value {
+  color: #f87171;
+  border-color: rgba(248, 113, 113, 0.45);
+}
+.lio-return-type {
+  font-size: 11px;
+  color: var(--muted);
+  font-family: ui-monospace, monospace;
+  text-align: center;
+}
+.lio-return.is-miss .lio-return-type {
+  color: #fbbf24;
+}
+
+/* ---------- Badges de estado ---------- */
+.state-badge.lio-st-idle {
+  color: var(--muted);
+  font-size: 13px;
+}
+.state-badge.lio-st-running,
+.state-badge.lio-st-stepping {
+  color: #fbbf24;
+  font-size: 13px;
+}
+.state-badge.lio-st-found {
+  color: #4ade80;
+  font-size: 13px;
+}
+.state-badge.lio-st-not_found {
+  color: #f87171;
+  font-size: 13px;
+}
+
+/* ---------- Diagrama de secuencia + búsqueda ---------- */
+.vflow-interact.skipped {
+  opacity: 0.22;
+}
+.lio-toggle {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg);
+}
+.lio-toggle button {
+  padding: 9px 12px;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.lio-toggle button + button {
+  border-left: 1px solid var(--border);
+}
+.lio-toggle button.on {
+  background: rgba(74, 158, 255, 0.15);
+  color: #fff;
+}
+.lio-toggle button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.lio-search-strip {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.lio-search-strip-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.lio-search-cells {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.lio-mini-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 4px;
+  border-radius: 7px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-family: ui-monospace, monospace;
+}
+.lio-mini-cell.falsy {
+  border-color: rgba(248, 113, 113, 0.5);
+  background: rgba(248, 113, 113, 0.07);
+}
+.lio-mini-cell.match {
+  border-color: #4ade80;
+  background: rgba(74, 222, 128, 0.12);
+}
+.lio-mini-cell.excluded {
+  opacity: 0.35;
+  border-style: dotted;
+}
+.lio-mini-idx {
+  font-size: 10px;
+  color: #4a9eff;
+  font-weight: 700;
+}
+.lio-mini-val {
+  font-size: 13px;
+  font-weight: 800;
+  color: #fff;
+}
+.lio-mini-tag {
+  font-size: 9.5px;
+  color: var(--text-soft);
+}
+.lio-mini-cell.match .lio-mini-tag {
+  color: #4ade80;
+  font-weight: 700;
+}
+.lio-mini-cell.falsy .lio-mini-tag {
+  color: #f87171;
+}
+
+/* ---------- Mapa conceptual interactivo ---------- */
+.lio-concept {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.lio-concept-flow {
+  height: 460px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg);
+}
+.lio-detail {
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.lio-detail-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+.lio-detail-emoji {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.lio-detail-title {
+  margin: 0;
+  font-size: 18px;
+  font-family: ui-monospace, monospace;
+  color: #fff;
+}
+.lio-detail-sub {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.lio-detail-role {
+  margin: 0 0 6px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+.lio-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.lio-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.lio-meta-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.lio-meta-value {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  font-family: ui-monospace, monospace;
+}
+.lio-detail-hint {
+  margin: 14px 0 0;
+  font-size: 12px;
+  color: var(--muted-2);
+}
+
+.sim-btn-primary:disabled,
+.sim-btn-ghost:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ---------- Extras de lastIndexOf: celdas no consideradas ---------- */
+.sim-cell.lio-excluded {
+  opacity: 0.35;
+  border-style: dotted;
+}
+.lio-mini-cell.skipped {
+  opacity: 0.35;
+  border-style: dashed;
+}

@@ -1,0 +1,475 @@
+/* ══════════════════════════════════════════════
+   Página findLast() — estilos propios (prefijo flast-)
+   Reutiliza las variables y clases de App.css
+   ══════════════════════════════════════════════ */
+
+/* ---------- Subbloques internos ---------- */
+:root {
+  --bg: #191919;
+  --surface: #202020;
+  --surface-hover: #252525;
+  --surface-2: #2a2a2a;
+  --border: #2f2f2f;
+  --border-hover: #3d3d3d;
+  --text: #ffffff;
+  --text-soft: #e8e8e8;
+  --muted: #b4b4b4;
+  --muted-2: #8a8a8a;
+  --accent: #4a9eff;
+}
+
+.flast-subblock {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.flast-subtitle {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* ---------- Lista de parámetros ---------- */
+.flast-param-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--text-soft);
+  line-height: 1.55;
+}
+.flast-param-list ul {
+  margin-top: 6px;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* ---------- Simulador: presets y expresión ---------- */
+.flast-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.flast-presets-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.flast-preset-btn {
+  padding: 5px 10px;
+  font-size: 12px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  background: var(--bg);
+  color: var(--text-soft);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.flast-preset-btn:hover {
+  border-color: var(--border-hover);
+  color: #fff;
+}
+.flast-preset-btn.active {
+  background: rgba(74, 158, 255, 0.15);
+  border-color: #4a9eff;
+  color: #fff;
+  font-weight: 700;
+}
+
+.flast-expr-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+.flast-expr-prefix {
+  font-size: 12px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  color: #a78bfa;
+  font-weight: 600;
+}
+.flast-expr-input {
+  flex: 1;
+  min-width: 180px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 13px;
+}
+.flast-expr-error {
+  margin: -6px 0 10px;
+  font-size: 12px;
+  color: #f87171;
+}
+
+/* ---------- Celdas del arreglo en el simulador ---------- */
+.flast-array {
+  padding-top: 24px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.sim-cell.flast-cell {
+  position: relative;
+  min-width: 78px;
+  padding: 10px 12px;
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s,
+    opacity 0.25s,
+    background 0.25s;
+}
+.flast-idx-pill {
+  font-weight: 800;
+  color: #4a9eff;
+}
+.flast-cell-val {
+  font-size: 13.5px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+}
+.sim-cell.flast-evaluating {
+  border-color: #4a9eff;
+  box-shadow: 0 0 0 2px rgba(74, 158, 255, 0.3);
+}
+.sim-cell.flast-falsy {
+  border-color: rgba(248, 113, 113, 0.55);
+  background: rgba(248, 113, 113, 0.06);
+}
+.sim-cell.flast-match {
+  border-color: #4ade80;
+  background: rgba(74, 222, 128, 0.12);
+  box-shadow:
+    0 0 0 2px rgba(74, 222, 128, 0.32),
+    0 0 20px rgba(74, 222, 128, 0.18);
+}
+.sim-cell.flast-skipped {
+  opacity: 0.3;
+  border-style: dashed;
+}
+
+.flast-cell-badge {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 1px 7px;
+  border-radius: 10px;
+}
+.flast-cell-badge.match {
+  background: #4ade80;
+  color: #08120b;
+}
+.flast-cell-badge.falsy {
+  background: #f87171;
+  color: #140707;
+}
+.flast-cell-badge.skipped {
+  background: var(--surface-2);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.flast-trace-line {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--text-soft);
+  line-height: 1.5;
+}
+.flast-trace-line code {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 12px;
+  background: var(--surface-2);
+  padding: 1px 6px;
+  border-radius: 4px;
+  color: #4a9eff;
+}
+.flast-txt-truthy {
+  color: #4ade80;
+}
+.flast-txt-falsy {
+  color: #f87171;
+}
+.flast-txt-undef {
+  color: #fbbf24;
+}
+
+/* ---------- Bloque de retorno ---------- */
+.flast-return {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  background: var(--bg);
+  border: 1px dashed var(--border-hover);
+  border-radius: 10px;
+  transition:
+    border-color 0.3s,
+    background 0.3s;
+}
+.flast-return.has {
+  border: 1px solid rgba(74, 222, 128, 0.55);
+  background: rgba(74, 222, 128, 0.06);
+}
+.flast-return.is-undef {
+  border-color: rgba(251, 191, 36, 0.55);
+  background: rgba(251, 191, 36, 0.06);
+}
+.flast-return-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.flast-return-value {
+  min-width: 84px;
+  text-align: center;
+  padding: 6px 16px;
+  font-size: 20px;
+  font-weight: 800;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  color: #4ade80;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.flast-return.is-undef .flast-return-value {
+  color: #fbbf24;
+}
+.flast-return-type {
+  font-size: 11px;
+  color: var(--muted);
+  font-family: ui-monospace, monospace;
+  text-align: center;
+}
+
+/* ---------- Badges de estado ---------- */
+.state-badge.flast-st-idle {
+  color: var(--muted);
+  font-size: 13px;
+}
+.state-badge.flast-st-running,
+.state-badge.flast-st-stepping {
+  color: #fbbf24;
+  font-size: 13px;
+}
+.state-badge.flast-st-found {
+  color: #4ade80;
+  font-size: 13px;
+}
+.state-badge.flast-st-not_found {
+  color: #f87171;
+  font-size: 13px;
+}
+
+/* ---------- Diagrama de secuencia + búsqueda inversa ---------- */
+.vflow-interact.skipped {
+  opacity: 0.22;
+}
+.flast-toggle {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg);
+}
+.flast-toggle button {
+  padding: 9px 12px;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.flast-toggle button + button {
+  border-left: 1px solid var(--border);
+}
+.flast-toggle button.on {
+  background: rgba(74, 158, 255, 0.15);
+  color: #fff;
+}
+.flast-toggle button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.flast-search-strip {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.flast-search-strip-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.flast-search-cells {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.flast-mini-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 4px;
+  border-radius: 7px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-family: ui-monospace, monospace;
+}
+.flast-mini-cell.falsy {
+  border-color: rgba(248, 113, 113, 0.5);
+  background: rgba(248, 113, 113, 0.07);
+}
+.flast-mini-cell.match {
+  border-color: #4ade80;
+  background: rgba(74, 222, 128, 0.12);
+}
+.flast-mini-cell.skipped {
+  opacity: 0.35;
+  border-style: dashed;
+}
+.flast-mini-idx {
+  font-size: 10px;
+  color: #4a9eff;
+  font-weight: 700;
+}
+.flast-mini-val {
+  font-size: 13px;
+  font-weight: 800;
+  color: #fff;
+}
+.flast-mini-tag {
+  font-size: 9.5px;
+  color: var(--text-soft);
+}
+.flast-mini-cell.match .flast-mini-tag {
+  color: #4ade80;
+  font-weight: 700;
+}
+.flast-mini-cell.falsy .flast-mini-tag {
+  color: #f87171;
+}
+
+/* ---------- Mapa conceptual interactivo ---------- */
+.flast-concept {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.flast-concept-flow {
+  height: 460px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg);
+}
+.flast-detail {
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.flast-detail-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+.flast-detail-emoji {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.flast-detail-title {
+  margin: 0;
+  font-size: 18px;
+  font-family: ui-monospace, monospace;
+  color: #fff;
+}
+.flast-detail-sub {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.flast-detail-role {
+  margin: 0 0 6px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+.flast-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.flast-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.flast-meta-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.flast-meta-value {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  font-family: ui-monospace, monospace;
+}
+.flast-detail-hint {
+  margin: 14px 0 0;
+  font-size: 12px;
+  color: var(--muted-2);
+}
+
+.sim-btn-primary:disabled,
+.sim-btn-ghost:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

@@ -1,0 +1,495 @@
+/* ══════════════════════════════════════════════
+   Página findLastIndex() — estilos propios (prefijo flidx-)
+   Reutiliza las variables y clases de App.css
+   ══════════════════════════════════════════════ */
+
+/* ---------- Subbloques internos ---------- */
+:root {
+  --bg: #191919;
+  --surface: #202020;
+  --surface-hover: #252525;
+  --surface-2: #2a2a2a;
+  --border: #2f2f2f;
+  --border-hover: #3d3d3d;
+  --text: #ffffff;
+  --text-soft: #e8e8e8;
+  --muted: #b4b4b4;
+  --muted-2: #8a8a8a;
+  --accent: #4a9eff;
+}
+
+.flidx-subblock {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.flidx-subtitle {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* ---------- Lista de parámetros ---------- */
+.flidx-param-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--text-soft);
+  line-height: 1.55;
+}
+.flidx-param-list ul {
+  margin-top: 6px;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* ---------- Simulador: presets y expresión ---------- */
+.flidx-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.flidx-presets-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.flidx-preset-btn {
+  padding: 5px 10px;
+  font-size: 12px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  background: var(--bg);
+  color: var(--text-soft);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.flidx-preset-btn:hover {
+  border-color: var(--border-hover);
+  color: #fff;
+}
+.flidx-preset-btn.active {
+  background: rgba(74, 158, 255, 0.15);
+  border-color: #4a9eff;
+  color: #fff;
+  font-weight: 700;
+}
+
+.flidx-expr-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+.flidx-expr-prefix {
+  font-size: 12px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  color: #a78bfa;
+  font-weight: 600;
+}
+.flidx-expr-input {
+  flex: 1;
+  min-width: 180px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 13px;
+}
+.flidx-expr-error {
+  margin: -6px 0 10px;
+  font-size: 12px;
+  color: #f87171;
+}
+
+/* ---------- Celdas numeradas del arreglo ---------- */
+.flidx-array {
+  padding-top: 24px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.sim-cell.flidx-cell {
+  position: relative;
+  min-width: 78px;
+  padding: 10px 12px;
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s,
+    opacity 0.25s,
+    background 0.25s;
+}
+.flidx-idx-pill {
+  font-weight: 800;
+  color: #4a9eff;
+}
+.flidx-idx-pill.win {
+  color: #4ade80;
+  font-size: 12px;
+}
+.flidx-cell-val {
+  font-size: 13.5px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+}
+.sim-cell.flidx-start {
+  border-color: rgba(74, 158, 255, 0.6);
+  border-style: dashed;
+}
+.sim-cell.flidx-evaluating {
+  border-color: #4a9eff;
+  box-shadow: 0 0 0 2px rgba(74, 158, 255, 0.3);
+}
+.sim-cell.flidx-falsy {
+  border-color: rgba(248, 113, 113, 0.55);
+  background: rgba(248, 113, 113, 0.06);
+}
+.sim-cell.flidx-match {
+  border-color: #4ade80;
+  background: rgba(74, 222, 128, 0.12);
+  box-shadow:
+    0 0 0 2px rgba(74, 222, 128, 0.32),
+    0 0 20px rgba(74, 222, 128, 0.18);
+}
+.sim-cell.flidx-skipped {
+  opacity: 0.3;
+  border-style: dashed;
+}
+
+.flidx-cell-badge {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 1px 7px;
+  border-radius: 10px;
+}
+.flidx-cell-badge.start {
+  background: #4a9eff;
+  color: #06101c;
+}
+.flidx-cell-badge.match {
+  background: #4ade80;
+  color: #08120b;
+}
+.flidx-cell-badge.falsy {
+  background: #f87171;
+  color: #140707;
+}
+.flidx-cell-badge.skipped {
+  background: var(--surface-2);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.flidx-trace-line {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--text-soft);
+  line-height: 1.5;
+}
+.flidx-trace-line code {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 12px;
+  background: var(--surface-2);
+  padding: 1px 6px;
+  border-radius: 4px;
+  color: #4a9eff;
+}
+.flidx-txt-truthy {
+  color: #4ade80;
+}
+.flidx-txt-falsy {
+  color: #f87171;
+}
+.flidx-txt-miss {
+  color: #f87171;
+}
+
+/* ---------- Bloque de retorno (índice >= 0 o -1 en rojo/ámbar) ---------- */
+.flidx-return {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  background: var(--bg);
+  border: 1px dashed var(--border-hover);
+  border-radius: 10px;
+  transition:
+    border-color 0.3s,
+    background 0.3s;
+}
+.flidx-return.has {
+  border: 1px solid rgba(74, 222, 128, 0.55);
+  background: rgba(74, 222, 128, 0.06);
+}
+.flidx-return.is-miss {
+  border: 1px solid rgba(248, 113, 113, 0.65);
+  background: linear-gradient(
+    135deg,
+    rgba(248, 113, 113, 0.08),
+    rgba(251, 191, 36, 0.06)
+  );
+}
+.flidx-return-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.flidx-return-value {
+  min-width: 84px;
+  text-align: center;
+  padding: 6px 18px;
+  font-size: 22px;
+  font-weight: 800;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  color: #4ade80;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.flidx-return.is-miss .flidx-return-value {
+  color: #f87171;
+  border-color: rgba(248, 113, 113, 0.45);
+}
+.flidx-return-type {
+  font-size: 11px;
+  color: var(--muted);
+  font-family: ui-monospace, monospace;
+  text-align: center;
+}
+.flidx-return.is-miss .flidx-return-type {
+  color: #fbbf24;
+}
+
+/* ---------- Badges de estado ---------- */
+.state-badge.flidx-st-idle {
+  color: var(--muted);
+  font-size: 13px;
+}
+.state-badge.flidx-st-running,
+.state-badge.flidx-st-stepping {
+  color: #fbbf24;
+  font-size: 13px;
+}
+.state-badge.flidx-st-found {
+  color: #4ade80;
+  font-size: 13px;
+}
+.state-badge.flidx-st-not_found {
+  color: #f87171;
+  font-size: 13px;
+}
+
+/* ---------- Diagrama de secuencia + búsqueda inversa ---------- */
+.vflow-interact.skipped {
+  opacity: 0.22;
+}
+.flidx-toggle {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg);
+}
+.flidx-toggle button {
+  padding: 9px 12px;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.flidx-toggle button + button {
+  border-left: 1px solid var(--border);
+}
+.flidx-toggle button.on {
+  background: rgba(74, 158, 255, 0.15);
+  color: #fff;
+}
+.flidx-toggle button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.flidx-search-strip {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.flidx-search-strip-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.flidx-search-cells {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.flidx-mini-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 4px;
+  border-radius: 7px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-family: ui-monospace, monospace;
+}
+.flidx-mini-cell.falsy {
+  border-color: rgba(248, 113, 113, 0.5);
+  background: rgba(248, 113, 113, 0.07);
+}
+.flidx-mini-cell.match {
+  border-color: #4ade80;
+  background: rgba(74, 222, 128, 0.12);
+}
+.flidx-mini-cell.skipped {
+  opacity: 0.35;
+  border-style: dashed;
+}
+.flidx-mini-idx {
+  font-size: 10px;
+  color: #4a9eff;
+  font-weight: 700;
+}
+.flidx-mini-val {
+  font-size: 13px;
+  font-weight: 800;
+  color: #fff;
+}
+.flidx-mini-tag {
+  font-size: 9.5px;
+  color: var(--text-soft);
+}
+.flidx-mini-cell.match .flidx-mini-tag {
+  color: #4ade80;
+  font-weight: 700;
+}
+.flidx-mini-cell.falsy .flidx-mini-tag {
+  color: #f87171;
+}
+
+/* ---------- Mapa conceptual interactivo ---------- */
+.flidx-concept {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.flidx-concept-flow {
+  height: 460px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg);
+}
+.flidx-detail {
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.flidx-detail-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+.flidx-detail-emoji {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.flidx-detail-title {
+  margin: 0;
+  font-size: 18px;
+  font-family: ui-monospace, monospace;
+  color: #fff;
+}
+.flidx-detail-sub {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.flidx-detail-role {
+  margin: 0 0 6px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+.flidx-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.flidx-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.flidx-meta-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.flidx-meta-value {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  font-family: ui-monospace, monospace;
+}
+.flidx-detail-hint {
+  margin: 14px 0 0;
+  font-size: 12px;
+  color: var(--muted-2);
+}
+
+.sim-btn-primary:disabled,
+.sim-btn-ghost:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

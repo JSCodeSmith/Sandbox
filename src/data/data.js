@@ -162,6 +162,64 @@ export const knowledge = [
                     description:
                       "Versión inmutable de sort: devuelve un nuevo array ordenado.",
                   },
+
+                  {
+                    id: "array-find",
+                    emoji: "🔍",
+                    title: "Array.prototype.find()",
+                    description:
+                      "Devuelve el primer elemento que cumpla con la condición proporcionada.",
+                  },
+                  {
+                    id: "array-findindex",
+                    emoji: "🔎",
+                    title: "Array.prototype.findIndex()",
+                    description:
+                      "Devuelve el índice del primer elemento que cumpla con la condición proporcionada.",
+                  },
+                  {
+                    id: "array-findlast",
+                    emoji: "🔎",
+                    title: "Array.prototype.findLast()",
+                    description:
+                      "Devuelve el último elemento del array que cumple la condición (buscando desde el final), o undefined.",
+                  },
+                  {
+                    id: "array-findlastindex",
+                    emoji: "🔎",
+                    title: "Array.prototype.findLastIndex()",
+                    description:
+                      "Devuelve el índice del último elemento del array que cumple la condición (buscando desde el final), o -1.",
+                  },
+                  {
+                    id: "array-indexof",
+                    emoji: "🔢",
+                    title: "Array.prototype.indexOf()",
+                    description:
+                      "Devuelve el primer índice en el que se encuentra un elemento dado, o -1 si no está presente.",
+                  },
+
+                  {
+                    id: "array-lastindexof",
+                    emoji: "🔢",
+                    title: "Array.prototype.lastIndexOf()",
+                    description:
+                      "Devuelve el último índice en el que se encuentra un elemento dado, o -1 si no está presente.",
+                  },
+                  {
+                    id: "array-some",
+                    emoji: "✅",
+                    title: "Array.prototype.some()",
+                    description:
+                      "Comprueba si al menos un elemento del array cumple con la condición proporcionada.",
+                  },
+                  {
+                    id: "array-every",
+                    emoji: "✅",
+                    title: "Array.prototype.every()",
+                    description:
+                      "Comprueba si todos los elementos del array cumplen con la condición proporcionada.",
+                  },
                 ],
               },
               {
@@ -169,20 +227,7 @@ export const knowledge = [
                 emoji: "🔤",
                 title: "Strings",
                 description: "Texto, plantillas y manipulación.",
-                children: [
-                  {
-                    id: "strings-t1",
-                    emoji: "📄",
-                    title: "Tema 1 — Métodos básicos",
-                    description: "slice, split, replace.",
-                  },
-                  {
-                    id: "strings-t2",
-                    emoji: "📄",
-                    title: "Tema 2 — Template literals",
-                    description: "Interpolación y multilínea.",
-                  },
-                ],
+                children: [],
               },
               {
                 id: "objetos",
