@@ -404,6 +404,15 @@ export const knowledge = [
         emoji: "⚙️",
         title: "Operaciones",
         description: "Procesos y eficiencia.",
+        children: [
+          {
+            id: "bpmn-proceso",
+            emoji: "🧭",
+            title: "BPMN 2.0 · Procesos",
+            description:
+              "Modelado de procesos de negocio, símbolos, flujos, casos de uso y laboratorio interactivo.",
+          },
+        ],
       },
     ],
   },

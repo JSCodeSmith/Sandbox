@@ -30,6 +30,7 @@ import ArrayFromPage from "./ArrayFromPage";
 import ArrayFlatPage from "./ArrayFlatPage";
 import ArrayFlatMapPage from "./ArrayFlatMapPage";
 import ArrayOfPage from "./ArrayOfPage";
+import BpmnPage from "./BpmnPage";
 export const contentPages = {
   "array-push": ArrayPushPage,
   "array-pop": ArrayPopPage,
@@ -61,4 +62,5 @@ export const contentPages = {
   "array-flat": ArrayFlatPage,
   "array-flatmap": ArrayFlatMapPage,
   "array-of": ArrayOfPage,
+  "bpmn-proceso": BpmnPage,
 };
