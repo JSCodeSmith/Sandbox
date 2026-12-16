@@ -1,8 +1,9 @@
-import FlujoProceso from './BpmnFlujo'
+import FlujoProceso, { DefinicionAnimada, FlujoPasoAPaso } from './BpmnFlujo'
 import './BpmnVisual.css'
 
 /* Explicación visual de cómo funciona BPMN: las cuatro familias de elementos,
-   las conexiones y un proceso de ejemplo que las usa todas. */
+   las conexiones y un proceso de ejemplo que las usa todas. Incluye una
+   definición animada y un diagrama de flujo paso a paso con condicionales. */
 
 function Forma({ tipo, color = '#93c5fd' }) {
   const estilo = {
@@ -152,6 +153,68 @@ export default function BpmnComoFunciona() {
         </div>
       </div>
 
+      <DefinicionAnimada
+        icono="🧩"
+        etiqueta="Definición"
+        titulo="BPMN 2.0 es una notación gráfica para describir procesos de negocio"
+        texto="Un diagrama BPMN se lee como un recorrido: un token entra por el evento de inicio, atraviesa actividades, decide en compuertas y termina en un evento de fin. Todo el modelo se construye con cuatro familias de elementos conectadas entre sí."
+        puntos={[
+          'Objetos de flujo: eventos, actividades y compuertas.',
+          'Objetos de conexión: secuencia, mensaje y asociación.',
+          'Swimlanes: pools y lanes que asignan responsabilidad.',
+          'Artefactos: datos, grupos y anotaciones que dan contexto.',
+        ]}
+        herramientas={['React Flow', 'bpmn-js', 'SVG animado (SMIL)', 'Framer Motion']}
+        tipo="formas"
+        color="#60a5fa"
+      />
+
+      <FlujoPasoAPaso
+        titulo="Cómo funciona: de la notación al diagrama"
+        subtitulo="La lógica de modelado paso a paso. Cada compuerta abre dos caminos y explica qué ocurre en cada condición."
+        color="#60a5fa"
+        icono="🧭"
+        nodos={[
+          { id: 'cfm-inicio', tipo: 'inicio', label: 'Proceso real', siguiente: 'cfm-modelar' },
+          { id: 'cfm-modelar', tipo: 'tarea', label: 'Modelar actividades', siguiente: 'cfm-participantes' },
+          {
+            id: 'cfm-participantes',
+            tipo: 'decision',
+            label: '¿Varios participantes?',
+            si: 'cfm-pool',
+            no: 'cfm-simple',
+            siTexto: 'separar con pools y lanes',
+            noTexto: 'un único pool',
+            siguiente: 'cfm-decisiones',
+          },
+          { id: 'cfm-pool', tipo: 'tarea', label: 'Crear pools y lanes', siguiente: 'cfm-decisiones' },
+          { id: 'cfm-simple', tipo: 'tarea', label: 'Un pool, un flujo', siguiente: 'cfm-decisiones' },
+          {
+            id: 'cfm-decisiones',
+            tipo: 'decision',
+            label: '¿El flujo se bifurca?',
+            si: 'cfm-compuerta',
+            no: 'cfm-secuencia',
+            siTexto: 'usar compuerta XOR o AND',
+            noTexto: 'solo flujo de secuencia',
+          },
+          { id: 'cfm-compuerta', tipo: 'tarea', label: 'Añadir compuerta y etiquetar Sí/No', siguiente: 'cfm-contexto' },
+          { id: 'cfm-secuencia', tipo: 'tarea', label: 'Encadenar tareas en secuencia', siguiente: 'cfm-contexto' },
+          {
+            id: 'cfm-contexto',
+            tipo: 'decision',
+            label: '¿Hace falta contexto?',
+            si: 'cfm-datos',
+            no: 'cfm-fin',
+            siTexto: 'asociar datos y anotaciones',
+            noTexto: 'cerrar el diagrama',
+          },
+          { id: 'cfm-datos', tipo: 'tarea', label: 'Asociar datos y notas', siguiente: 'cfm-fin' },
+          { id: 'cfm-fin', tipo: 'fin', label: 'Diagrama listo' },
+        ]}
+        nota="Las compuertas se etiquetan siempre con la condición (Sí/No, monto, estado). Un diagrama se entiende por sus etiquetas y por el camino que sigue el token, no por los colores."
+      />
+
       <div className="bpmn-familias">
         {FAMILIAS.map((familia) => (
           <article
@@ -235,6 +298,19 @@ export default function BpmnComoFunciona() {
           },
         ]}
         nota="Los artefactos (objetos de datos, grupos y anotaciones) se cuelgan del flujo con asociaciones; no cambian el camino que sigue el token."
+        definicion={{
+          etiqueta: 'Definición',
+          titulo: 'El token es el trabajo que recorre el diagrama',
+          texto: 'Cada instancia del proceso avanza como un token: nace en el evento de inicio, ejecuta tareas, elige una salida en cada compuerta y se consume en el evento de fin. Al simularlo paso a paso se ve qué camino queda activo.',
+          puntos: [
+            'Una tarea recibe el token, ejecuta el trabajo y lo entrega.',
+            'Una compuerta XOR deja pasar el token por una sola salida.',
+            'Una rama de retorno devuelve el token para reprocesar.',
+          ],
+          herramientas: ['React Flow', 'SVG animado (SMIL)', 'Framer Motion'],
+          tipo: 'token',
+          color: '#4ade80',
+        }}
       />
     </section>
   )

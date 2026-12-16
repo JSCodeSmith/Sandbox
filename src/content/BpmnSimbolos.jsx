@@ -8,6 +8,7 @@ import {
   ReactFlowProvider,
 } from '@xyflow/react'
 import '@xyflow/react/dist/style.css'
+import { DefinicionAnimada, FlujoPasoAPaso } from './BpmnFlujo'
 import './BpmnVisual.css'
 
 const SIMBOLOS = [
@@ -403,6 +404,18 @@ function BpmnSimbolosInner() {
     appendLog('PASO', `Inspeccionando "${nextSim.nombre}" (${nextSim.categoria}).`)
   }
 
+  const retrocederPaso = () => {
+    if (!simbolosVisibles.length) return
+    setRunning(false)
+    const currentIdx = simbolosVisibles.findIndex((s) => s.id === activeId)
+    const prevIdx = currentIdx > 0 ? currentIdx - 1 : simbolosVisibles.length - 1
+    const prevSim = simbolosVisibles[prevIdx]
+    setActiveId(prevSim.id)
+    setSelectedId(prevSim.id)
+    setVisitedIds((prev) => new Set(prev).add(prevSim.id))
+    appendLog('ATRÁS', `Retrocede a "${prevSim.nombre}" (${prevSim.categoria}).`)
+  }
+
   useEffect(() => {
     if (!running) return
     const timer = setInterval(avanzarPaso, 1100)
@@ -435,6 +448,78 @@ function BpmnSimbolosInner() {
           </p>
         </div>
       </div>
+
+      <DefinicionAnimada
+        icono="🔷"
+        etiqueta="Definición"
+        titulo="Un símbolo BPMN es una forma con una regla de comportamiento"
+        texto="Cada figura de BPMN no solo dibuja algo: define qué le ocurre al token. Los eventos lo crean o lo consumen, las tareas lo transforman y las compuertas lo dirigen por una o varias salidas."
+        puntos={[
+          'Círculo = evento: inicio, intermedio o fin.',
+          'Rectángulo redondeado = tarea o actividad.',
+          'Rombo = compuerta: XOR, AND u OR.',
+          'Rectángulo punteado = objeto de datos o anotación.',
+        ]}
+        herramientas={['React Flow', 'bpmn-js', 'SVG animado (SMIL)', 'Framer Motion']}
+        tipo="formas"
+        color="#93c5fd"
+      />
+
+      <FlujoPasoAPaso
+        titulo="Cómo funciona: elegir el símbolo correcto"
+        subtitulo="Un árbol de decisión para no confundir eventos, tareas, compuertas y artefactos. Elige Sí o No en cada condicional."
+        color="#93c5fd"
+        icono="🧭"
+        nodos={[
+          { id: 'sim-paso-inicio', tipo: 'inicio', label: 'Elemento a representar', siguiente: 'sim-paso-tiempo' },
+          {
+            id: 'sim-paso-tiempo',
+            tipo: 'decision',
+            label: '¿Es un suceso en el tiempo?',
+            si: 'sim-paso-evento',
+            no: 'sim-paso-trabajo',
+            siTexto: 'evento de inicio, intermedio o fin',
+            noTexto: 'pasar a la siguiente pregunta',
+          },
+          { id: 'sim-paso-evento', tipo: 'tarea', label: 'Usar círculo de evento', siguiente: 'sim-paso-fin-evento' },
+          { id: 'sim-paso-fin-evento', tipo: 'fin', label: 'Evento elegido' },
+          {
+            id: 'sim-paso-trabajo',
+            tipo: 'decision',
+            label: '¿Es trabajo ejecutable?',
+            si: 'sim-paso-tarea',
+            no: 'sim-paso-divide',
+            siTexto: 'actividad realizada por un rol',
+            noTexto: 'revisar si divide el flujo',
+          },
+          { id: 'sim-paso-tarea', tipo: 'tarea', label: 'Usar rectángulo de tarea', siguiente: 'sim-paso-fin-tarea' },
+          { id: 'sim-paso-fin-tarea', tipo: 'fin', label: 'Tarea elegida' },
+          {
+            id: 'sim-paso-divide',
+            tipo: 'decision',
+            label: '¿Se divide el camino?',
+            si: 'sim-paso-compuerta',
+            no: 'sim-paso-contexto',
+            siTexto: 'compuerta XOR, AND u OR',
+            noTexto: 'quizá solo aporta contexto',
+          },
+          { id: 'sim-paso-compuerta', tipo: 'tarea', label: 'Usar rombo de compuerta', siguiente: 'sim-paso-fin-compuerta' },
+          { id: 'sim-paso-fin-compuerta', tipo: 'fin', label: 'Compuerta elegida' },
+          {
+            id: 'sim-paso-contexto',
+            tipo: 'decision',
+            label: '¿Solo aporta contexto?',
+            si: 'sim-paso-dato',
+            no: 'sim-paso-excepcion',
+            siTexto: 'objeto de datos o anotación',
+            noTexto: 'el modelo necesita revisión',
+          },
+          { id: 'sim-paso-dato', tipo: 'tarea', label: 'Usar dato o anotación', siguiente: 'sim-paso-fin-dato' },
+          { id: 'sim-paso-fin-dato', tipo: 'fin', label: 'Artefacto elegido' },
+          { id: 'sim-paso-excepcion', tipo: 'excepcion', label: 'Revisar el modelo' },
+        ]}
+        nota="Si dudas entre dos símbolos, pregúntate qué le pasa al token: si lo crea, lo consume, lo transforma o lo redirige, la figura correcta queda determinada."
+      />
 
       {/* Filtro por categoría + controles */}
       <div
@@ -481,6 +566,21 @@ function BpmnSimbolosInner() {
         </div>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+          <button
+            type="button"
+            onClick={retrocederPaso}
+            style={{
+              padding: '5px 10px',
+              borderRadius: '7px',
+              border: '1px solid #475569',
+              background: '#1e293b',
+              color: '#e2e8f0',
+              fontWeight: 600,
+              cursor: 'pointer',
+            }}
+          >
+            ⟵ Anterior
+          </button>
           <button
             type="button"
             onClick={() => {

@@ -9,6 +9,7 @@ import {
   ReactFlowProvider,
 } from '@xyflow/react'
 import '@xyflow/react/dist/style.css'
+import { DefinicionAnimada, FlujoPasoAPaso } from './BpmnFlujo'
 import './BpmnVisual.css'
 
 const ROLES = {
@@ -605,6 +606,7 @@ function ProcesoFlowInner({ proceso, numero }) {
   const [decisionMode, setDecisionMode] = useState('principal') // 'principal' | 'alternativa'
   const [running, setRunning] = useState(false)
   const [speedMs, setSpeedMs] = useState(950)
+  const [historial, setHistorial] = useState([])
   const [logs, setLogs] = useState(() => [
     {
       ts: ahoraHora(),
@@ -644,6 +646,18 @@ function ProcesoFlowInner({ proceso, numero }) {
     }
   }
 
+  const guardarPaso = () => {
+    setHistorial((prev) => [
+      ...prev.slice(-24),
+      {
+        activeId,
+        selectedId,
+        visited: [...visitedIds],
+        edges: [...activeEdges],
+      },
+    ])
+  }
+
   const ejecutarPaso = () => {
     if (!activeId) return false
     const actual = allNodesMap.get(activeId)
@@ -660,6 +674,7 @@ function ProcesoFlowInner({ proceso, numero }) {
     if (actual.tipo === 'decision' && decisionMode === 'alternativa' && ramaDesdeNodo?.nodos?.length) {
       const firstBranchNode = ramaDesdeNodo.nodos[0]
       const edgeId = `${actual.id}->${firstBranchNode.id}`
+      guardarPaso()
       setActiveId(firstBranchNode.id)
       setSelectedId(firstBranchNode.id)
       setVisitedIds((prev) => new Set(prev).add(firstBranchNode.id))
@@ -678,6 +693,7 @@ function ProcesoFlowInner({ proceso, numero }) {
       if (rama && typeof index === 'number' && index + 1 < rama.nodos.length) {
         const nextNode = rama.nodos[index + 1]
         const edgeId = `${actual.id}->${nextNode.id}`
+        guardarPaso()
         setActiveId(nextNode.id)
         setSelectedId(nextNode.id)
         setVisitedIds((prev) => new Set(prev).add(nextNode.id))
@@ -690,6 +706,7 @@ function ProcesoFlowInner({ proceso, numero }) {
       if (rama?.vuelveA) {
         const target = allNodesMap.get(rama.vuelveA)
         const edgeId = `retorno-${actual.id}->${rama.vuelveA}`
+        guardarPaso()
         setActiveId(rama.vuelveA)
         setSelectedId(rama.vuelveA)
         setVisitedIds((prev) => new Set(prev).add(rama.vuelveA))
@@ -712,6 +729,7 @@ function ProcesoFlowInner({ proceso, numero }) {
     if (idxMain + 1 < proceso.nodos.length) {
       const nextNode = proceso.nodos[idxMain + 1]
       const edgeId = `${actual.id}->${nextNode.id}`
+      guardarPaso()
       setActiveId(nextNode.id)
       setSelectedId(nextNode.id)
       setVisitedIds((prev) => new Set(prev).add(nextNode.id))
@@ -748,6 +766,7 @@ function ProcesoFlowInner({ proceso, numero }) {
 
   const reiniciar = () => {
     setRunning(false)
+    setHistorial([])
     setActiveId(inicioId)
     setSelectedId(inicioId)
     setVisitedIds(inicioId ? new Set([inicioId]) : new Set())
@@ -760,6 +779,22 @@ function ProcesoFlowInner({ proceso, numero }) {
       },
     ])
     if (inicioId) enfocarNodo(inicioId)
+  }
+
+  const atras = () => {
+    setRunning(false)
+    if (!historial.length) return
+    const previo = historial[historial.length - 1]
+    setHistorial((prev) => prev.slice(0, -1))
+    setActiveId(previo.activeId)
+    setSelectedId(previo.selectedId)
+    setVisitedIds(new Set(previo.visited))
+    setActiveEdges(new Set(previo.edges))
+    appendLog(
+      'ATRÁS',
+      `Token devuelto a "${allNodesMap.get(previo.activeId)?.label ?? previo.activeId}".`
+    )
+    enfocarNodo(previo.activeId)
   }
 
   const inspeccionado = allNodesMap.get(selectedId ?? activeId)
@@ -805,6 +840,24 @@ function ProcesoFlowInner({ proceso, numero }) {
         }}
       >
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center' }}>
+          <button
+            type="button"
+            onClick={atras}
+            disabled={!historial.length}
+            style={{
+              padding: '5px 10px',
+              borderRadius: '7px',
+              border: '1px solid #475569',
+              background: '#1e293b',
+              color: '#e2e8f0',
+              fontWeight: 600,
+              cursor: 'pointer',
+              opacity: historial.length ? 1 : 0.45,
+            }}
+          >
+            ⟵ Anterior
+          </button>
+
           <button
             type="button"
             onClick={() => {
@@ -981,6 +1034,54 @@ function ProcesoFlowInner({ proceso, numero }) {
                   {ramaDesdeActual?.nodos?.[0]?.label ?? 'sin rama'})
                 </div>
               )}
+              {inspeccionado.tipo === 'decision' && ramaDesdeActual && (
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 3 }}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setDecisionMode('principal')
+                      appendLog(
+                        'DECISIÓN',
+                        `Compuerta "${inspeccionado.label}": se tomará la salida ${inspeccionado.salida ?? 'Sí'}.`
+                      )
+                    }}
+                    style={{
+                      padding: '3px 8px',
+                      borderRadius: 6,
+                      border: '1px solid #22c55e',
+                      background: decisionMode === 'principal' ? '#14532d' : '#0b1f14',
+                      color: '#dcfce7',
+                      fontSize: 10.5,
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    Tomar {inspeccionado.salida ?? 'Sí'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setDecisionMode('alternativa')
+                      appendLog(
+                        'DECISIÓN',
+                        `Compuerta "${inspeccionado.label}": se tomará la rama ${ramaDesdeActual.etiqueta ?? 'No'}.`
+                      )
+                    }}
+                    style={{
+                      padding: '3px 8px',
+                      borderRadius: 6,
+                      border: '1px solid #f59e0b',
+                      background: decisionMode === 'alternativa' ? '#451a03' : '#1c1206',
+                      color: '#fef3c7',
+                      fontSize: 10.5,
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    Tomar {ramaDesdeActual.etiqueta ?? 'No'}
+                  </button>
+                </div>
+              )}
               {inspeccionado.esRama && inspeccionado.ramaInfo?.vuelveA && (
                 <div style={{ color: '#cbd5e1' }}>
                   <strong>Retorno:</strong> {inspeccionado.ramaInfo.etiquetaRetorno ?? '↺'} →{' '}
@@ -1101,6 +1202,57 @@ export default function BpmnProcesos() {
           </p>
         </div>
       </div>
+
+      <DefinicionAnimada
+        icono="🏭"
+        etiqueta="Definición"
+        titulo="Un proceso de negocio es una secuencia de trabajo con un objetivo y un responsable"
+        texto="En BPMN cada proceso se dibuja de izquierda a derecha: empieza con un evento, avanza por tareas asignadas a roles y usa compuertas para decidir. El token representa una instancia concreta que recorre ese camino."
+        puntos={[
+          'Cada tarea declara quién la ejecuta (rol o lane).',
+          'Cada compuerta declara la condición de sus salidas.',
+          'Las excepciones y reprocesos se modelan con rutas alternativas.',
+          'El proceso termina en uno o varios eventos de fin.',
+        ]}
+        herramientas={['React Flow', '@xyflow/react', 'SVG animado (SMIL)', 'Framer Motion']}
+        tipo="carriles"
+        color="#fb923c"
+      />
+
+      <FlujoPasoAPaso
+        titulo="Cómo funciona: recorrido de un proceso"
+        subtitulo="La misma lógica que aplican los seis procesos de esta sección: tarea, compuerta, ruta alternativa y cierre."
+        color="#fb923c"
+        icono="🧭"
+        nodos={[
+          { id: 'pr-inicio', tipo: 'inicio', label: 'Evento de inicio', siguiente: 'pr-tarea' },
+          { id: 'pr-tarea', tipo: 'tarea', label: 'Ejecutar tarea', siguiente: 'pr-compuerta' },
+          {
+            id: 'pr-compuerta',
+            tipo: 'decision',
+            label: '¿Se cumple la condición?',
+            si: 'pr-si',
+            no: 'pr-rama',
+            siTexto: 'seguir por la salida principal',
+            noTexto: 'abrir ruta alternativa',
+          },
+          { id: 'pr-si', tipo: 'tarea', label: 'Continuar por la salida Sí', siguiente: 'pr-fin' },
+          { id: 'pr-rama', tipo: 'tarea', label: 'Ruta alternativa o excepción', siguiente: 'pr-reintento' },
+          {
+            id: 'pr-reintento',
+            tipo: 'decision',
+            label: '¿Se puede reintentar?',
+            si: 'pr-retorno',
+            no: 'pr-fin-error',
+            siTexto: 'volver al paso anterior',
+            noTexto: 'cerrar con excepción',
+          },
+          { id: 'pr-retorno', tipo: 'tarea', label: 'Volver a ejecutar la tarea', siguiente: 'pr-tarea' },
+          { id: 'pr-fin-error', tipo: 'excepcion', label: 'Proceso con excepción' },
+          { id: 'pr-fin', tipo: 'fin', label: 'Proceso cerrado' },
+        ]}
+        nota="Las compuertas de cada proceso real se simulan con el selector «Compuerta» y con los botones de la selección inteligente: así puedes ver el camino principal o la ruta alternativa sin salir del diagrama."
+      />
 
       <div className="bpmn-procesos__lista">
         {procesos.map((proceso, i) => (

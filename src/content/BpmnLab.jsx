@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { DefinicionAnimada, FlujoPasoAPaso } from './BpmnFlujo'
 import './BpmnLab.css'
 
 /* ================================================================== */
@@ -434,6 +435,7 @@ function TokenSimulator() {
   const [logs, setLogs] = useState([{ tipo: 'info', texto: 'Token colocado en el evento de inicio.' }])
   const [auto, setAuto] = useState(false)
   const [velocidad, setVelocidad] = useState(900)
+  const [historial, setHistorial] = useState([])
 
   const nodo = PROCESO.nodos.find((n) => n.id === actual)
   const salientes = PROCESO.flujos.filter((f) => f.from === actual)
@@ -445,6 +447,10 @@ function TokenSimulator() {
   const avanzar = (destino) => {
     const flujo = salientes.find((f) => f.to === destino)
     if (!flujo) return
+    setHistorial((prev) => [
+      ...prev.slice(-24),
+      { actual, visitados: [...visitados], pasos, vueltas },
+    ])
     setActual(destino)
     setVisitados((prev) => [...prev, destino])
     setPasos((n) => n + 1)
@@ -500,7 +506,26 @@ function TokenSimulator() {
     setPasos(0)
     setVueltas(0)
     setAuto(false)
+    setHistorial([])
     setLogs([{ tipo: 'info', texto: 'Token recolocado en el evento de inicio.' }])
+  }
+
+  const atras = () => {
+    if (!historial.length) return
+    const previo = historial[historial.length - 1]
+    setHistorial((prev) => prev.slice(0, -1))
+    setAuto(false)
+    setActual(previo.actual)
+    setVisitados(previo.visitados)
+    setPasos(previo.pasos)
+    setVueltas(previo.vueltas)
+    setLogs((prev) => [
+      ...prev.slice(-5),
+      {
+        tipo: 'info',
+        texto: `El token retrocede a "${PROCESO.nodos.find((n) => n.id === previo.actual)?.label ?? previo.actual}".`,
+      },
+    ])
   }
 
   const estaActivo = (f) => visitados.includes(f.from) && visitados.includes(f.to)
@@ -595,6 +620,9 @@ function TokenSimulator() {
           </svg>
 
           <div className="bpmn-token__controls">
+            <button type="button" className="bpmn-btn" onClick={atras} disabled={!historial.length}>
+              ⟵ Anterior
+            </button>
             <button type="button" className="bpmn-btn bpmn-btn--primary" onClick={reiniciar}>↺ Reiniciar</button>
             <button
               type="button"
@@ -1005,7 +1033,7 @@ export default function BpmnLab() {
   }, [tab])
 
   return (
-    <section className="bpmn-lab">
+    <section className="bpmn-lab" id="bpmn-lab">
       <header className="bpmn-lab__head">
         <div className="bpmn-lab__brand">
           <span className="bpmn-lab__mark">◈</span>
@@ -1021,6 +1049,63 @@ export default function BpmnLab() {
           <span>🕸️ Grafo conceptual</span>
         </div>
       </header>
+
+      <DefinicionAnimada
+        icono="🧪"
+        etiqueta="Definición"
+        titulo="El laboratorio BPMN es un entorno para modelar, simular y evaluar procesos"
+        texto="Reúne cuatro herramientas en una sola vista: un lienzo editable con bpmn-js, un simulador de tokens paso a paso, un mapa conceptual de relaciones y un sandbox de decisiones. Cada pestaña usa animaciones y diagramas para explicar cómo se comporta un proceso."
+        puntos={[
+          'El Lienzo permite dibujar y modificar un diagrama BPMN real.',
+          'El Token Simulation muestra cómo avanza el trabajo y dónde se Decide.',
+          'El Sandbox plantea situaciones para elegir la respuesta correcta.',
+        ]}
+        herramientas={['React Flow', 'SVG animado (SMIL)', 'Framer Motion', 'bpmn-js']}
+        tipo="laboratorio"
+        color="#f59e0b"
+      />
+
+      <FlujoPasoAPaso
+        titulo="Cómo funciona el laboratorio BPMN"
+        subtitulo="Elige cada respuesta para ver qué herramienta del laboratorio conviene usar. El camino activo se ilumina paso a paso."
+        color="#f59e0b"
+        icono="🧪"
+        nodos={[
+          { id: 'lab-inicio', tipo: 'inicio', label: 'Quiero practicar con un proceso', siguiente: 'lab-elegir' },
+          {
+            id: 'lab-elegir',
+            tipo: 'decision',
+            label: '¿Construir o comprender?',
+            si: 'lab-lienzo',
+            no: 'lab-sim',
+            siTexto: 'modelar en el lienzo',
+            noTexto: 'recorrer o evaluar',
+          },
+          { id: 'lab-lienzo', tipo: 'tarea', label: 'Dibujar y editar el proceso en el Lienzo BPMN', siguiente: 'lab-fin' },
+          {
+            id: 'lab-sim',
+            tipo: 'decision',
+            label: '¿Recorrer paso a paso?',
+            si: 'lab-simulador',
+            no: 'lab-sandbox',
+            siTexto: 'abrir Token Simulation',
+            noTexto: 'evaluar criterios',
+          },
+          { id: 'lab-simulador', tipo: 'tarea', label: 'Avanzar tokens y tomar decisiones en cada compuerta', siguiente: 'lab-fin' },
+          {
+            id: 'lab-sandbox',
+            tipo: 'decision',
+            label: '¿Evaluar decisiones?',
+            si: 'lab-sandbox-tarea',
+            no: 'lab-mapa',
+            siTexto: 'resolver el Sandbox',
+            noTexto: 'ver el mapa conceptual',
+          },
+          { id: 'lab-sandbox-tarea', tipo: 'tarea', label: 'Resolver las situaciones del Sandbox y revisar la explicación', siguiente: 'lab-mapa' },
+          { id: 'lab-mapa', tipo: 'tarea', label: 'Explorar el mapa conceptual de relaciones BPMN', siguiente: 'lab-fin' },
+          { id: 'lab-fin', tipo: 'fin', label: 'Proceso comprendido y documentado' },
+        ]}
+      />
 
       <nav className="bpmn-lab__tabs" aria-label="Herramientas BPMN">
         {TABS.map((t) => (

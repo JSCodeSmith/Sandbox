@@ -1,8 +1,10 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { DefinicionAnimada, FlujoPasoAPaso } from './BpmnFlujo'
 import './BpmnVisual.css'
 
 /* Diagrama interactivo: BPMN como centro y sus conexiones con el ecosistema
-   de gestión de procesos. Al pasar el ratón o hacer clic se ilumina la relación. */
+   de gestión de procesos. Al pasar el ratón o hacer clic se ilumina la relación.
+   Incluye recorrido guiado (Anterior / Siguiente / Auto / Reiniciar). */
 
 const CONCEPTOS = [
   {
@@ -96,11 +98,56 @@ const ALTO_NODO = 76
 const CENTRO_X = 500
 const CENTRO_Y = 282
 
+const BTN = {
+  padding: '6px 11px',
+  borderRadius: 8,
+  border: '1px solid #334155',
+  background: '#161b26',
+  color: '#e2e8f0',
+  fontSize: 12,
+  fontWeight: 700,
+  cursor: 'pointer',
+}
+
 export default function BpmnRelacion() {
   const [activo, setActivo] = useState('bpms')
   const [encima, setEncima] = useState(null)
+  const [indice, setIndice] = useState(1)
+  const [auto, setAuto] = useState(false)
   const visible = encima ?? activo
   const detalle = CONCEPTOS.find((c) => c.id === visible)
+
+  const seleccionar = (id) => {
+    const idx = CONCEPTOS.findIndex((c) => c.id === id)
+    if (idx >= 0) setIndice(idx)
+    setActivo(id)
+  }
+
+  const paso = (delta) => {
+    setAuto(false)
+    const siguiente = (indice + delta + CONCEPTOS.length) % CONCEPTOS.length
+    setIndice(siguiente)
+    setActivo(CONCEPTOS[siguiente].id)
+  }
+
+  const reiniciar = () => {
+    setAuto(false)
+    setIndice(1)
+    setActivo('bpms')
+  }
+
+  useEffect(() => {
+    if (!auto) return undefined
+    const timer = setInterval(() => {
+      setIndice((prev) => (prev + 1) % CONCEPTOS.length)
+    }, 1700)
+    return () => clearInterval(timer)
+  }, [auto])
+
+  useEffect(() => {
+    if (!auto) return
+    setActivo(CONCEPTOS[indice]?.id ?? 'bpms')
+  }, [auto, indice])
 
   return (
     <section className="doc-card doc-card--full bpmn-relacion" id="bpmn-relacion">
@@ -115,6 +162,74 @@ export default function BpmnRelacion() {
           </p>
         </div>
       </div>
+
+      <DefinicionAnimada
+        icono="🧩"
+        etiqueta="Definición"
+        titulo="BPMN es el lenguaje de procesos dentro de un ecosistema de notaciones"
+        texto="BPMN no trabaja solo: BPM aporta la disciplina de gestión, BPMS ejecuta los modelos, DMN modela decisiones, CMMN cubre casos flexibles y UML describe el software. Cada notación responde una pregunta distinta."
+        puntos={[
+          'BPMN responde «qué hace el negocio y en qué orden».',
+          'DMN responde «cómo se decide»; CMMN, «qué casos no tienen orden fijo».',
+          'Un BPMS convierte el diagrama BPMN en tareas ejecutables.',
+        ]}
+        herramientas={['SVG animado (SMIL)', 'Framer Motion', 'bpmn-js']}
+        tipo="orbitas"
+        color="#a78bfa"
+      />
+
+      <FlujoPasoAPaso
+        titulo="Cómo funciona: ¿cuándo usar cada notación?"
+        subtitulo="Un diagrama de decisión para elegir la herramienta correcta. Cambia entre Sí y No para ver el camino activo."
+        color="#a78bfa"
+        icono="🧭"
+        nodos={[
+          { id: 'rel-inicio', tipo: 'inicio', label: 'Necesito modelar algo', siguiente: 'rel-estructurado' },
+          {
+            id: 'rel-estructurado',
+            tipo: 'decision',
+            label: '¿El proceso está estructurado?',
+            si: 'rel-bpmn',
+            no: 'rel-reglas',
+            siTexto: 'usar BPMN 2.0',
+            noTexto: 'revisar si son reglas o un caso flexible',
+          },
+          { id: 'rel-bpmn', tipo: 'tarea', label: 'Modelar el proceso con BPMN', siguiente: 'rel-ejecutar' },
+          {
+            id: 'rel-reglas',
+            tipo: 'decision',
+            label: '¿Son decisiones o reglas?',
+            si: 'rel-dmn',
+            no: 'rel-flexible',
+            siTexto: 'delegar en una tabla DMN',
+            noTexto: 'evaluar CMMN o UML',
+          },
+          { id: 'rel-dmn', tipo: 'tarea', label: 'Modelar decisiones con DMN', siguiente: 'rel-fin' },
+          {
+            id: 'rel-flexible',
+            tipo: 'decision',
+            label: '¿Es un caso con orden flexible?',
+            si: 'rel-cmmn',
+            no: 'rel-uml',
+            siTexto: 'usar CMMN',
+            noTexto: 'usar UML para el software',
+          },
+          { id: 'rel-cmmn', tipo: 'tarea', label: 'Modelar el caso con CMMN', siguiente: 'rel-fin' },
+          { id: 'rel-uml', tipo: 'tarea', label: 'Detallar el sistema con UML', siguiente: 'rel-fin' },
+          {
+            id: 'rel-ejecutar',
+            tipo: 'decision',
+            label: '¿Se va a ejecutar?',
+            si: 'rel-bpms',
+            no: 'rel-fin',
+            siTexto: 'desplegar en un BPMS',
+            noTexto: 'solo documentar el proceso',
+          },
+          { id: 'rel-bpms', tipo: 'tarea', label: 'Ejecutar en BPMS y medir', siguiente: 'rel-fin' },
+          { id: 'rel-fin', tipo: 'fin', label: 'Notación elegida' },
+        ]}
+        nota="La regla es simple: si el orden importa y debe ejecutarse, BPMN; si la decisión es compleja, DMN; si cada caso sigue pasos distintos, CMMN."
+      />
 
       <div className="bpmn-relacion__scroll">
         <svg
@@ -168,7 +283,7 @@ export default function BpmnRelacion() {
                   tabIndex={0}
                   aria-label={`Ver relación con ${concepto.nombre}`}
                   className={`bpmn-relacion__nodo ${iluminado ? 'is-activo' : ''}`}
-                  onClick={() => setActivo(concepto.id)}
+                  onClick={() => seleccionar(concepto.id)}
                   onMouseEnter={() => setEncima(concepto.id)}
                   onMouseLeave={() => setEncima(null)}
                   onFocus={() => setEncima(concepto.id)}
@@ -176,7 +291,7 @@ export default function BpmnRelacion() {
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
                       e.preventDefault()
-                      setActivo(concepto.id)
+                      seleccionar(concepto.id)
                     }
                   }}
                 >
@@ -260,6 +375,53 @@ export default function BpmnRelacion() {
             </text>
           </g>
         </svg>
+      </div>
+
+      <div
+        style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: 8,
+          marginTop: 10,
+          padding: '8px 10px',
+          borderRadius: 10,
+          background: '#12131a',
+          border: '1px solid #262836',
+          fontSize: 12,
+        }}
+      >
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>
+          <button type="button" onClick={() => paso(-1)} style={BTN}>
+            ⟵ Anterior
+          </button>
+          <button
+            type="button"
+            onClick={() => paso(1)}
+            style={{ ...BTN, border: '1px solid #3b82f6', background: '#172554', color: '#eff6ff' }}
+          >
+            Siguiente ⟶
+          </button>
+          <button
+            type="button"
+            onClick={() => setAuto((valor) => !valor)}
+            style={
+              auto
+                ? { ...BTN, border: '1px solid #f59e0b', background: '#451a03', color: '#fef3c7' }
+                : { ...BTN, border: '1px solid #22c55e', background: '#052e16', color: '#dcfce7' }
+            }
+          >
+            {auto ? '⏸ Pausar' : '▶ Auto'}
+          </button>
+          <button type="button" onClick={reiniciar} style={BTN}>
+            ↺ Reiniciar
+          </button>
+        </div>
+        <span style={{ color: '#94a3b8', fontSize: 11.5 }}>
+          Recorrido guiado · <strong style={{ color: '#facc15' }}>{indice + 1}</strong> de{' '}
+          {CONCEPTOS.length}
+        </span>
       </div>
 
       <div className="bpmn-relacion__detalle" aria-live="polite">
