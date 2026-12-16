@@ -1,7 +1,15 @@
-import FlujoProceso from './BpmnFlujo'
-
-/* Los seis procesos empresariales que aparecen en el apunte BPMN.
-   Cada uno tiene su flujo principal, roles y decisiones que cambian el camino. */
+import { useEffect, useMemo, useRef, useState } from 'react'
+import {
+  ReactFlow,
+  Background,
+  Controls,
+  Handle,
+  Position,
+  useReactFlow,
+  ReactFlowProvider,
+} from '@xyflow/react'
+import '@xyflow/react/dist/style.css'
+import './BpmnVisual.css'
 
 const ROLES = {
   empleado: '#60a5fa',
@@ -344,6 +352,742 @@ const procesos = [
   },
 ]
 
+function BpmnProcesoNode({ data, selected }) {
+  const { tipo, label, rol, colorRol, activo, visitado, esRama } = data
+  const esEvento = tipo === 'inicio' || tipo === 'fin'
+  const esDecision = tipo === 'decision'
+
+  const borderColor = activo
+    ? '#facc15'
+    : selected
+      ? '#38bdf8'
+      : tipo === 'inicio'
+        ? '#4ade80'
+        : tipo === 'fin'
+          ? '#f87171'
+          : esDecision
+            ? '#fbbf24'
+            : '#3b82f6'
+
+  return (
+    <div
+      style={{
+        padding: esEvento ? '10px 14px' : esDecision ? '10px 14px' : '8px 12px',
+        minWidth: esEvento ? 104 : esDecision ? 132 : 154,
+        borderRadius: esEvento ? 999 : esDecision ? 12 : 10,
+        background: activo
+          ? '#1e293b'
+          : tipo === 'inicio'
+            ? '#0d2a1b'
+            : tipo === 'fin'
+              ? '#2a0f14'
+              : esDecision
+                ? '#2c2109'
+                : '#10233f',
+        border: `2px solid ${borderColor}`,
+        borderTop: !esEvento && !esDecision && colorRol ? `4px solid ${colorRol}` : undefined,
+        opacity: visitado || activo ? 1 : 0.86,
+        transform: activo ? 'scale(1.04)' : 'scale(1)',
+        transition: 'all 0.2s ease',
+        color: '#f4f4f6',
+        textAlign: 'center',
+        fontSize: '12px',
+        lineHeight: 1.25,
+        boxShadow: activo
+          ? '0 0 0 3px rgba(250, 204, 21, 0.35), 0 8px 20px rgba(0,0,0,0.45)'
+          : selected
+            ? '0 0 0 2px rgba(56, 189, 248, 0.4), 0 6px 16px rgba(0,0,0,0.35)'
+            : '0 6px 16px rgba(0,0,0,0.35)',
+      }}
+    >
+      <Handle type="target" position={Position.Left} style={{ opacity: 0.4 }} />
+      <Handle type="target" position={Position.Top} id="top" style={{ opacity: 0.4 }} />
+
+      {activo && (
+        <div
+          style={{
+            fontSize: '9px',
+            fontWeight: 800,
+            color: '#facc15',
+            letterSpacing: '0.08em',
+            marginBottom: 2,
+          }}
+        >
+          ● TOKEN ACTIVO
+        </div>
+      )}
+
+      <div style={{ fontWeight: 700 }}>{label}</div>
+
+      <div
+        style={{
+          marginTop: 4,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: 6,
+          fontSize: '10px',
+          fontWeight: 700,
+          textTransform: 'uppercase',
+          letterSpacing: '0.05em',
+          color: colorRol ?? '#93c5fd',
+        }}
+      >
+        {rol && <span>{rol}</span>}
+        {esRama && <span style={{ color: '#fde68a' }}>· Rama</span>}
+      </div>
+
+      <Handle type="source" position={Position.Right} style={{ opacity: 0.4 }} />
+      <Handle type="source" position={Position.Bottom} id="bottom" style={{ opacity: 0.4 }} />
+    </div>
+  )
+}
+
+const nodeTypes = { bpmnProcesoNode: BpmnProcesoNode }
+
+function construirGrafoProceso(proceso, { activeId, visitedIds, activeEdges }) {
+  const colorRol = Object.fromEntries((proceso.roles ?? []).map((r) => [r.nombre, r.color]))
+  const colStep = 215
+  const rowStep = 135
+  const posById = new Map()
+  const mainIndexById = new Map()
+  const ramaMetaById = new Map()
+
+  proceso.nodos.forEach((n, idx) => mainIndexById.set(n.id, idx))
+  for (const r of proceso.ramas ?? []) {
+    r.nodos.forEach((rn, j) => {
+      ramaMetaById.set(rn.id, { rama: r, index: j })
+    })
+  }
+
+  const rfNodes = proceso.nodos.map((nodo, idx) => {
+    const position = { x: idx * colStep + 24, y: 40 }
+    posById.set(nodo.id, position)
+    return {
+      id: nodo.id,
+      type: 'bpmnProcesoNode',
+      position,
+      selected: nodo.id === activeId,
+      data: {
+        ...nodo,
+        colorRol: colorRol[nodo.rol],
+        activo: nodo.id === activeId,
+        visitado: visitedIds.has(nodo.id),
+        esRama: false,
+      },
+    }
+  })
+
+  const rfEdges = []
+  for (let i = 1; i < proceso.nodos.length; i++) {
+    const prev = proceso.nodos[i - 1]
+    const curr = proceso.nodos[i]
+    const edgeId = `${prev.id}->${curr.id}`
+    const enCamino = activeEdges.has(edgeId)
+    rfEdges.push({
+      id: edgeId,
+      source: prev.id,
+      target: curr.id,
+      label: prev.tipo === 'decision' ? prev.salida ?? 'Sí' : undefined,
+      animated: enCamino,
+      style: {
+        stroke: enCamino ? '#facc15' : '#7c8aa5',
+        strokeWidth: enCamino ? 2.6 : 1.8,
+      },
+      labelStyle: {
+        fill: enCamino ? '#fef08a' : '#cbd5e1',
+        fontWeight: 700,
+        fontSize: 11,
+      },
+    })
+  }
+
+  for (const r of proceso.ramas ?? []) {
+    const nivel = r.nivel ?? 1
+    const origenPos = posById.get(r.desde) ?? { x: 120, y: 40 }
+    const baseX = origenPos.x
+
+    r.nodos.forEach((rn, j) => {
+      const position = { x: baseX + j * colStep, y: 40 + nivel * rowStep }
+      posById.set(rn.id, position)
+      rfNodes.push({
+        id: rn.id,
+        type: 'bpmnProcesoNode',
+        position,
+        selected: rn.id === activeId,
+        data: {
+          ...rn,
+          colorRol: colorRol[rn.rol],
+          activo: rn.id === activeId,
+          visitado: visitedIds.has(rn.id),
+          esRama: true,
+        },
+      })
+
+      if (j === 0) {
+        const edgeId = `${r.desde}->${rn.id}`
+        const enCamino = activeEdges.has(edgeId)
+        rfEdges.push({
+          id: edgeId,
+          source: r.desde,
+          sourceHandle: 'bottom',
+          target: rn.id,
+          targetHandle: 'top',
+          label: r.etiqueta ?? 'No',
+          animated: enCamino,
+          style: {
+            stroke: enCamino ? '#facc15' : '#fbbf24',
+            strokeWidth: enCamino ? 2.6 : 1.8,
+          },
+          labelStyle: { fill: '#fde68a', fontWeight: 700, fontSize: 11 },
+        })
+      } else {
+        const prevRama = r.nodos[j - 1]
+        const edgeId = `${prevRama.id}->${rn.id}`
+        const enCamino = activeEdges.has(edgeId)
+        rfEdges.push({
+          id: edgeId,
+          source: prevRama.id,
+          target: rn.id,
+          animated: enCamino,
+          style: {
+            stroke: enCamino ? '#facc15' : '#7c8aa5',
+            strokeWidth: enCamino ? 2.6 : 1.8,
+          },
+        })
+      }
+    })
+
+    if (r.vuelveA) {
+      const ultimo = r.nodos[r.nodos.length - 1]
+      const edgeId = `retorno-${ultimo.id}->${r.vuelveA}`
+      const enCamino = activeEdges.has(edgeId)
+      rfEdges.push({
+        id: edgeId,
+        source: ultimo.id,
+        target: r.vuelveA,
+        label: r.etiquetaRetorno ?? '↺ reintentar',
+        animated: true,
+        style: {
+          stroke: enCamino ? '#facc15' : '#94a3b8',
+          strokeDasharray: '5 4',
+          strokeWidth: enCamino ? 2.4 : 1.6,
+        },
+        labelStyle: {
+          fill: enCamino ? '#fef08a' : '#94a3b8',
+          fontSize: 10,
+          fontStyle: 'italic',
+        },
+      })
+    }
+  }
+
+  return { rfNodes, rfEdges, mainIndexById, ramaMetaById, posById }
+}
+
+function ahoraHora() {
+  return new Date().toLocaleTimeString('es-PE', {
+    hour12: false,
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+  })
+}
+
+function ProcesoFlowInner({ proceso, numero }) {
+  const { setCenter } = useReactFlow()
+  const inicioId = proceso.nodos[0]?.id ?? null
+
+  const [activeId, setActiveId] = useState(inicioId)
+  const [selectedId, setSelectedId] = useState(inicioId)
+  const [visitedIds, setVisitedIds] = useState(() => (inicioId ? new Set([inicioId]) : new Set()))
+  const [activeEdges, setActiveEdges] = useState(() => new Set())
+  const [decisionMode, setDecisionMode] = useState('principal') // 'principal' | 'alternativa'
+  const [running, setRunning] = useState(false)
+  const [speedMs, setSpeedMs] = useState(950)
+  const [logs, setLogs] = useState(() => [
+    {
+      ts: ahoraHora(),
+      tag: 'INIT',
+      texto: `Proceso #${numero} listo en "${proceso.nodos[0]?.label ?? 'Inicio'}".`,
+    },
+  ])
+
+  const consoleEndRef = useRef(null)
+
+  const { rfNodes, rfEdges, mainIndexById, ramaMetaById, posById } = useMemo(
+    () => construirGrafoProceso(proceso, { activeId, visitedIds, activeEdges }),
+    [proceso, activeId, visitedIds, activeEdges]
+  )
+
+  const allNodesMap = useMemo(() => {
+    const map = new Map()
+    for (const n of proceso.nodos) map.set(n.id, { ...n, esRama: false, ramaInfo: null })
+    for (const r of proceso.ramas ?? []) {
+      for (const rn of r.nodos) map.set(rn.id, { ...rn, esRama: true, ramaInfo: r })
+    }
+    return map
+  }, [proceso])
+
+  const appendLog = (tag, texto) => {
+    setLogs((prev) => [...prev.slice(-39), { ts: ahoraHora(), tag, texto }])
+  }
+
+  useEffect(() => {
+    consoleEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+  }, [logs])
+
+  const enfocarNodo = (id) => {
+    const pos = posById.get(id)
+    if (pos) {
+      setCenter(pos.x + 80, pos.y + 35, { zoom: 1, duration: 350 })
+    }
+  }
+
+  const ejecutarPaso = () => {
+    if (!activeId) return false
+    const actual = allNodesMap.get(activeId)
+    if (!actual) return false
+
+    if (actual.tipo === 'fin') {
+      setRunning(false)
+      appendLog('FIN', `Proceso finalizado en "${actual.label}".`)
+      return false
+    }
+
+    // Si el nodo actual es una decisión en una rama y el usuario eligió alternativa
+    const ramaDesdeNodo = (proceso.ramas ?? []).find((r) => r.desde === actual.id)
+    if (actual.tipo === 'decision' && decisionMode === 'alternativa' && ramaDesdeNodo?.nodos?.length) {
+      const firstBranchNode = ramaDesdeNodo.nodos[0]
+      const edgeId = `${actual.id}->${firstBranchNode.id}`
+      setActiveId(firstBranchNode.id)
+      setSelectedId(firstBranchNode.id)
+      setVisitedIds((prev) => new Set(prev).add(firstBranchNode.id))
+      setActiveEdges(new Set([edgeId]))
+      appendLog(
+        'DECISIÓN',
+        `"${actual.label}" → ${ramaDesdeNodo.etiqueta ?? 'Alt'}: entra a "${firstBranchNode.label}".`
+      )
+      enfocarNodo(firstBranchNode.id)
+      return true
+    }
+
+    // Si estamos dentro de una rama
+    if (actual.esRama && actual.ramaInfo) {
+      const { rama, index } = ramaMetaById.get(activeId) ?? {}
+      if (rama && typeof index === 'number' && index + 1 < rama.nodos.length) {
+        const nextNode = rama.nodos[index + 1]
+        const edgeId = `${actual.id}->${nextNode.id}`
+        setActiveId(nextNode.id)
+        setSelectedId(nextNode.id)
+        setVisitedIds((prev) => new Set(prev).add(nextNode.id))
+        setActiveEdges(new Set([edgeId]))
+        appendLog('RAMA', `Avanza en rama a "${nextNode.label}" (${nextNode.rol ?? 'Sistema'}).`)
+        enfocarNodo(nextNode.id)
+        return true
+      }
+
+      if (rama?.vuelveA) {
+        const target = allNodesMap.get(rama.vuelveA)
+        const edgeId = `retorno-${actual.id}->${rama.vuelveA}`
+        setActiveId(rama.vuelveA)
+        setSelectedId(rama.vuelveA)
+        setVisitedIds((prev) => new Set(prev).add(rama.vuelveA))
+        setActiveEdges(new Set([edgeId]))
+        appendLog(
+          'RETORNO',
+          `${rama.etiquetaRetorno ?? '↺'} desde "${actual.label}" hacia "${target?.label ?? rama.vuelveA}".`
+        )
+        enfocarNodo(rama.vuelveA)
+        return true
+      }
+
+      setRunning(false)
+      appendLog('FIN', `Rama finalizada en "${actual.label}".`)
+      return false
+    }
+
+    // Flujo principal
+    const idxMain = mainIndexById.get(activeId) ?? -1
+    if (idxMain + 1 < proceso.nodos.length) {
+      const nextNode = proceso.nodos[idxMain + 1]
+      const edgeId = `${actual.id}->${nextNode.id}`
+      setActiveId(nextNode.id)
+      setSelectedId(nextNode.id)
+      setVisitedIds((prev) => new Set(prev).add(nextNode.id))
+      setActiveEdges(new Set([edgeId]))
+
+      if (actual.tipo === 'decision') {
+        appendLog(
+          'DECISIÓN',
+          `"${actual.label}" → ${actual.salida ?? 'Sí'}: continúa a "${nextNode.label}".`
+        )
+      } else {
+        appendLog(
+          'PASO',
+          `"${actual.label}" → "${nextNode.label}"${nextNode.rol ? ` [${nextNode.rol}]` : ''}.`
+        )
+      }
+      enfocarNodo(nextNode.id)
+      return true
+    }
+
+    setRunning(false)
+    appendLog('FIN', `Flujo completado en "${actual.label}".`)
+    return false
+  }
+
+  useEffect(() => {
+    if (!running) return
+    const timer = setInterval(() => {
+      const ok = ejecutarPaso()
+      if (!ok) setRunning(false)
+    }, speedMs)
+    return () => clearInterval(timer)
+  })
+
+  const reiniciar = () => {
+    setRunning(false)
+    setActiveId(inicioId)
+    setSelectedId(inicioId)
+    setVisitedIds(inicioId ? new Set([inicioId]) : new Set())
+    setActiveEdges(new Set())
+    setLogs([
+      {
+        ts: ahoraHora(),
+        tag: 'RESET',
+        texto: `Proceso #${numero} reiniciado en "${proceso.nodos[0]?.label ?? 'Inicio'}".`,
+      },
+    ])
+    if (inicioId) enfocarNodo(inicioId)
+  }
+
+  const inspeccionado = allNodesMap.get(selectedId ?? activeId)
+  const ramaDesdeActual = (proceso.ramas ?? []).find((r) => r.desde === inspeccionado?.id)
+
+  return (
+    <div className="bpmn-proceso">
+      <div className="bpmn-proceso__head">
+        <span className="bpmn-proceso__icono" aria-hidden="true">
+          🏭 #{numero}
+        </span>
+        <div>
+          <h4>{proceso.titulo}</h4>
+          <p>{proceso.subtitulo}</p>
+        </div>
+      </div>
+
+      {proceso.roles?.length > 0 && (
+        <div className="bpmn-leyenda" aria-label="Roles del proceso">
+          {proceso.roles.map((r) => (
+            <span key={r.nombre} className="bpmn-leyenda__rol">
+              <i style={{ background: r.color }} />
+              {r.nombre}
+            </span>
+          ))}
+        </div>
+      )}
+
+      {/* Controles paso a paso y animación */}
+      <div
+        style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          gap: '8px',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          padding: '8px 10px',
+          borderRadius: '10px',
+          background: '#12131a',
+          border: '1px solid #262836',
+          marginBottom: '10px',
+          fontSize: '12px',
+        }}
+      >
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center' }}>
+          <button
+            type="button"
+            onClick={() => {
+              setRunning(false)
+              ejecutarPaso()
+            }}
+            style={{
+              padding: '5px 10px',
+              borderRadius: '7px',
+              border: '1px solid #3b82f6',
+              background: '#172554',
+              color: '#eff6ff',
+              fontWeight: 700,
+              cursor: 'pointer',
+            }}
+          >
+            ⏭ Paso a paso
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setRunning((r) => !r)}
+            style={{
+              padding: '5px 10px',
+              borderRadius: '7px',
+              border: `1px solid ${running ? '#f59e0b' : '#22c55e'}`,
+              background: running ? '#451a03' : '#052e16',
+              color: '#f8fafc',
+              fontWeight: 700,
+              cursor: 'pointer',
+            }}
+          >
+            {running ? '⏸ Pausar' : '▶ Animar'}
+          </button>
+
+          <button
+            type="button"
+            onClick={reiniciar}
+            style={{
+              padding: '5px 10px',
+              borderRadius: '7px',
+              border: '1px solid #475569',
+              background: '#1e293b',
+              color: '#e2e8f0',
+              fontWeight: 600,
+              cursor: 'pointer',
+            }}
+          >
+            ↺ Reiniciar
+          </button>
+        </div>
+
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
+          <label style={{ display: 'flex', alignItems: 'center', gap: '4px', color: '#cbd5e1' }}>
+            Compuerta:
+            <select
+              value={decisionMode}
+              onChange={(e) => {
+                setDecisionMode(e.target.value)
+                appendLog(
+                  'CONFIG',
+                  `Compuertas en modo "${e.target.value === 'principal' ? 'Salida principal' : 'Rama alternativa'}".`
+                )
+              }}
+              style={{
+                background: '#0b0c10',
+                color: '#f8fafc',
+                border: '1px solid #334155',
+                borderRadius: '6px',
+                padding: '3px 6px',
+                fontSize: '11px',
+              }}
+            >
+              <option value="principal">Salida principal</option>
+              <option value="alternativa">Rama alternativa</option>
+            </select>
+          </label>
+
+          <label style={{ display: 'flex', alignItems: 'center', gap: '4px', color: '#cbd5e1' }}>
+            Velocidad:
+            <select
+              value={speedMs}
+              onChange={(e) => setSpeedMs(Number(e.target.value))}
+              style={{
+                background: '#0b0c10',
+                color: '#f8fafc',
+                border: '1px solid #334155',
+                borderRadius: '6px',
+                padding: '3px 6px',
+                fontSize: '11px',
+              }}
+            >
+              <option value={1400}>Lenta (1.4s)</option>
+              <option value={950}>Normal (0.95s)</option>
+              <option value={500}>Rápida (0.5s)</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      {/* Diagrama React Flow */}
+      <div
+        style={{
+          height: 310,
+          borderRadius: 12,
+          overflow: 'hidden',
+          border: '1px solid #262630',
+          background: '#0c0c10',
+        }}
+      >
+        <ReactFlow
+          nodes={rfNodes}
+          edges={rfEdges}
+          nodeTypes={nodeTypes}
+          onNodeClick={(_, node) => {
+            setSelectedId(node.id)
+            appendLog('INSPECT', `Seleccionado "${node.data?.label ?? node.id}".`)
+          }}
+          fitView
+          nodesDraggable
+          nodesConnectable={false}
+          elementsSelectable
+        >
+          <Background color="rgba(148,163,184,.08)" gap={24} />
+          <Controls showInteractive={false} />
+        </ReactFlow>
+      </div>
+
+      {/* Selección inteligente + Consola de depuración */}
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+          gap: '10px',
+          marginTop: '10px',
+        }}
+      >
+        <div
+          style={{
+            padding: '10px 12px',
+            borderRadius: '10px',
+            background: '#101218',
+            border: '1px solid #252836',
+            fontSize: '12px',
+          }}
+        >
+          <div style={{ fontWeight: 700, color: '#38bdf8', marginBottom: 6 }}>
+            🎯 Selección inteligente
+          </div>
+          {inspeccionado ? (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 4, color: '#e2e8f0' }}>
+              <div>
+                <strong>Paso:</strong> {inspeccionado.label}
+              </div>
+              <div>
+                <strong>Tipo BPMN:</strong> {inspeccionado.tipo}
+                {inspeccionado.esRama ? ' (rama)' : ' (flujo principal)'}
+              </div>
+              <div>
+                <strong>Responsable:</strong> {inspeccionado.rol ?? 'Evento / Sistema'}
+              </div>
+              <div>
+                <strong>Estado:</strong>{' '}
+                {inspeccionado.id === activeId
+                  ? 'Token activo ahora'
+                  : visitedIds.has(inspeccionado.id)
+                    ? 'Visitado'
+                    : 'Pendiente'}
+              </div>
+              {inspeccionado.tipo === 'decision' && (
+                <div style={{ color: '#fde68a' }}>
+                  <strong>Salida principal:</strong> {inspeccionado.salida ?? 'Sí'} ·{' '}
+                  <strong>Rama:</strong> {ramaDesdeActual?.etiqueta ?? '—'} (
+                  {ramaDesdeActual?.nodos?.[0]?.label ?? 'sin rama'})
+                </div>
+              )}
+              {inspeccionado.esRama && inspeccionado.ramaInfo?.vuelveA && (
+                <div style={{ color: '#cbd5e1' }}>
+                  <strong>Retorno:</strong> {inspeccionado.ramaInfo.etiquetaRetorno ?? '↺'} →{' '}
+                  {allNodesMap.get(inspeccionado.ramaInfo.vuelveA)?.label ??
+                    inspeccionado.ramaInfo.vuelveA}
+                </div>
+              )}
+              {inspeccionado.id !== activeId && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveId(inspeccionado.id)
+                    setVisitedIds((prev) => new Set(prev).add(inspeccionado.id))
+                    appendLog('JUMP', `Token movido a "${inspeccionado.label}".`)
+                    enfocarNodo(inspeccionado.id)
+                  }}
+                  style={{
+                    marginTop: 4,
+                    alignSelf: 'flex-start',
+                    padding: '4px 8px',
+                    borderRadius: '6px',
+                    border: '1px solid #38bdf8',
+                    background: '#0c4a6e',
+                    color: '#f0f9ff',
+                    fontSize: '11px',
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                  }}
+                >
+                  Mover token aquí
+                </button>
+              )}
+            </div>
+          ) : null}
+        </div>
+
+        <div
+          style={{
+            padding: '10px 12px',
+            borderRadius: '10px',
+            background: '#090a0e',
+            border: '1px solid #252836',
+            fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
+            fontSize: '11px',
+            maxHeight: '155px',
+            overflowY: 'auto',
+          }}
+        >
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              marginBottom: 6,
+              color: '#94a3b8',
+              fontWeight: 700,
+            }}
+          >
+            <span>🖥 Consola de depuración</span>
+            <button
+              type="button"
+              onClick={() => setLogs([])}
+              style={{
+                background: 'transparent',
+                border: '1px solid #334155',
+                color: '#cbd5e1',
+                borderRadius: '5px',
+                padding: '1px 6px',
+                fontSize: '10px',
+                cursor: 'pointer',
+              }}
+            >
+              Limpiar
+            </button>
+          </div>
+          {logs.length === 0 ? (
+            <div style={{ color: '#64748b' }}>Sin eventos en consola.</div>
+          ) : (
+            logs.map((item, i) => (
+              <div key={i} style={{ marginBottom: 4, lineHeight: 1.35, color: '#cbd5e1' }}>
+                <span style={{ color: '#64748b' }}>[{item.ts}]</span>{' '}
+                <span style={{ color: '#facc15', fontWeight: 700 }}>{item.tag}</span>{' '}
+                <span>{item.texto}</span>
+              </div>
+            ))
+          )}
+          <div ref={consoleEndRef} />
+        </div>
+      </div>
+
+      {proceso.nota && (
+        <p style={{ marginTop: 10, fontSize: 12, color: '#94a3b8', lineHeight: 1.45 }}>
+          {proceso.nota}
+        </p>
+      )}
+    </div>
+  )
+}
+
+function ProcesoFlowCard({ proceso, numero }) {
+  return (
+    <ReactFlowProvider>
+      <ProcesoFlowInner proceso={proceso} numero={numero} />
+    </ReactFlowProvider>
+  )
+}
+
 export default function BpmnProcesos() {
   return (
     <section className="doc-card doc-card--full bpmn-procesos" id="bpmn-procesos">
@@ -352,26 +1096,15 @@ export default function BpmnProcesos() {
         <div>
           <h3>Ejemplos de Procesos Empresariales</h3>
           <p>
-            Seis procesos completos con figuras geométricas BPMN, roles y
-            decisiones que cambian el camino. Usa la leyenda para identificar
-            quién hace cada tarea y sigue las flechas para leer el flujo.
+            Seis procesos completos con figuras geométricas BPMN, roles,
+            decisiones, ejecución paso a paso, selección inteligente y consola.
           </p>
         </div>
       </div>
 
       <div className="bpmn-procesos__lista">
         {procesos.map((proceso, i) => (
-          <FlujoProceso
-            key={proceso.id}
-            numero={i + 1}
-            titulo={proceso.titulo}
-            subtitulo={proceso.subtitulo}
-            roles={proceso.roles}
-            nodos={proceso.nodos}
-            ramas={proceso.ramas}
-            nota={proceso.nota}
-            icono="🏭"
-          />
+          <ProcesoFlowCard key={proceso.id} proceso={proceso} numero={i + 1} />
         ))}
       </div>
     </section>

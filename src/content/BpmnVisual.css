@@ -16,7 +16,11 @@
   font-size: 1.2rem;
   border-radius: 12px;
   border: 1px solid rgba(96, 165, 250, 0.3);
-  background: linear-gradient(135deg, rgba(96, 165, 250, 0.18), rgba(167, 139, 250, 0.12));
+  background: linear-gradient(
+    135deg,
+    rgba(96, 165, 250, 0.18),
+    rgba(167, 139, 250, 0.12)
+  );
 }
 
 .bpmn-seccion__head h3 {
@@ -183,7 +187,7 @@
 }
 
 .bpmn-svg text {
-  font-family: 'Rajdhani', system-ui, sans-serif;
+  font-family: "Rajdhani", system-ui, sans-serif;
 }
 
 .bpmn-tarea-label {
@@ -311,7 +315,9 @@
 }
 
 .bpmn-relacion__nodo rect {
-  transition: fill 0.18s ease, stroke 0.18s ease;
+  transition:
+    fill 0.18s ease,
+    stroke 0.18s ease;
 }
 
 .bpmn-relacion__nodo:hover rect,
@@ -320,7 +326,9 @@
 }
 
 .bpmn-relacion__linea {
-  transition: stroke 0.18s ease, stroke-width 0.18s ease;
+  transition:
+    stroke 0.18s ease,
+    stroke-width 0.18s ease;
 }
 
 .bpmn-relacion__linea.is-activa {
@@ -328,13 +336,13 @@
 }
 
 .bpmn-relacion__nombre {
-  font-family: 'Rajdhani', system-ui, sans-serif;
+  font-family: "Rajdhani", system-ui, sans-serif;
   font-size: 15px;
   font-weight: 700;
 }
 
 .bpmn-relacion__mini {
-  font-family: 'Rajdhani', system-ui, sans-serif;
+  font-family: "Rajdhani", system-ui, sans-serif;
   font-size: 9.5px;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -343,7 +351,7 @@
 
 .bpmn-relacion__hub-title {
   fill: #fff;
-  font-family: 'Rajdhani', system-ui, sans-serif;
+  font-family: "Rajdhani", system-ui, sans-serif;
   font-size: 24px;
   font-weight: 800;
   letter-spacing: 0.04em;
@@ -351,7 +359,7 @@
 
 .bpmn-relacion__hub-sub {
   fill: #93c5fd;
-  font-family: 'Rajdhani', system-ui, sans-serif;
+  font-family: "Rajdhani", system-ui, sans-serif;
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.12em;

@@ -10,12 +10,24 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@logicflow/core": "^2.2.5",
+    "@logicflow/extension": "^2.3.1",
     "@xyflow/react": "^13.1.0",
-    "framer-motion": "^15.0.2",
-    "lucide-react": "^1.89.0",
+    "bpmn-js": "^18.33.1",
+    "bpmn-js-token-simulation": "^1.1.0",
+    "bpmn-visualization": "^0.48.0",
+    "framer-motion": "^15.0.3",
+    "lucide-react": "^1.93.0",
+    "motion": "^15.0.3",
     "prism-react-renderer": "^2.4.1",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "rete": "^2.0.6",
+    "rete-area-plugin": "^2.3.2",
+    "rete-connection-plugin": "^2.0.5",
+    "rete-react-plugin": "^2.1.2",
+    "rete-render-utils": "^2.0.3",
+    "styled-components": "^6.7.0"
   },
   "devDependencies": {
     "@types/react": "^19.3.0",
