@@ -1,0 +1,342 @@
+/* ══════════════════════════════════════════════
+   Página fill() — estilos propios (prefijo fl-)
+   Reutiliza las variables y clases de App.css
+   ══════════════════════════════════════════════ */
+
+/* ---------- Subbloques internos ---------- */
+.fl-subblock {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.fl-subtitle {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* ---------- Lista de parámetros ---------- */
+.fl-param-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--text-soft);
+  line-height: 1.55;
+}
+
+/* ---------- Simulador: presets y argumentos ---------- */
+.fl-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.fl-presets-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.fl-preset-btn {
+  padding: 5px 9px;
+  font-size: 11.5px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  background: var(--bg);
+  color: var(--text-soft);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.fl-preset-btn:hover {
+  border-color: var(--border-hover);
+  color: #fff;
+}
+.fl-preset-btn.active {
+  background: rgba(74, 158, 255, 0.15);
+  border-color: #4a9eff;
+  color: #fff;
+  font-weight: 700;
+}
+
+.fl-args-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+.fl-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-family: ui-monospace, monospace;
+  color: var(--muted);
+}
+.fl-check-field {
+  cursor: pointer;
+}
+.fl-val-input {
+  width: 82px;
+  font-family: ui-monospace, monospace;
+  font-size: 13px;
+}
+.fl-num-input {
+  width: 68px;
+  font-family: ui-monospace, monospace;
+  font-size: 13px;
+}
+.fl-num-input:disabled {
+  opacity: 0.45;
+}
+
+/* ---------- Celdas ---------- */
+.fl-array {
+  padding-top: 22px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.sim-cell.fl-cell {
+  position: relative;
+  min-width: 78px;
+  padding: 10px 11px;
+  gap: 2px;
+}
+.fl-orig-mini {
+  font-size: 10px;
+  font-family: ui-monospace, monospace;
+  color: var(--muted);
+}
+.fl-after-val {
+  font-size: 17px;
+}
+.sim-cell.fl-filled {
+  border-color: #4ade80;
+  background: rgba(74, 222, 128, 0.14);
+  box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.24);
+}
+.fl-badge {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  padding: 1px 6px;
+  border-radius: 10px;
+  background: #4ade80;
+  color: #08120b;
+}
+
+.fl-trace-line {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--text-soft);
+  line-height: 1.5;
+}
+.fl-trace-line code {
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  background: var(--surface-2);
+  padding: 1px 6px;
+  border-radius: 4px;
+  color: #4a9eff;
+}
+
+/* ---------- Bloque de retorno ---------- */
+.fl-return {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  background: var(--bg);
+  border: 1px solid rgba(74, 222, 128, 0.55);
+  border-radius: 10px;
+}
+.fl-return-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.fl-return-value {
+  padding: 6px 16px;
+  font-size: 16px;
+  font-weight: 800;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  color: #4ade80;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.fl-return-type {
+  font-size: 11px;
+  color: var(--muted);
+  font-family: ui-monospace, monospace;
+  text-align: center;
+}
+
+.state-badge.fl-st-mut {
+  color: #fbbf24;
+  font-size: 13px;
+}
+
+/* ---------- Diagrama de secuencia + rango ---------- */
+.fl-flow-expr {
+  font-size: 12.5px;
+  color: var(--text-soft);
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+.fl-flow-expr code {
+  font-family: ui-monospace, monospace;
+  color: #4a9eff;
+}
+
+.fl-range-strip {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.fl-range-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.fl-range-cells {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+}
+.fl-r-cell {
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-soft);
+}
+.fl-r-cell.hit {
+  border-color: rgba(74, 222, 128, 0.6);
+  color: #4ade80;
+}
+.fl-r-cell.excl {
+  border-style: dashed;
+  color: var(--muted);
+}
+
+/* ---------- Mapa conceptual interactivo ---------- */
+.fl-concept {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.fl-concept-flow {
+  height: 460px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg);
+}
+.fl-detail {
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.fl-detail-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+.fl-detail-emoji {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.fl-detail-title {
+  margin: 0;
+  font-size: 18px;
+  font-family: ui-monospace, monospace;
+  color: #fff;
+}
+.fl-detail-sub {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.fl-detail-role {
+  margin: 0 0 6px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+.fl-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.fl-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.fl-meta-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.fl-meta-value {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  font-family: ui-monospace, monospace;
+}
+.fl-detail-hint {
+  margin: 14px 0 0;
+  font-size: 12px;
+  color: var(--muted-2);
+}
+
+.sim-btn-primary:disabled,
+.sim-btn-ghost:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

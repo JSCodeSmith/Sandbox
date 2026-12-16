@@ -1,0 +1,319 @@
+/* ══════════════════════════════════════════════
+   Página Array.from() — estilos propios (prefijo af-)
+   Reutiliza las variables y clases de App.css
+   ══════════════════════════════════════════════ */
+
+/* ---------- Subbloques internos ---------- */
+.af-subblock {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.af-subtitle {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* ---------- Lista de parámetros ---------- */
+.af-param-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--text-soft);
+  line-height: 1.55;
+}
+
+/* ---------- Simulador: presets, mapFn y string custom ---------- */
+.af-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.af-presets-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.af-preset-btn {
+  padding: 5px 9px;
+  font-size: 11.5px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  background: var(--bg);
+  color: var(--text-soft);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.af-preset-btn:hover {
+  border-color: var(--border-hover);
+  color: #fff;
+}
+.af-preset-btn.active {
+  background: rgba(74, 158, 255, 0.15);
+  border-color: #4a9eff;
+  color: #fff;
+  font-weight: 700;
+}
+
+.af-controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+.af-map-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+.af-map-label {
+  font-size: 11px;
+  font-family: ui-monospace, monospace;
+  color: var(--muted);
+  font-weight: 700;
+}
+.af-map-btn {
+  padding: 4px 8px;
+  font-size: 11px;
+  font-family: ui-monospace, monospace;
+  background: var(--surface);
+  color: var(--text-soft);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.af-map-btn:hover {
+  border-color: var(--border-hover);
+  color: #fff;
+}
+.af-map-btn.active {
+  background: rgba(167, 139, 250, 0.16);
+  border-color: #a78bfa;
+  color: #fff;
+  font-weight: 700;
+}
+
+.af-custom-form {
+  display: flex;
+  gap: 6px;
+}
+.af-custom-input {
+  width: 120px;
+  padding: 6px 10px;
+  font-size: 12.5px;
+}
+
+/* ---------- Celdas ---------- */
+.af-array {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.sim-cell.af-cell {
+  min-width: 74px;
+  padding: 9px 11px;
+}
+.sim-cell.af-missing {
+  border-style: dashed;
+  opacity: 0.72;
+}
+.af-in-val {
+  font-size: 15px;
+  color: #4a9eff;
+}
+.sim-cell.af-out-cell {
+  border-color: rgba(74, 222, 128, 0.65);
+  background: rgba(74, 222, 128, 0.1);
+}
+.af-out-val {
+  font-size: 15px;
+  color: #4ade80;
+}
+
+/* ---------- Bloque de retorno ---------- */
+.af-return {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  background: var(--bg);
+  border: 1px solid rgba(74, 222, 128, 0.55);
+  border-radius: 10px;
+}
+.af-return-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.af-result-array {
+  justify-content: center;
+}
+.af-return-type {
+  font-size: 11px;
+  color: var(--muted);
+  font-family: ui-monospace, monospace;
+  text-align: center;
+}
+
+.state-badge.af-st-ok {
+  color: #4ade80;
+  font-size: 13px;
+}
+
+/* ---------- Diagrama de secuencia + mapFn ---------- */
+.af-flow-expr {
+  font-size: 12.5px;
+  color: var(--text-soft);
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+.af-flow-expr code {
+  font-family: ui-monospace, monospace;
+  color: #4a9eff;
+}
+
+.af-map-strip {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.af-map-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.af-map-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+}
+.af-map-pill {
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid rgba(74, 222, 128, 0.5);
+  color: #4ade80;
+  font-weight: 600;
+}
+
+/* ---------- Mapa conceptual interactivo ---------- */
+.af-concept {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.af-concept-flow {
+  height: 460px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg);
+}
+.af-detail {
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.af-detail-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+.af-detail-emoji {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.af-detail-title {
+  margin: 0;
+  font-size: 18px;
+  font-family: ui-monospace, monospace;
+  color: #fff;
+}
+.af-detail-sub {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.af-detail-role {
+  margin: 0 0 6px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+.af-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.af-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.af-meta-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.af-meta-value {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  font-family: ui-monospace, monospace;
+}
+.af-detail-hint {
+  margin: 14px 0 0;
+  font-size: 12px;
+  color: var(--muted-2);
+}
+
+.sim-btn-primary:disabled,
+.sim-btn-ghost:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

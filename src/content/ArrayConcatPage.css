@@ -1,0 +1,329 @@
+/* ══════════════════════════════════════════════
+   Página concat() — estilos propios (prefijo concat-)
+   Reutiliza las variables y clases de App.css
+   ══════════════════════════════════════════════ */
+
+/* ---------- Subbloques internos ---------- */
+.concat-subblock {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.concat-subtitle {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* ---------- Lista de parámetros ---------- */
+.concat-param-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--text-soft);
+  line-height: 1.55;
+}
+
+/* ---------- Simulador: cajas de origen y destino ---------- */
+.concat-sources-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.concat-box {
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.concat-box.is-active {
+  border-color: #4a9eff;
+  box-shadow: 0 0 0 2px rgba(74, 158, 255, 0.2);
+}
+.concat-box-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.concat-pill {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.concat-pill.base {
+  background: rgba(74, 222, 128, 0.14);
+  color: #4ade80;
+}
+.concat-pill.arg {
+  background: rgba(167, 139, 250, 0.15);
+  color: #c4b5fd;
+}
+.concat-len {
+  font-size: 11px;
+  color: var(--muted);
+  font-family: ui-monospace, monospace;
+}
+.concat-box-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.concat-chip {
+  font-size: 11.5px;
+  font-family: ui-monospace, monospace;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-soft);
+}
+.concat-chip code {
+  color: #4a9eff;
+}
+.concat-chip.pulse-chip {
+  border-color: #fbbf24;
+  color: #fff;
+}
+
+.concat-array {
+  padding-top: 22px;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-height: 78px;
+}
+.sim-cell.concat-cell {
+  position: relative;
+  min-width: 72px;
+  padding: 10px 12px;
+  border-color: rgba(74, 222, 128, 0.45);
+  background: rgba(74, 222, 128, 0.06);
+}
+.sim-cell.concat-cell.nested {
+  border-color: rgba(251, 191, 36, 0.65);
+  background: rgba(251, 191, 36, 0.08);
+}
+.concat-cell-src {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 8px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--text-soft);
+  border: 1px solid var(--border);
+}
+.concat-cell-val {
+  font-size: 13px;
+  font-family: ui-monospace, monospace;
+}
+.concat-placeholder {
+  align-self: center;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-style: italic;
+}
+
+.concat-trace-line {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--text-soft);
+  line-height: 1.5;
+}
+.concat-trace-line code {
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  background: var(--surface-2);
+  padding: 1px 6px;
+  border-radius: 4px;
+  color: #4ade80;
+}
+
+.concat-add-row {
+  margin-top: 10px;
+}
+
+/* ---------- Badges de estado ---------- */
+.state-badge.concat-st-idle {
+  color: var(--muted);
+  font-size: 13px;
+}
+.state-badge.concat-st-merging {
+  color: #fbbf24;
+  font-size: 13px;
+}
+.state-badge.concat-st-done {
+  color: #4ade80;
+  font-size: 13px;
+}
+
+/* ---------- Diagrama de secuencia + combinación ---------- */
+.concat-flow-expr {
+  font-size: 12.5px;
+  color: var(--text-soft);
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+.concat-flow-expr code {
+  font-family: ui-monospace, monospace;
+  color: #4a9eff;
+}
+
+.concat-merge-strip {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.concat-merge-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.concat-merge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+}
+.concat-seg {
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: #fff;
+}
+.concat-seg.base {
+  border-color: rgba(74, 158, 255, 0.5);
+}
+.concat-seg.arr {
+  border-color: rgba(167, 139, 250, 0.5);
+}
+.concat-seg.val {
+  border-color: rgba(251, 191, 36, 0.5);
+}
+.concat-seg.res {
+  border-color: rgba(74, 222, 128, 0.6);
+  color: #4ade80;
+  font-weight: 700;
+}
+.concat-plus {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+/* ---------- Mapa conceptual interactivo ---------- */
+.concat-concept {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.concat-concept-flow {
+  height: 460px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg);
+}
+.concat-detail {
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.concat-detail-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+.concat-detail-emoji {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.concat-detail-title {
+  margin: 0;
+  font-size: 18px;
+  font-family: ui-monospace, monospace;
+  color: #fff;
+}
+.concat-detail-sub {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.concat-detail-role {
+  margin: 0 0 6px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+.concat-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.concat-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.concat-meta-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.concat-meta-value {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  font-family: ui-monospace, monospace;
+}
+.concat-detail-hint {
+  margin: 14px 0 0;
+  font-size: 12px;
+  color: var(--muted-2);
+}
+
+.sim-btn-primary:disabled,
+.sim-btn-ghost:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

@@ -1,0 +1,410 @@
+/* ══════════════════════════════════════════════
+   Página at() — estilos propios (prefijo atp-)
+   Reutiliza las variables y clases de App.css
+   ══════════════════════════════════════════════ */
+
+/* ---------- Subbloques internos ---------- */
+.atp-subblock {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.atp-subtitle {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* ---------- Lista de parámetros ---------- */
+.atp-param-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--text-soft);
+  line-height: 1.55;
+}
+.atp-param-list ul {
+  margin-top: 6px;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* ---------- Simulador: presets e input ---------- */
+.atp-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.atp-presets-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.atp-preset-btn {
+  padding: 5px 9px;
+  font-size: 11.5px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  background: var(--bg);
+  color: var(--text-soft);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.atp-preset-btn:hover {
+  border-color: var(--border-hover);
+  color: #fff;
+}
+.atp-preset-btn.active {
+  background: rgba(74, 158, 255, 0.15);
+  border-color: #4a9eff;
+  color: #fff;
+  font-weight: 700;
+}
+
+.atp-expr-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  padding: 6px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+.atp-expr-prefix {
+  font-size: 13px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  color: #a78bfa;
+  font-weight: 700;
+}
+.atp-num-input {
+  width: 96px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 13px;
+}
+
+/* ---------- Celdas con índice positivo y negativo ---------- */
+.atp-array {
+  padding-top: 22px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.sim-cell.atp-cell {
+  position: relative;
+  min-width: 78px;
+  padding: 10px 12px;
+  gap: 3px;
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s,
+    background 0.25s;
+}
+.atp-pos-idx {
+  font-weight: 800;
+  color: #4a9eff;
+}
+.atp-neg-idx {
+  font-size: 10px;
+  font-family: ui-monospace, monospace;
+  color: #fbbf24;
+}
+.atp-cell-val {
+  font-size: 20px;
+  margin-top: 2px;
+}
+.sim-cell.atp-selected {
+  border-color: #4ade80;
+  background: rgba(74, 222, 128, 0.12);
+  box-shadow:
+    0 0 0 2px rgba(74, 222, 128, 0.3),
+    0 0 20px rgba(74, 222, 128, 0.18);
+}
+.atp-cell-badge {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  padding: 1px 7px;
+  border-radius: 10px;
+  background: #4ade80;
+  color: #08120b;
+}
+
+.atp-trace-line {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--text-soft);
+  line-height: 1.5;
+}
+.atp-trace-line code {
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  background: var(--surface-2);
+  padding: 1px 6px;
+  border-radius: 4px;
+  color: #4a9eff;
+}
+.atp-txt-ok {
+  color: #4ade80;
+  font-weight: 600;
+}
+.atp-txt-err {
+  color: #f87171;
+  font-weight: 600;
+}
+
+/* ---------- Bloque de retorno ---------- */
+.atp-return {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  background: var(--bg);
+  border: 1px dashed var(--border-hover);
+  border-radius: 10px;
+  transition:
+    border-color 0.3s,
+    background 0.3s;
+}
+.atp-return.has {
+  border: 1px solid rgba(74, 222, 128, 0.55);
+  background: rgba(74, 222, 128, 0.06);
+}
+.atp-return.is-undef {
+  border-color: rgba(248, 113, 113, 0.55);
+  background: rgba(248, 113, 113, 0.06);
+}
+.atp-return-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.atp-return-value {
+  min-width: 84px;
+  text-align: center;
+  padding: 6px 16px;
+  font-size: 20px;
+  font-weight: 800;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  color: #4ade80;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.atp-return.is-undef .atp-return-value {
+  color: #f87171;
+}
+.atp-return-type {
+  font-size: 11px;
+  color: var(--muted);
+  font-family: ui-monospace, monospace;
+  text-align: center;
+}
+
+/* ---------- Badges de estado ---------- */
+.state-badge.atp-st-in_bounds {
+  color: #4ade80;
+  font-size: 13px;
+}
+.state-badge.atp-st-out_of_bounds {
+  color: #f87171;
+  font-size: 13px;
+}
+
+/* ---------- Diagrama de secuencia + mapa de índices ---------- */
+.vflow-interact.skipped {
+  opacity: 0.22;
+}
+.atp-toggle {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg);
+}
+.atp-toggle button {
+  padding: 9px 12px;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.atp-toggle button + button {
+  border-left: 1px solid var(--border);
+}
+.atp-toggle button.on {
+  background: rgba(74, 158, 255, 0.15);
+  color: #fff;
+}
+.atp-toggle button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.atp-map-strip {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.atp-map-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.atp-map-cells {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.atp-mini-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 4px;
+  border-radius: 7px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-family: ui-monospace, monospace;
+}
+.atp-mini-cell.hit {
+  border-color: #4ade80;
+  background: rgba(74, 222, 128, 0.14);
+}
+.atp-mini-pos {
+  font-size: 10px;
+  color: #4a9eff;
+  font-weight: 700;
+}
+.atp-mini-val {
+  font-size: 13px;
+  font-weight: 800;
+  color: #fff;
+}
+.atp-mini-neg {
+  font-size: 10px;
+  color: #fbbf24;
+}
+
+/* ---------- Mapa conceptual interactivo ---------- */
+.atp-concept {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.atp-concept-flow {
+  height: 460px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg);
+}
+.atp-detail {
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.atp-detail-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+.atp-detail-emoji {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.atp-detail-title {
+  margin: 0;
+  font-size: 18px;
+  font-family: ui-monospace, monospace;
+  color: #fff;
+}
+.atp-detail-sub {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.atp-detail-role {
+  margin: 0 0 6px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+.atp-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.atp-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.atp-meta-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.atp-meta-value {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  font-family: ui-monospace, monospace;
+}
+.atp-detail-hint {
+  margin: 14px 0 0;
+  font-size: 12px;
+  color: var(--muted-2);
+}
+
+.sim-btn-primary:disabled,
+.sim-btn-ghost:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

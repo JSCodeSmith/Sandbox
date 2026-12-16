@@ -220,6 +220,104 @@ export const knowledge = [
                     description:
                       "Comprueba si todos los elementos del array cumplen con la condición proporcionada.",
                   },
+                  {
+                    id: "array-concat",
+                    emoji: "🔗",
+                    title: "Array.prototype.concat()",
+                    description:
+                      "Combina dos o más arrays y devuelve un nuevo array.",
+                  },
+                  {
+                    id: "array-filter",
+                    emoji: "🧹",
+                    title: "Array.prototype.filter()",
+                    description:
+                      "Devuelve un nuevo array con todos los elementos que pasan la condición del callback, o [] si ninguno cumple.",
+                  },
+                  {
+                    id: "array-at",
+                    emoji: "🎯",
+                    title: "Array.prototype.at()",
+                    description:
+                      "Devuelve el elemento en el índice indicado (positivo o negativo desde el final), o undefined si está fuera de rango.",
+                  },
+                  {
+                    id: "array-join",
+                    emoji: "🧵",
+                    title: "Array.prototype.join()",
+                    description:
+                      "Une todos los elementos de un array en un string usando el separador indicado (o ',' por defecto).",
+                  },
+                  {
+                    id: "array-isarray",
+                    emoji: "🛡️",
+                    title: "Array.isArray()",
+                    description:
+                      "Determina de forma fiable si un valor es un Array real (true o false), distinguiéndolo de objetos y array-likes.",
+                  },
+                  {
+                    id: "array-with",
+                    emoji: "🔁",
+                    title: "Array.prototype.with()",
+                    description:
+                      "Devuelve un nuevo Array con el elemento en el índice indicado (positivo o negativo) reemplazado, sin mutar el original.",
+                  },
+                  {
+                    id: "array-copywithin",
+                    emoji: "📋",
+                    title: "Array.prototype.copyWithin()",
+                    description:
+                      "Copia un rango [start, end) hacia el índice target dentro del mismo Array, mutándolo sin alterar su length.",
+                  },
+                  {
+                    id: "array-reverse",
+                    emoji: "🔄",
+                    title: "Array.prototype.reverse()",
+                    description:
+                      "Invierte el orden de los elementos de un Array in-place sin cambiar su length y devuelve la misma referencia.",
+                  },
+                  {
+                    id: "array-toreversed",
+                    emoji: "🪞",
+                    title: "Array.prototype.toReversed()",
+                    description:
+                      "Devuelve un nuevo Array con los elementos en orden inverso sin mutar el arreglo original.",
+                  },
+                  {
+                    id: "array-fill",
+                    emoji: "🖌️",
+                    title: "Array.prototype.fill()",
+                    description:
+                      "Rellena un rango [start, end) con un valor estático in-place sin alterar length y devuelve el mismo Array.",
+                  },
+                  {
+                    id: "array-from",
+                    emoji: "🏗️",
+                    title: "Array.from()",
+                    description:
+                      "Crea un nuevo Array a partir de un iterable o array-like, aplicando opcionalmente una función mapFn.",
+                  },
+                  {
+                    id: "array-flat",
+                    emoji: "🥞",
+                    title: "Array.prototype.flat()",
+                    description:
+                      "Crea un nuevo Array aplanando subarreglos hasta la profundidad depth (por defecto 1) y eliminando huecos.",
+                  },
+                  {
+                    id: "array-flatmap",
+                    emoji: "⚡",
+                    title: "Array.prototype.flatMap()",
+                    description:
+                      "Aplica una función de mapeo a cada elemento y aplana el resultado en 1 nivel en un nuevo Array sin mutar.",
+                  },
+                  {
+                    id: "array-of",
+                    emoji: "📦",
+                    title: "Array.of()",
+                    description:
+                      "Crea un nuevo Array con cada argumento como elemento, evitando la trampa de un solo número en new Array(n).",
+                  },
                 ],
               },
               {

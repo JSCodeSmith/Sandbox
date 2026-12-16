@@ -1,0 +1,423 @@
+/* ══════════════════════════════════════════════
+   Página filter() — estilos propios (prefijo flt-)
+   Reutiliza las variables y clases de App.css
+   ══════════════════════════════════════════════ */
+
+/* ---------- Subbloques internos ---------- */
+.flt-subblock {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.flt-subtitle {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* ---------- Lista de parámetros ---------- */
+.flt-param-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--text-soft);
+  line-height: 1.55;
+}
+.flt-param-list ul {
+  margin-top: 6px;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* ---------- Simulador: presets y expresión ---------- */
+.flt-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.flt-presets-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.flt-preset-btn {
+  padding: 5px 10px;
+  font-size: 12px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  background: var(--bg);
+  color: var(--text-soft);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.flt-preset-btn:hover {
+  border-color: var(--border-hover);
+  color: #fff;
+}
+.flt-preset-btn.active {
+  background: rgba(74, 158, 255, 0.15);
+  border-color: #4a9eff;
+  color: #fff;
+  font-weight: 700;
+}
+
+.flt-expr-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+.flt-expr-prefix {
+  font-size: 12px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  color: #a78bfa;
+  font-weight: 600;
+}
+.flt-expr-input {
+  flex: 1;
+  min-width: 180px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 13px;
+}
+.flt-expr-error {
+  margin: -6px 0 10px;
+  font-size: 12px;
+  color: #f87171;
+}
+
+/* ---------- Celdas del arreglo en el simulador ---------- */
+.flt-array {
+  padding-top: 24px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.sim-cell.flt-cell {
+  position: relative;
+  min-width: 76px;
+  padding: 10px 12px;
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s,
+    opacity 0.25s,
+    background 0.25s;
+}
+.flt-cell-val {
+  font-size: 13.5px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+}
+.sim-cell.flt-evaluating {
+  border-color: #4a9eff;
+  box-shadow: 0 0 0 2px rgba(74, 158, 255, 0.3);
+}
+.sim-cell.flt-passed {
+  border-color: #4ade80;
+  background: rgba(74, 222, 128, 0.12);
+  box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.25);
+}
+.sim-cell.flt-rejected {
+  opacity: 0.42;
+  border-color: rgba(248, 113, 113, 0.45);
+  background: rgba(248, 113, 113, 0.05);
+}
+
+.flt-cell-badge {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 1px 7px;
+  border-radius: 10px;
+}
+.flt-cell-badge.pass {
+  background: #4ade80;
+  color: #08120b;
+}
+.flt-cell-badge.reject {
+  background: #f87171;
+  color: #140707;
+}
+
+.flt-trace-line {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--text-soft);
+  line-height: 1.5;
+}
+.flt-trace-line code {
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  background: var(--surface-2);
+  padding: 1px 6px;
+  border-radius: 4px;
+  color: #4a9eff;
+}
+.flt-txt-pass {
+  color: #4ade80;
+}
+.flt-txt-reject {
+  color: #f87171;
+}
+
+/* ---------- Contenedor del nuevo arreglo filtrado ---------- */
+.flt-result-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  background: var(--bg);
+  border: 1px dashed var(--border-hover);
+  border-radius: 10px;
+  transition:
+    border-color 0.3s,
+    background 0.3s;
+}
+.flt-result-box.ready {
+  border: 1px solid rgba(74, 222, 128, 0.5);
+  background: rgba(74, 222, 128, 0.05);
+}
+.flt-result-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.flt-result-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 28px;
+  align-items: center;
+}
+.flt-result-chip {
+  font-size: 12px;
+  font-family: ui-monospace, monospace;
+  padding: 4px 9px;
+  border-radius: 7px;
+  background: var(--surface-2);
+  border: 1px solid rgba(74, 222, 128, 0.45);
+  color: #4ade80;
+  font-weight: 700;
+}
+.flt-result-chip code {
+  color: var(--muted);
+  margin-right: 4px;
+}
+.flt-empty-arr {
+  font-size: 12px;
+  font-family: ui-monospace, monospace;
+  color: var(--muted);
+  font-style: italic;
+}
+.flt-result-code {
+  font-size: 11.5px;
+  color: var(--muted);
+  font-family: ui-monospace, monospace;
+}
+.flt-result-code code {
+  color: #fff;
+}
+
+/* ---------- Badges de estado ---------- */
+.state-badge.flt-st-idle {
+  color: var(--muted);
+  font-size: 13px;
+}
+.state-badge.flt-st-running,
+.state-badge.flt-st-stepping {
+  color: #fbbf24;
+  font-size: 13px;
+}
+.state-badge.flt-st-done {
+  color: #4ade80;
+  font-size: 13px;
+}
+
+/* ---------- Diagrama de secuencia + filtrado ---------- */
+.flt-flow-expr {
+  font-size: 12.5px;
+  color: var(--text-soft);
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+.flt-flow-expr code {
+  font-family: ui-monospace, monospace;
+  color: #4a9eff;
+}
+
+.flt-filter-strip {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.flt-filter-strip-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.flt-filter-cells {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.flt-mini-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 4px;
+  border-radius: 7px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-family: ui-monospace, monospace;
+}
+.flt-mini-cell.pass {
+  border-color: #4ade80;
+  background: rgba(74, 222, 128, 0.12);
+}
+.flt-mini-cell.reject {
+  opacity: 0.45;
+  border-color: rgba(248, 113, 113, 0.5);
+  background: rgba(248, 113, 113, 0.06);
+}
+.flt-mini-idx {
+  font-size: 10px;
+  color: #4a9eff;
+  font-weight: 700;
+}
+.flt-mini-val {
+  font-size: 13px;
+  font-weight: 800;
+  color: #fff;
+}
+.flt-mini-tag {
+  font-size: 9.5px;
+  color: var(--text-soft);
+}
+.flt-mini-cell.pass .flt-mini-tag {
+  color: #4ade80;
+  font-weight: 700;
+}
+.flt-mini-cell.reject .flt-mini-tag {
+  color: #f87171;
+}
+
+/* ---------- Mapa conceptual interactivo ---------- */
+.flt-concept {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.flt-concept-flow {
+  height: 460px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg);
+}
+.flt-detail {
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.flt-detail-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+.flt-detail-emoji {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.flt-detail-title {
+  margin: 0;
+  font-size: 18px;
+  font-family: ui-monospace, monospace;
+  color: #fff;
+}
+.flt-detail-sub {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.flt-detail-role {
+  margin: 0 0 6px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+.flt-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.flt-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.flt-meta-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.flt-meta-value {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  font-family: ui-monospace, monospace;
+}
+.flt-detail-hint {
+  margin: 14px 0 0;
+  font-size: 12px;
+  color: var(--muted-2);
+}
+
+.sim-btn-primary:disabled,
+.sim-btn-ghost:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

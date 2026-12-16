@@ -1,0 +1,314 @@
+/* ══════════════════════════════════════════════
+   Página flat() — estilos propios (prefijo ft-)
+   Reutiliza las variables y clases de App.css
+   ══════════════════════════════════════════════ */
+
+/* ---------- Subbloques internos ---------- */
+.ft-subblock {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.ft-subtitle {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* ---------- Lista de parámetros ---------- */
+.ft-param-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--text-soft);
+  line-height: 1.55;
+}
+
+/* ---------- Simulador: presets y depth ---------- */
+.ft-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.ft-presets-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.ft-preset-btn {
+  padding: 5px 9px;
+  font-size: 11.5px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  background: var(--bg);
+  color: var(--text-soft);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.ft-preset-btn:hover {
+  border-color: var(--border-hover);
+  color: #fff;
+}
+.ft-preset-btn.active {
+  background: rgba(74, 158, 255, 0.15);
+  border-color: #4a9eff;
+  color: #fff;
+  font-weight: 700;
+}
+
+.ft-depth-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+.ft-depth-label {
+  font-size: 11px;
+  font-family: ui-monospace, monospace;
+  color: var(--muted);
+  font-weight: 700;
+}
+.ft-depth-btn {
+  padding: 4px 9px;
+  font-size: 11.5px;
+  font-family: ui-monospace, monospace;
+  background: var(--surface);
+  color: var(--text-soft);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.ft-depth-btn:hover {
+  border-color: var(--border-hover);
+  color: #fff;
+}
+.ft-depth-btn.active {
+  background: rgba(167, 139, 250, 0.18);
+  border-color: #a78bfa;
+  color: #fff;
+  font-weight: 700;
+}
+.ft-depth-note {
+  margin-left: auto;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+/* ---------- Celdas ---------- */
+.ft-array {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.sim-cell.ft-cell {
+  min-width: 78px;
+  padding: 9px 11px;
+}
+.sim-cell.ft-hole {
+  border-style: dashed;
+  opacity: 0.65;
+}
+.sim-cell.ft-will-flat {
+  border-color: #fbbf24;
+  background: rgba(251, 191, 36, 0.1);
+}
+.ft-val {
+  font-size: 14px;
+  color: #fff;
+}
+.sim-cell.ft-out-cell {
+  border-color: rgba(74, 222, 128, 0.65);
+  background: rgba(74, 222, 128, 0.1);
+}
+.ft-out-val {
+  font-size: 14px;
+  color: #4ade80;
+}
+
+/* ---------- Bloque de retorno ---------- */
+.ft-return {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  background: var(--bg);
+  border: 1px solid rgba(74, 222, 128, 0.55);
+  border-radius: 10px;
+}
+.ft-return-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.ft-result-array {
+  justify-content: center;
+}
+.ft-return-type {
+  font-size: 11px;
+  color: var(--muted);
+  font-family: ui-monospace, monospace;
+  text-align: center;
+}
+
+.state-badge.ft-st-pure {
+  color: #4ade80;
+  font-size: 13px;
+}
+
+/* ---------- Diagrama de secuencia + niveles ---------- */
+.ft-flow-expr {
+  font-size: 12.5px;
+  color: var(--text-soft);
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+.ft-flow-expr code {
+  font-family: ui-monospace, monospace;
+  color: #4a9eff;
+}
+
+.ft-depth-strip {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.ft-depth-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.ft-depth-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+}
+.ft-d-row {
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-soft);
+}
+.ft-d-row.hit {
+  border-color: rgba(74, 222, 128, 0.55);
+  color: #4ade80;
+}
+
+/* ---------- Mapa conceptual interactivo ---------- */
+.ft-concept {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.ft-concept-flow {
+  height: 460px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg);
+}
+.ft-detail {
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.ft-detail-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+.ft-detail-emoji {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.ft-detail-title {
+  margin: 0;
+  font-size: 18px;
+  font-family: ui-monospace, monospace;
+  color: #fff;
+}
+.ft-detail-sub {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.ft-detail-role {
+  margin: 0 0 6px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+.ft-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.ft-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.ft-meta-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.ft-meta-value {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  font-family: ui-monospace, monospace;
+}
+.ft-detail-hint {
+  margin: 14px 0 0;
+  font-size: 12px;
+  color: var(--muted-2);
+}
+
+.sim-btn-primary:disabled,
+.sim-btn-ghost:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
