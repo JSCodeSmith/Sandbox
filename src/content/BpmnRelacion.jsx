@@ -204,7 +204,8 @@ export default function BpmnRelacion() {
             siTexto: 'delegar en una tabla DMN',
             noTexto: 'evaluar CMMN o UML',
           },
-          { id: 'rel-dmn', tipo: 'tarea', label: 'Modelar decisiones con DMN', siguiente: 'rel-fin' },
+          { id: 'rel-dmn', tipo: 'tarea', label: 'Modelar decisiones con DMN', siguiente: 'rel-fin-dmn' },
+          { id: 'rel-fin-dmn', tipo: 'fin', label: 'Decisión modelada con DMN' },
           {
             id: 'rel-flexible',
             tipo: 'decision',
@@ -214,8 +215,10 @@ export default function BpmnRelacion() {
             siTexto: 'usar CMMN',
             noTexto: 'usar UML para el software',
           },
-          { id: 'rel-cmmn', tipo: 'tarea', label: 'Modelar el caso con CMMN', siguiente: 'rel-fin' },
-          { id: 'rel-uml', tipo: 'tarea', label: 'Detallar el sistema con UML', siguiente: 'rel-fin' },
+          { id: 'rel-cmmn', tipo: 'tarea', label: 'Modelar el caso con CMMN', siguiente: 'rel-fin-cmmn' },
+          { id: 'rel-fin-cmmn', tipo: 'fin', label: 'Caso flexible modelado con CMMN' },
+          { id: 'rel-uml', tipo: 'tarea', label: 'Detallar el sistema con UML', siguiente: 'rel-fin-uml' },
+          { id: 'rel-fin-uml', tipo: 'fin', label: 'Sistema detallado con UML' },
           {
             id: 'rel-ejecutar',
             tipo: 'decision',
@@ -225,8 +228,9 @@ export default function BpmnRelacion() {
             siTexto: 'desplegar en un BPMS',
             noTexto: 'solo documentar el proceso',
           },
-          { id: 'rel-bpms', tipo: 'tarea', label: 'Ejecutar en BPMS y medir', siguiente: 'rel-fin' },
-          { id: 'rel-fin', tipo: 'fin', label: 'Notación elegida' },
+          { id: 'rel-bpms', tipo: 'tarea', label: 'Ejecutar en BPMS y medir', siguiente: 'rel-fin-bpms' },
+          { id: 'rel-fin-bpms', tipo: 'fin', label: 'Proceso ejecutado en BPMS' },
+          { id: 'rel-fin', tipo: 'fin', label: 'Modelo BPMN listo' },
         ]}
         nota="La regla es simple: si el orden importa y debe ejecutarse, BPMN; si la decisión es compleja, DMN; si cada caso sigue pasos distintos, CMMN."
       />

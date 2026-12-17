@@ -185,10 +185,10 @@ export default function BpmnComoFunciona() {
             no: 'cfm-simple',
             siTexto: 'separar con pools y lanes',
             noTexto: 'un único pool',
-            siguiente: 'cfm-decisiones',
           },
           { id: 'cfm-pool', tipo: 'tarea', label: 'Crear pools y lanes', siguiente: 'cfm-decisiones' },
-          { id: 'cfm-simple', tipo: 'tarea', label: 'Un pool, un flujo', siguiente: 'cfm-decisiones' },
+          { id: 'cfm-simple', tipo: 'tarea', label: 'Un pool, un flujo', siguiente: 'cfm-fin-simple' },
+          { id: 'cfm-fin-simple', tipo: 'fin', label: 'Diagrama simple listo' },
           {
             id: 'cfm-decisiones',
             tipo: 'decision',
@@ -199,7 +199,8 @@ export default function BpmnComoFunciona() {
             noTexto: 'solo flujo de secuencia',
           },
           { id: 'cfm-compuerta', tipo: 'tarea', label: 'Añadir compuerta y etiquetar Sí/No', siguiente: 'cfm-contexto' },
-          { id: 'cfm-secuencia', tipo: 'tarea', label: 'Encadenar tareas en secuencia', siguiente: 'cfm-contexto' },
+          { id: 'cfm-secuencia', tipo: 'tarea', label: 'Encadenar tareas en secuencia', siguiente: 'cfm-fin-secuencia' },
+          { id: 'cfm-fin-secuencia', tipo: 'fin', label: 'Flujo secuencial listo' },
           {
             id: 'cfm-contexto',
             tipo: 'decision',
@@ -209,7 +210,8 @@ export default function BpmnComoFunciona() {
             siTexto: 'asociar datos y anotaciones',
             noTexto: 'cerrar el diagrama',
           },
-          { id: 'cfm-datos', tipo: 'tarea', label: 'Asociar datos y notas', siguiente: 'cfm-fin' },
+          { id: 'cfm-datos', tipo: 'tarea', label: 'Asociar datos y notas', siguiente: 'cfm-fin-datos' },
+          { id: 'cfm-fin-datos', tipo: 'fin', label: 'Diagrama con contexto listo' },
           { id: 'cfm-fin', tipo: 'fin', label: 'Diagrama listo' },
         ]}
         nota="Las compuertas se etiquetan siempre con la condición (Sí/No, monto, estado). Un diagrama se entiende por sus etiquetas y por el camino que sigue el token, no por los colores."

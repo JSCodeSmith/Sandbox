@@ -1124,7 +1124,8 @@ export default function BpmnCasosUso() {
             noTexto: 'flujo lineal de tareas',
           },
           { id: 'cu-compuerta', tipo: 'tarea', label: 'Dibujar compuertas y etiquetas', siguiente: 'cu-areas' },
-          { id: 'cu-lineal', tipo: 'tarea', label: 'Encadenar tareas simples', siguiente: 'cu-areas' },
+          { id: 'cu-lineal', tipo: 'tarea', label: 'Encadenar tareas simples', siguiente: 'cu-fin-lineal' },
+          { id: 'cu-fin-lineal', tipo: 'fin', label: 'Caso lineal modelado' },
           {
             id: 'cu-areas',
             tipo: 'decision',
@@ -1135,7 +1136,8 @@ export default function BpmnCasosUso() {
             noTexto: 'un solo responsable',
           },
           { id: 'cu-carriles', tipo: 'tarea', label: 'Asignar pools y lanes', siguiente: 'cu-excepciones' },
-          { id: 'cu-unico', tipo: 'tarea', label: 'Un responsable por tarea', siguiente: 'cu-excepciones' },
+          { id: 'cu-unico', tipo: 'tarea', label: 'Un responsable por tarea', siguiente: 'cu-fin-unico' },
+          { id: 'cu-fin-unico', tipo: 'fin', label: 'Caso con un responsable' },
           {
             id: 'cu-excepciones',
             tipo: 'decision',
@@ -1145,8 +1147,9 @@ export default function BpmnCasosUso() {
             siTexto: 'ruta alternativa y evento de fin propio',
             noTexto: 'cerrar con un único fin',
           },
-          { id: 'cu-ruta', tipo: 'tarea', label: 'Modelar ruta alternativa', siguiente: 'cu-fin' },
-          { id: 'cu-fin', tipo: 'fin', label: 'Caso modelado' },
+          { id: 'cu-ruta', tipo: 'tarea', label: 'Modelar ruta alternativa', siguiente: 'cu-fin-ruta' },
+          { id: 'cu-fin-ruta', tipo: 'fin', label: 'Caso con excepción modelado' },
+          { id: 'cu-fin', tipo: 'fin', label: 'Caso feliz modelado' },
         ]}
         nota="En los ocho casos de esta sección puedes cambiar la decisión de la compuerta y avanzar o retroceder paso a paso para comparar el camino feliz con la excepción."
       />

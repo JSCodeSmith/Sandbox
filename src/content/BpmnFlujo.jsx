@@ -35,7 +35,7 @@ const COMPACTO = {
   DIAMOND_HH: 31,
 }
 
-function partirTexto(texto, maximo = 18) {
+function partirTexto(texto, maximo = 18, maxLineas = 3) {
   const palabras = String(texto ?? '').split(/\s+/).filter(Boolean)
   const lineas = []
   let actual = ''
@@ -49,7 +49,7 @@ function partirTexto(texto, maximo = 18) {
     }
   }
   if (actual) lineas.push(actual)
-  return lineas.slice(0, 3)
+  return lineas.slice(0, maxLineas)
 }
 
 function TextoLineas({ lineas, x, y, clase, ancho = 10.5, interlineado = 11.5 }) {
@@ -99,9 +99,9 @@ const LIB_DEFECTO = ['SVG animado (SMIL)', 'Framer Motion']
 
 const ESTILO_DEF_CARD = {
   display: 'flex',
-  flexWrap: 'wrap',
-  gap: 18,
-  alignItems: 'center',
+  flexDirection: 'column',
+  gap: 12,
+  alignItems: 'stretch',
   padding: '16px 18px',
   marginBottom: 16,
   borderRadius: 16,
@@ -418,99 +418,105 @@ export function DefinicionAnimada({
       role="note"
       aria-label={`${etiqueta}: ${titulo ?? ''}`}
     >
-      <div style={{ flex: '1 1 300px', minWidth: 0 }}>
-        <span
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: 6,
-            padding: '3px 10px',
-            borderRadius: 999,
-            border: `1px solid ${color}66`,
-            background: `${color}1f`,
-            color,
-            fontSize: 11,
-            fontWeight: 800,
-            letterSpacing: '0.09em',
-            textTransform: 'uppercase',
-          }}
-        >
-          <span aria-hidden="true">{icono}</span>
-          {etiqueta}
-        </span>
-
-        {titulo && (
-          <h4 style={{ margin: '9px 0 5px', color: '#fff', fontSize: '0.98rem', lineHeight: 1.35 }}>
-            {titulo}
-          </h4>
-        )}
-
-        {texto && (
-          <p style={{ margin: 0, color: '#a7b0c0', fontSize: '0.83rem', lineHeight: 1.6 }}>
-            {texto}
-          </p>
-        )}
-
-        {puntos.length > 0 && (
-          <ul
+      <div
+        style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          gap: 18,
+          alignItems: 'center',
+          width: '100%',
+        }}
+      >
+        <div style={{ flex: '1 1 300px', minWidth: 0 }}>
+          <span
             style={{
-              display: 'grid',
-              gap: 4,
-              margin: '9px 0 0',
-              padding: 0,
-              listStyle: 'none',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 6,
+              padding: '3px 10px',
+              borderRadius: 999,
+              border: `1px solid ${color}66`,
+              background: `${color}1f`,
+              color,
+              fontSize: 11,
+              fontWeight: 800,
+              letterSpacing: '0.09em',
+              textTransform: 'uppercase',
             }}
           >
-            {puntos.map((punto) => (
-              <li
-                key={punto}
-                style={{ display: 'flex', gap: 7, color: '#cbd5e1', fontSize: '0.77rem', lineHeight: 1.45 }}
-              >
-                <span style={{ color, fontWeight: 800 }} aria-hidden="true">›</span>
-                {punto}
-              </li>
-            ))}
-          </ul>
-        )}
-
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'center',
-            gap: 6,
-            marginTop: 11,
-            paddingTop: 9,
-            borderTop: '1px dashed #2b2b35',
-          }}
-        >
-          <span style={{ color: '#7f8ea6', fontSize: 10, fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-            Animación / diagrama
+            <span aria-hidden="true">{icono}</span>
+            {etiqueta}
           </span>
-          {herramientas.map((herramienta) => (
-            <span key={herramienta} style={ESTILO_LIB_CHIP}>
-              <span aria-hidden="true">🛠</span>
-              {herramienta}
-            </span>
-          ))}
+
+          {titulo && (
+            <h4 style={{ margin: '9px 0 5px', color: '#fff', fontSize: '0.98rem', lineHeight: 1.35 }}>
+              {titulo}
+            </h4>
+          )}
+
+          {texto && (
+            <p style={{ margin: 0, color: '#a7b0c0', fontSize: '0.83rem', lineHeight: 1.6 }}>
+              {texto}
+            </p>
+          )}
+
+          {puntos.length > 0 && (
+            <ul
+              style={{
+                display: 'grid',
+                gap: 4,
+                margin: '9px 0 0',
+                padding: 0,
+                listStyle: 'none',
+              }}
+            >
+              {puntos.map((punto) => (
+                <li
+                  key={punto}
+                  style={{ display: 'flex', gap: 7, color: '#cbd5e1', fontSize: '0.77rem', lineHeight: 1.45 }}
+                >
+                  <span style={{ color, fontWeight: 800 }} aria-hidden="true">›</span>
+                  {punto}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+
+        <div style={{ flex: '0 1 300px', minWidth: 220 }}>
+          <div
+            style={{
+              borderRadius: 12,
+              border: '1px solid #262630',
+              background: '#0b0b10',
+              padding: 6,
+            }}
+          >
+            <AnimacionDefinicion tipo={tipo} color={color} />
+          </div>
         </div>
       </div>
 
-      <div style={{ flex: '0 1 300px', minWidth: 220 }}>
-        <div
-          style={{
-            borderRadius: 12,
-            border: '1px solid #262630',
-            background: '#0b0b10',
-            padding: 6,
-          }}
-        >
-          <AnimacionDefinicion tipo={tipo} color={color} />
-        </div>
-        <p style={{ margin: '6px 2px 0', color: '#6f7889', fontSize: 10, lineHeight: 1.4 }}>
-          Animación declarativa: <strong style={{ color: '#93c5fd' }}>SVG animado (SMIL)</strong> + entrada
-          suave con <strong style={{ color: '#93c5fd' }}>Framer Motion</strong>.
-        </p>
+      <div
+        style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          alignItems: 'center',
+          gap: 6,
+          width: '100%',
+          paddingTop: 10,
+          borderTop: '1px dashed #2b2b35',
+        }}
+      >
+        <span style={{ color: '#7f8ea6', fontSize: 10, fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+          Animación / diagrama
+        </span>
+        {herramientas.map((herramienta) => (
+          <span key={herramienta} style={ESTILO_LIB_CHIP}>
+            <span aria-hidden="true">🛠</span>
+            {herramienta}
+          </span>
+        ))}
       </div>
     </motion.div>
   )
@@ -529,63 +535,8 @@ function decisionesPorDefecto(nodos) {
 }
 
 function calcularLayout(nodos, inicio, compacto) {
-  const W = compacto ? 134 : 154
-  const H = compacto ? 50 : 58
-  const GX = compacto ? 38 : 50
-  const GY = compacto ? 28 : 34
-  const M = 24
-  const R = compacto ? 18 : 21
   const byId = new Map(nodos.map((nodo) => [nodo.id, nodo]))
   const startId = inicio && byId.has(inicio) ? inicio : nodos[0]?.id
-
-  const nivel = new Map()
-  if (startId) nivel.set(startId, 0)
-  const cola = startId ? [startId] : []
-  while (cola.length) {
-    const id = cola.shift()
-    const nodo = byId.get(id)
-    const hijos = nodo?.tipo === 'decision' ? [nodo.si, nodo.no] : [nodo.siguiente]
-    for (const hijo of hijos) {
-      if (!hijo || !byId.has(hijo) || nivel.has(hijo)) continue
-      nivel.set(hijo, (nivel.get(id) ?? 0) + 1)
-      cola.push(hijo)
-    }
-  }
-
-  let maxNivel = 0
-  for (const valor of nivel.values()) maxNivel = Math.max(maxNivel, valor)
-  for (const nodo of nodos) {
-    if (!nivel.has(nodo.id)) {
-      maxNivel += 1
-      nivel.set(nodo.id, maxNivel)
-    }
-  }
-
-  const columnas = new Map()
-  for (const nodo of nodos) {
-    const lv = nivel.get(nodo.id) ?? 0
-    if (!columnas.has(lv)) columnas.set(lv, [])
-    columnas.get(lv).push(nodo)
-  }
-
-  const pos = new Map()
-  let filas = 1
-  for (const [lv, lista] of [...columnas.entries()].sort((a, b) => a[0] - b[0])) {
-    lista.forEach((nodo, fila) => {
-      pos.set(nodo.id, {
-        x: M + W / 2 + lv * (W + GX),
-        y: M + H / 2 + fila * (H + GY),
-      })
-      filas = Math.max(filas, fila + 1)
-    })
-  }
-
-  const totalColumnas = Math.max(0, ...nivel.values()) + 1
-  const ancho = Math.max(
-    compacto ? 620 : 760,
-    M * 2 + totalColumnas * W + (totalColumnas - 1) * GX
-  )
-  const altoBase = M * 2 + filas * H + (filas - 1) * GY
 
   const aristas = []
   for (const nodo of nodos) {
@@ -618,18 +569,149 @@ function calcularLayout(nodos, inicio, compacto) {
     }
   }
 
-  const hayRetorno = aristas.some(
-    (arista) => (pos.get(arista.to)?.x ?? 0) <= (pos.get(arista.from)?.x ?? 0) + 8
-  )
-  const alto = altoBase + (hayRetorno ? 66 : 0)
+  /* Detecta aristas de retorno (ciclos). */
+  const salientes = new Map()
+  for (const arista of aristas) {
+    if (!salientes.has(arista.from)) salientes.set(arista.from, [])
+    salientes.get(arista.from).push(arista)
+  }
+  const enPila = new Set()
+  const visitados = new Set()
+  const aristasRetorno = new Set()
+  const visitar = (id) => {
+    visitados.add(id)
+    enPila.add(id)
+    for (const arista of salientes.get(id) ?? []) {
+      if (enPila.has(arista.to)) {
+        aristasRetorno.add(arista.id)
+      } else if (!visitados.has(arista.to)) {
+        visitar(arista.to)
+      }
+    }
+    enPila.delete(id)
+  }
+  if (startId) visitar(startId)
+  for (const nodo of nodos) {
+    if (!visitados.has(nodo.id)) visitar(nodo.id)
+  }
 
-  return { W, H, GX, GY, M, R, byId, startId, nivel, pos, ancho, alto, aristas, compacto }
+  /* Hijos del árbol (sin las aristas de retorno). */
+  const hijosDe = new Map()
+  for (const arista of aristas) {
+    if (aristasRetorno.has(arista.id)) continue
+    if (!hijosDe.has(arista.from)) hijosDe.set(arista.from, [])
+    if (!hijosDe.get(arista.from).includes(arista.to)) {
+      hijosDe.get(arista.from).push(arista.to)
+    }
+  }
+
+  const incluidos = new Set()
+  const marcar = (id) => {
+    if (incluidos.has(id)) return
+    incluidos.add(id)
+    for (const hijo of hijosDe.get(id) ?? []) marcar(hijo)
+  }
+  if (startId) marcar(startId)
+  const raicesExtra = nodos.filter((nodo) => !incluidos.has(nodo.id)).map((nodo) => nodo.id)
+  for (const id of raicesExtra) marcar(id)
+
+  let hojas = 0
+  for (const nodo of nodos) {
+    const hijos = (hijosDe.get(nodo.id) ?? []).filter((hijo) => byId.has(hijo))
+    if (hijos.length === 0) hojas += 1
+  }
+
+  const W = hojas >= 5 ? 152 : hojas === 4 ? 174 : compacto ? 168 : 196
+  const H = hojas >= 5 || compacto ? 44 : 50
+  const GX = hojas >= 5 ? 16 : hojas === 4 ? 22 : compacto ? 22 : 34
+  const GY = hojas >= 5 || compacto ? 26 : 28
+  const M = 18
+  const R = compacto || hojas >= 5 ? 16 : 19
+  const baseW = compacto ? 168 : 196
+  const escala = hojas >= 5 ? 0.86 : hojas === 4 ? 0.94 : 1
+
+  const fuenteTarea = (compacto ? 10.2 : 11.4) * escala
+  const fuenteDecision = (compacto ? 9.4 : 10.2) * Math.min(1, escala + 0.04)
+  const fuenteEvento = (compacto ? 9.8 : 10.5) * escala
+  const fuenteBorde = 10.2 * Math.min(1, escala + 0.06)
+  const charsTarea = Math.max(12, Math.round((compacto ? 18 : 21) * (W / baseW)))
+  const charsDecision = Math.max(11, Math.round(14 * (W / baseW)))
+  const charsEvento = Math.max(11, Math.round((compacto ? 15 : 18) * (W / baseW)))
+
+  const pos = new Map()
+  const nivel = new Map()
+  let cursorX = M + W / 2
+
+  const colocar = (id, depth) => {
+    if (pos.has(id)) return pos.get(id)
+    nivel.set(id, depth)
+    const hijos = (hijosDe.get(id) ?? []).filter((hijo) => byId.has(hijo) && !pos.has(hijo))
+    let x
+    if (hijos.length === 0) {
+      x = cursorX
+      cursorX += W + GX
+    } else {
+      const xs = hijos.map((hijo) => colocar(hijo, depth + 1).x)
+      x = (Math.min(...xs) + Math.max(...xs)) / 2
+    }
+    const punto = { x, y: M + H / 2 + depth * (H + GY) }
+    pos.set(id, punto)
+    return punto
+  }
+
+  if (startId) colocar(startId, 0)
+  let maxNivelPrevio = 0
+  for (const valor of nivel.values()) maxNivelPrevio = Math.max(maxNivelPrevio, valor)
+  let siguienteNivelExtra = maxNivelPrevio + 2
+  for (const id of raicesExtra) {
+    if (!pos.has(id)) {
+      colocar(id, siguienteNivelExtra)
+      siguienteNivelExtra += 1
+    }
+  }
+
+  let maxNivel = 0
+  for (const valor of nivel.values()) maxNivel = Math.max(maxNivel, valor)
+  let maxX = M + W / 2
+  for (const punto of pos.values()) maxX = Math.max(maxX, punto.x)
+  const anchoBase = Math.max(M * 2 + W, maxX + W / 2 + M)
+
+  const hayRetorno = aristasRetorno.size > 0
+  const filas = maxNivel + 1
+  const ancho = anchoBase + (hayRetorno ? 24 : 0)
+  const alto = M + filas * H + Math.max(0, filas - 1) * GY + 46
+
+  return {
+    W,
+    H,
+    GX,
+    GY,
+    M,
+    R,
+    byId,
+    startId,
+    nivel,
+    pos,
+    ancho,
+    anchoBase,
+    alto,
+    aristas,
+    aristasRetorno,
+    compacto,
+    fuenteTarea,
+    fuenteDecision,
+    fuenteEvento,
+    fuenteBorde,
+    charsTarea,
+    charsDecision,
+    charsEvento,
+  }
 }
 
 function NodoPaso({ nodo, p, estado, L, color }) {
   const activo = estado === 'activo'
   const visitado = estado === 'visitado'
-  const opacidad = estado === 'pendiente' ? 0.5 : 1
+  const opacidad = estado === 'pendiente' ? 0.68 : 1
   const { W, H, R } = L
   const bordeActivo = '#facc15'
 
@@ -652,12 +734,12 @@ function NodoPaso({ nodo, p, estado, L, color }) {
           style={activo ? { filter: 'drop-shadow(0 0 8px rgba(250,204,21,.55))' } : undefined}
         />
         <TextoLineas
-          lineas={partirTexto(nodo.label, L.compacto ? 12 : 15)}
+          lineas={partirTexto(nodo.label, L.charsEvento, 3)}
           x={p.x}
-          y={p.y + R + (L.compacto ? 16 : 18)}
+          y={p.y + R + L.fuenteEvento + 6}
           clase="bpmn-evento-label"
-          ancho={L.compacto ? 9 : 9.8}
-          interlineado={10}
+          ancho={L.fuenteEvento}
+          interlineado={L.fuenteEvento * 1.06}
         />
         {visitado && !activo && <circle cx={p.x} cy={p.y} r={3} fill="#4ade80" opacity="0.85" />}
       </g>
@@ -687,12 +769,12 @@ function NodoPaso({ nodo, p, estado, L, color }) {
           strokeWidth={activo ? 2.6 : 2}
         />
         <TextoLineas
-          lineas={partirTexto(nodo.label, L.compacto ? 10 : 12)}
+          lineas={partirTexto(nodo.label, L.charsDecision, 4)}
           x={p.x}
           y={p.y}
           clase="bpmn-decision-label"
-          ancho={L.compacto ? 7.6 : 8.4}
-          interlineado={9}
+          ancho={L.fuenteDecision}
+          interlineado={L.fuenteDecision * 1.03}
         />
         {visitado && !activo && <circle cx={p.x} cy={p.y - hh - 9} r={3} fill="#fbbf24" />}
       </g>
@@ -739,12 +821,12 @@ function NodoPaso({ nodo, p, estado, L, color }) {
         opacity="0.95"
       />
       <TextoLineas
-        lineas={partirTexto(nodo.label, L.compacto ? 16 : 18)}
+        lineas={partirTexto(nodo.label, L.charsTarea, 4)}
         x={p.x}
         y={p.y + 2}
         clase="bpmn-tarea-label"
-        ancho={L.compacto ? 9.5 : 10.5}
-        interlineado={10.5}
+        ancho={L.fuenteTarea}
+        interlineado={L.fuenteTarea * 1.04}
       />
       {visitado && !activo && <circle cx={p.x - W / 2 + 9} cy={p.y - H / 2 + 12} r={3} fill="#4ade80" />}
     </g>
@@ -769,7 +851,7 @@ export function FlujoPasoAPaso({
     () => calcularLayout(nodos, inicio, compacto),
     [nodos, inicio, compacto]
   )
-  const { byId, startId, pos, ancho, alto, aristas } = L
+  const { byId, startId, pos, ancho, anchoBase, alto, aristas } = L
 
   const [ruta, setRuta] = useState(() => (startId ? [startId] : []))
   const [decisiones, setDecisiones] = useState(() => decisionesPorDefecto(nodos))
@@ -945,7 +1027,7 @@ export function FlujoPasoAPaso({
       <div className="bpmn-scroll">
         <svg
           viewBox={`0 0 ${ancho} ${alto}`}
-          style={{ display: 'block', width: '100%', minWidth: ancho, height: 'auto' }}
+          style={{ display: 'block', width: '100%', maxWidth: ancho, margin: '0 auto', height: 'auto' }}
           role="img"
           aria-label={titulo || 'Diagrama de flujo paso a paso'}
         >
@@ -987,26 +1069,53 @@ export function FlujoPasoAPaso({
             if (!desde || !hasta || !pa || !pb) return null
 
             const activa = aristasActivas.has(arista.id)
-            const retro = pb.x <= pa.x + 8
-            const bordeA = desde.tipo === 'inicio' || desde.tipo === 'fin' ? L.R : L.H / 2
-            const bordeB = hasta.tipo === 'inicio' || hasta.tipo === 'fin' ? L.R : L.H / 2
+            const nivelDesde = L.nivel.get(arista.from) ?? 0
+            const nivelHasta = L.nivel.get(arista.to) ?? 0
+            const retro = L.aristasRetorno.has(arista.id) || nivelHasta <= nivelDesde
+            const esEvento = (nodo) => nodo.tipo === 'inicio' || nodo.tipo === 'fin'
+            const bordeAbajo = esEvento(desde) ? L.R : L.H / 2
+            const bordeArriba = esEvento(hasta) ? L.R : L.H / 2
+            const bordeLateral = (nodo) => (esEvento(nodo) ? L.R : L.W / 2)
 
             let d = ''
             let lx = 0
             let ly = 0
             if (retro) {
-              const yb = alto - 18
-              d = `M ${pa.x} ${pa.y + bordeA} C ${pa.x} ${yb}, ${pb.x} ${yb}, ${pb.x} ${pb.y + bordeB}`
-              lx = (pa.x + pb.x) / 2
-              ly = yb - 4
+              const ladoIzquierdo = pa.x <= anchoBase / 2
+              const xLado = ladoIzquierdo ? 9 : ancho - 9
+              const signo = ladoIzquierdo ? -1 : 1
+              const sx = pa.x + signo * bordeLateral(desde)
+              const tx = pb.x + signo * bordeLateral(hasta)
+              if (nivelHasta === nivelDesde) {
+                const yBajo = Math.max(pa.y, pb.y) + Math.max(L.H / 2, L.R) + 18
+                d = `M ${pa.x} ${pa.y + bordeAbajo} C ${pa.x} ${yBajo}, ${pb.x} ${yBajo}, ${pb.x} ${pb.y + bordeAbajo}`
+                lx = (pa.x + pb.x) / 2
+                ly = yBajo + 9
+              } else {
+                d = `M ${sx} ${pa.y} C ${xLado} ${pa.y}, ${xLado} ${pb.y}, ${tx} ${pb.y}`
+                lx = (sx + xLado) / 2
+                ly = pa.y - 9
+              }
             } else {
-              const x1 = pa.x + (desde.tipo === 'inicio' || desde.tipo === 'fin' ? L.R : L.W / 2)
-              const x2 = pb.x - (hasta.tipo === 'inicio' || hasta.tipo === 'fin' ? L.R : L.W / 2)
-              const dx = Math.max(26, Math.abs(x2 - x1) * 0.45)
-              d = `M ${x1} ${pa.y} C ${x1 + dx} ${pa.y}, ${x2 - dx} ${pb.y}, ${x2} ${pb.y}`
-              lx = (x1 + x2) / 2
-              ly = (pa.y + pb.y) / 2 - 7
+              const y1 = pa.y + bordeAbajo
+              const y2 = pb.y - bordeArriba
+              const dy = Math.max(20, y2 - y1)
+              const cur = Math.max(14, dy * 0.5)
+              d = `M ${pa.x} ${y1} C ${pa.x} ${y1 + cur}, ${pb.x} ${y2 - cur}, ${pb.x} ${y2}`
+              lx = pa.x + (pb.x - pa.x) * 0.55
+              ly = (y1 + y2) / 2
             }
+
+            const colorTexto = activa
+              ? '#fef08a'
+              : arista.cond === 'no'
+                ? '#fbbf24'
+                : arista.cond === 'si'
+                  ? '#86efac'
+                  : '#cbd5e1'
+            const anchoEtiqueta = arista.label
+              ? Math.max(22, String(arista.label).length * L.fuenteBorde * 0.58 + 14)
+              : 0
 
             return (
               <g key={arista.id}>
@@ -1018,27 +1127,29 @@ export function FlujoPasoAPaso({
                   markerEnd={`url(#${activa ? marcadorActivo : marcador})`}
                 />
                 {arista.label && (
-                  <text
-                    x={lx}
-                    y={ly}
-                    textAnchor="middle"
-                    fontSize="9"
-                    fontWeight="800"
-                    fill={
-                      activa
-                        ? '#fef08a'
-                        : arista.cond === 'no'
-                          ? '#fbbf24'
-                          : arista.cond === 'si'
-                            ? '#86efac'
-                            : '#cbd5e1'
-                    }
-                    stroke="#0b0b10"
-                    strokeWidth="3"
-                    style={{ paintOrder: 'stroke' }}
-                  >
-                    {arista.label}
-                  </text>
+                  <>
+                    <rect
+                      x={lx - anchoEtiqueta / 2}
+                      y={ly - L.fuenteBorde * 0.85}
+                      width={anchoEtiqueta}
+                      height={L.fuenteBorde * 1.7}
+                      rx={L.fuenteBorde * 0.85}
+                      fill="#0b0b10"
+                      stroke={activa ? '#facc15' : colorTexto}
+                      strokeOpacity="0.45"
+                      strokeWidth="1"
+                    />
+                    <text
+                      x={lx}
+                      y={ly + L.fuenteBorde * 0.34}
+                      textAnchor="middle"
+                      fontSize={L.fuenteBorde}
+                      fontWeight="800"
+                      fill={colorTexto}
+                    >
+                      {arista.label}
+                    </text>
+                  </>
                 )}
               </g>
             )

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { DefinicionAnimada, FlujoPasoAPaso } from "./BpmnFlujo";
 import BpmnComoFunciona from "./BpmnComoFunciona";
 import BpmnSimbolos from "./BpmnSimbolos";
@@ -24,100 +24,7 @@ function PersonalNotes() {
   );
 }
 
-const SECCIONES = [
-  { id: "bpmn-como-funciona", icono: "🧭", label: "¿Cómo funciona?" },
-  { id: "bpmn-simbolos", icono: "🔣", label: "Símbolos" },
-  { id: "bpmn-procesos", icono: "🏭", label: "Procesos" },
-  { id: "bpmn-casos", icono: "📋", label: "Casos de uso" },
-  { id: "bpmn-relacion", icono: "🧩", label: "Relación" },
-  { id: "bpmn-lab", icono: "🧪", label: "Laboratorio" },
-  { id: "bpmn-notas", icono: "📝", label: "Notas" },
-];
-
-const ESTILO_TOUR = {
-  display: "flex",
-  flexWrap: "wrap",
-  alignItems: "center",
-  gap: 8,
-  padding: "12px 14px",
-  marginBottom: 16,
-  borderRadius: 14,
-  border: "1px solid #2b2b35",
-  background: "linear-gradient(135deg, rgba(96,165,250,.10), rgba(17,17,21,.97) 60%)",
-};
-
-const ESTILO_TOUR_BTN = {
-  display: "inline-flex",
-  alignItems: "center",
-  gap: 5,
-  padding: "6px 11px",
-  borderRadius: 9,
-  border: "1px solid #334155",
-  background: "#172033",
-  color: "#e2e8f0",
-  fontSize: 12,
-  fontWeight: 700,
-  cursor: "pointer",
-};
-
-const ESTILO_TOUR_BTN_ACTIVO = {
-  ...ESTILO_TOUR_BTN,
-  border: "1px solid #60a5fa",
-  background: "#1d3a63",
-  color: "#fff",
-};
-
-const ESTILO_TOUR_BTN_AUTO = {
-  ...ESTILO_TOUR_BTN,
-  border: "1px solid #f59e0b",
-  background: "#3b2a08",
-  color: "#fde68a",
-};
-
 export default function BpmnPage() {
-  const [indice, setIndice] = useState(0);
-  const [auto, setAuto] = useState(false);
-
-  const irA = (i, desplazar = true) => {
-    const siguiente = (i + SECCIONES.length) % SECCIONES.length;
-    setIndice(siguiente);
-    if (desplazar && typeof document !== "undefined") {
-      document
-        .getElementById(SECCIONES[siguiente].id)
-        ?.scrollIntoView?.({ behavior: "smooth", block: "start" });
-    }
-  };
-
-  const paso = (delta) => {
-    setAuto(false);
-    irA(indice + delta);
-  };
-
-  const reiniciar = () => {
-    setAuto(false);
-    irA(0);
-  };
-
-  useEffect(() => {
-    if (!auto) return undefined;
-    const timer = setInterval(() => {
-      setIndice((prev) => (prev + 1) % SECCIONES.length);
-    }, 2600);
-    return () => clearInterval(timer);
-  }, [auto]);
-
-  useEffect(() => {
-    if (!auto || typeof document === "undefined") return;
-    const seccion = SECCIONES[indice];
-    if (seccion) {
-      document
-        .getElementById(seccion.id)
-        ?.scrollIntoView?.({ behavior: "smooth", block: "start" });
-    }
-  }, [auto, indice]);
-
-  const actual = SECCIONES[indice];
-
   return (
     <article className="push-page" id="bpmn-apuntes">
       <div className="push-hero">
@@ -180,45 +87,6 @@ export default function BpmnPage() {
           { id: "pg-notas-fin", tipo: "fin", label: "Dudas documentadas" },
         ]}
       />
-
-      <div style={ESTILO_TOUR} role="region" aria-label="Recorrido guiado por las secciones BPMN">
-        <span style={{ color: "#94a3b8", fontSize: 11.5, fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase" }}>
-          Recorrido guiado
-        </span>
-        <button type="button" onClick={() => paso(-1)} style={ESTILO_TOUR_BTN}>
-          ⟵ Anterior
-        </button>
-        <button type="button" onClick={() => paso(1)} style={{ ...ESTILO_TOUR_BTN, borderColor: "#2563eb", background: "#1e3a8a", color: "#dbeafe" }}>
-          Siguiente ⟶
-        </button>
-        <button type="button" onClick={() => setAuto((v) => !v)} style={auto ? ESTILO_TOUR_BTN_AUTO : ESTILO_TOUR_BTN}>
-          {auto ? "⏸ Pausar" : "▶ Auto"}
-        </button>
-        <button type="button" onClick={reiniciar} style={ESTILO_TOUR_BTN}>
-          ↺ Reiniciar
-        </button>
-        <span style={{ color: "#cbd5e1", fontSize: 12 }}>
-          <span aria-hidden="true">{actual?.icono}</span> Sección {indice + 1}/{SECCIONES.length}:{" "}
-          <strong style={{ color: "#facc15" }}>{actual?.label}</strong>
-        </span>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 6, width: "100%" }}>
-          {SECCIONES.map((s, i) => (
-            <button
-              key={s.id}
-              type="button"
-              onClick={() => {
-                setAuto(false);
-                irA(i);
-              }}
-              style={i === indice ? ESTILO_TOUR_BTN_ACTIVO : ESTILO_TOUR_BTN}
-              aria-current={i === indice ? "step" : undefined}
-            >
-              <span aria-hidden="true">{s.icono}</span>
-              {s.label}
-            </button>
-          ))}
-        </div>
-      </div>
 
       {/* 1. ¿Cómo funciona? (4 familias, conexiones y proceso integrador) */}
       <BpmnComoFunciona />

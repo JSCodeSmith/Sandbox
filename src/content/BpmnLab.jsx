@@ -1057,7 +1057,7 @@ export default function BpmnLab() {
         texto="Reúne cuatro herramientas en una sola vista: un lienzo editable con bpmn-js, un simulador de tokens paso a paso, un mapa conceptual de relaciones y un sandbox de decisiones. Cada pestaña usa animaciones y diagramas para explicar cómo se comporta un proceso."
         puntos={[
           'El Lienzo permite dibujar y modificar un diagrama BPMN real.',
-          'El Token Simulation muestra cómo avanza el trabajo y dónde se Decide.',
+          'El Token Simulation muestra cómo avanza el trabajo y dónde se decide.',
           'El Sandbox plantea situaciones para elegir la respuesta correcta.',
         ]}
         herramientas={['React Flow', 'SVG animado (SMIL)', 'Framer Motion', 'bpmn-js']}
@@ -1081,7 +1081,8 @@ export default function BpmnLab() {
             siTexto: 'modelar en el lienzo',
             noTexto: 'recorrer o evaluar',
           },
-          { id: 'lab-lienzo', tipo: 'tarea', label: 'Dibujar y editar el proceso en el Lienzo BPMN', siguiente: 'lab-fin' },
+          { id: 'lab-lienzo', tipo: 'tarea', label: 'Dibujar y editar el proceso en el Lienzo BPMN', siguiente: 'lab-fin-lienzo' },
+          { id: 'lab-fin-lienzo', tipo: 'fin', label: 'Diagrama editable listo' },
           {
             id: 'lab-sim',
             tipo: 'decision',
@@ -1091,7 +1092,8 @@ export default function BpmnLab() {
             siTexto: 'abrir Token Simulation',
             noTexto: 'evaluar criterios',
           },
-          { id: 'lab-simulador', tipo: 'tarea', label: 'Avanzar tokens y tomar decisiones en cada compuerta', siguiente: 'lab-fin' },
+          { id: 'lab-simulador', tipo: 'tarea', label: 'Avanzar tokens y tomar decisiones en cada compuerta', siguiente: 'lab-fin-sim' },
+          { id: 'lab-fin-sim', tipo: 'fin', label: 'Proceso simulado paso a paso' },
           {
             id: 'lab-sandbox',
             tipo: 'decision',
@@ -1101,9 +1103,10 @@ export default function BpmnLab() {
             siTexto: 'resolver el Sandbox',
             noTexto: 'ver el mapa conceptual',
           },
-          { id: 'lab-sandbox-tarea', tipo: 'tarea', label: 'Resolver las situaciones del Sandbox y revisar la explicación', siguiente: 'lab-mapa' },
-          { id: 'lab-mapa', tipo: 'tarea', label: 'Explorar el mapa conceptual de relaciones BPMN', siguiente: 'lab-fin' },
-          { id: 'lab-fin', tipo: 'fin', label: 'Proceso comprendido y documentado' },
+          { id: 'lab-sandbox-tarea', tipo: 'tarea', label: 'Resolver el Sandbox y revisar la explicación', siguiente: 'lab-fin-sandbox' },
+          { id: 'lab-fin-sandbox', tipo: 'fin', label: 'Decisiones de proceso evaluadas' },
+          { id: 'lab-mapa', tipo: 'tarea', label: 'Explorar el mapa conceptual de relaciones BPMN', siguiente: 'lab-fin-mapa' },
+          { id: 'lab-fin-mapa', tipo: 'fin', label: 'Mapa conceptual explorado' },
         ]}
       />
 
