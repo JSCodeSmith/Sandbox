@@ -34,6 +34,877 @@ import {
 } from "lucide-react";
 
 // ---------------------------------------------------------------------------
+// Self-contained Dark Theme CSS (No Tailwind required)
+// ---------------------------------------------------------------------------
+
+const BPMN_CSS = `
+.bpmn-root {
+  --bg: #050507;
+  --bg-elev: #0a0b0f;
+  --bg-bar: #0d0e13;
+  --bg-panel: #0b0c10;
+  --bg-card: #12141b;
+  --bg-card-hover: #1a1d27;
+  --border: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.2);
+  --text: #f4f4f5;
+  --text-muted: #a1a1aa;
+  --text-dim: #71717a;
+  --sky: #38bdf8;
+  --emerald: #34d399;
+  --amber: #fbbf24;
+  --violet: #a78bfa;
+  --rose: #f43f5e;
+  box-sizing: border-box;
+  min-height: 100vh;
+  width: 100%;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.bpmn-root *, .bpmn-root *::before, .bpmn-root *::after {
+  box-sizing: border-box;
+}
+
+.bpmn-root button, .bpmn-root input, .bpmn-root select, .bpmn-root textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+.bpmn-root button {
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid transparent;
+  outline: none;
+}
+
+.bpmn-root button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Header */
+.bpmn-header {
+  border-bottom: 1px solid var(--border);
+  background: rgba(10, 11, 15, 0.96);
+  backdrop-filter: blur(8px);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  padding: 10px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.bpmn-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.bpmn-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(167, 139, 250, 0.2));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.bpmn-crumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.bpmn-crumb-accent {
+  color: var(--sky);
+  font-weight: 600;
+}
+
+.bpmn-title {
+  margin: 1px 0 0 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bpmn-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.bpmn-tabs {
+  display: flex;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.65);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.bpmn-tab {
+  padding: 6px 11px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.bpmn-tab:hover { color: #fff; }
+.bpmn-tab.active {
+  background: rgba(255, 255, 255, 0.13);
+  color: #fff;
+}
+
+.bpmn-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.05);
+  color: #e4e4e7;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.bpmn-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--border-strong);
+}
+
+.bpmn-btn-icon {
+  padding: 6px;
+  min-width: 30px;
+  height: 30px;
+}
+
+.bpmn-btn-sky {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.35);
+  color: #bae6fd;
+}
+.bpmn-btn-sky:hover:not(:disabled) {
+  background: rgba(56, 189, 248, 0.25);
+  border-color: rgba(56, 189, 248, 0.55);
+}
+
+.bpmn-btn-violet {
+  background: rgba(167, 139, 250, 0.14);
+  border-color: rgba(167, 139, 250, 0.35);
+  color: #ddd6fe;
+}
+.bpmn-btn-violet:hover:not(:disabled) {
+  background: rgba(167, 139, 250, 0.25);
+}
+
+.bpmn-btn-emerald {
+  background: rgba(52, 211, 153, 0.14);
+  border-color: rgba(52, 211, 153, 0.35);
+  color: #a7f3d0;
+}
+.bpmn-btn-emerald:hover:not(:disabled) {
+  background: rgba(52, 211, 153, 0.25);
+}
+
+.bpmn-btn-amber {
+  background: rgba(251, 191, 36, 0.18);
+  border-color: rgba(251, 191, 36, 0.45);
+  color: #fde68a;
+}
+
+.bpmn-btn-rose {
+  background: rgba(244, 63, 94, 0.11);
+  border-color: rgba(244, 63, 94, 0.28);
+  color: #fda4af;
+}
+.bpmn-btn-rose:hover:not(:disabled) {
+  background: rgba(244, 63, 94, 0.22);
+}
+
+.bpmn-btn-primary {
+  background: var(--sky);
+  border-color: var(--sky);
+  color: #050507;
+  font-weight: 600;
+}
+.bpmn-btn-primary:hover:not(:disabled) {
+  background: #7dd3fc;
+}
+
+/* Studio shell */
+.bpmn-studio {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 60px);
+  min-height: 580px;
+}
+
+/* Toolbar */
+.bpmn-toolbar {
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-bar);
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.bpmn-toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.bpmn-sep {
+  width: 1px;
+  height: 20px;
+  background: var(--border);
+  margin: 0 2px;
+}
+
+.bpmn-zoom-box {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  overflow: hidden;
+  height: 30px;
+}
+
+.bpmn-zoom-box button {
+  padding: 0 7px;
+  height: 100%;
+  color: #d4d4d8;
+  display: inline-flex;
+  align-items: center;
+}
+.bpmn-zoom-box button:hover { background: rgba(255, 255, 255, 0.1); }
+
+.bpmn-zoom-val {
+  min-width: 46px;
+  text-align: center;
+  font-size: 11px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: #e4e4e7;
+}
+
+/* Workspace 3-column layout */
+.bpmn-workspace {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Left Palette */
+.bpmn-palette {
+  width: 220px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--border);
+  background: var(--bg-panel);
+  padding: 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bpmn-section-label {
+  margin: 0 0 8px 4px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.bpmn-palette-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.bpmn-palette-item {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--bg-card) !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  color: #e4e4e7 !important;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: left;
+  cursor: grab;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.bpmn-palette-item:hover {
+  background: var(--bg-card-hover) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+.bpmn-palette-item:active { cursor: grabbing; }
+
+.bpmn-palette-lane {
+  background: rgba(56, 189, 248, 0.1) !important;
+  border-color: rgba(56, 189, 248, 0.28) !important;
+  color: #bae6fd !important;
+  cursor: pointer;
+}
+.bpmn-palette-lane:hover {
+  background: rgba(56, 189, 248, 0.2) !important;
+}
+
+.bpmn-hints {
+  margin-top: auto;
+  border-radius: 9px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--border);
+  padding: 10px 11px;
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+.bpmn-hints strong {
+  color: #f4f4f5;
+  font-weight: 600;
+}
+.bpmn-hints p {
+  margin: 2px 0;
+}
+
+/* Glyph previews */
+.bpmn-glyph-circle {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.bpmn-glyph-inner {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: 1px solid;
+}
+.bpmn-glyph-diamond {
+  width: 15px;
+  height: 15px;
+  transform: rotate(45deg);
+  border: 1.8px solid;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  margin-left: 2px;
+  flex-shrink: 0;
+}
+.bpmn-glyph-diamond > span {
+  transform: rotate(-45deg);
+  display: block;
+}
+
+/* Canvas Area */
+.bpmn-canvas-wrap {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg);
+  min-width: 0;
+  min-height: 460px;
+}
+
+.bpmn-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  user-select: none;
+  touch-action: none;
+}
+
+.bpmn-banner {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(14, 165, 233, 0.2);
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  color: #e0f2fe;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  backdrop-filter: blur(8px);
+}
+
+.bpmn-toast {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 30;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid var(--border-strong);
+  background: rgba(17, 19, 26, 0.96);
+  color: #f4f4f5;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+.bpmn-toast.warn {
+  background: rgba(69, 26, 3, 0.94);
+  border-color: rgba(245, 158, 11, 0.45);
+  color: #fde68a;
+}
+
+.bpmn-sim-bar {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  max-width: 92%;
+  border-radius: 12px;
+  background: rgba(14, 16, 23, 0.96);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+  padding: 10px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  backdrop-filter: blur(8px);
+}
+
+.bpmn-sim-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--emerald);
+  box-shadow: 0 0 10px var(--emerald);
+  animation: bpmn-pulse 1.4s infinite ease-in-out;
+}
+@keyframes bpmn-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
+}
+
+/* Right Inspector */
+.bpmn-inspector {
+  width: 256px;
+  flex-shrink: 0;
+  border-left: 1px solid var(--border);
+  background: var(--bg-panel);
+  padding: 14px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bpmn-inspector-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bpmn-badge {
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #d4d4d8;
+  font-weight: 500;
+}
+
+.bpmn-summary-card {
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #111319;
+  padding: 14px;
+  color: var(--text-muted);
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bpmn-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  text-align: center;
+}
+
+.bpmn-stat {
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 8px 4px;
+}
+.bpmn-stat-num {
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+}
+.bpmn-stat-lbl {
+  font-size: 10px;
+  color: var(--text-dim);
+}
+
+.bpmn-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.bpmn-field label {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.bpmn-input, .bpmn-select, .bpmn-textarea {
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 7px;
+  background: #040406;
+  border: 1px solid var(--border-strong);
+  color: #fff;
+  font-size: 12px;
+  outline: none;
+}
+.bpmn-input:focus, .bpmn-select:focus, .bpmn-textarea:focus {
+  border-color: var(--sky);
+}
+.bpmn-textarea {
+  resize: none;
+}
+
+.bpmn-swatches {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.bpmn-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  padding: 0;
+}
+.bpmn-swatch.active {
+  border-color: #fff;
+  transform: scale(1.1);
+}
+
+.bpmn-inspector-footer {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--text-dim);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.bpmn-footer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Templates Dropdown */
+.bpmn-dropdown-wrap {
+  position: relative;
+}
+.bpmn-dropdown {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  width: 215px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: #101218;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+  padding: 6px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.bpmn-dropdown-item {
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 7px;
+  font-size: 12px;
+  color: #e4e4e7;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.bpmn-dropdown-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Guide View */
+.bpmn-guide {
+  max-width: 1040px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 28px 20px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.bpmn-guide-hero {
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--bg-bar);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.bpmn-guide-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #7dd3fc;
+  font-size: 11px;
+  font-weight: 600;
+}
+.bpmn-guide-hero h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  color: #fff;
+}
+.bpmn-guide-hero p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13.5px;
+  max-width: 720px;
+  line-height: 1.55;
+}
+
+.bpmn-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+.bpmn-guide-card {
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-panel);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.bpmn-guide-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.bpmn-guide-card h3 {
+  margin: 0;
+  font-size: 13.5px;
+  color: #fff;
+}
+.bpmn-guide-card p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.bpmn-pre {
+  margin: 0;
+  border-radius: 10px;
+  background: #020203;
+  border: 1px solid var(--border);
+  padding: 14px;
+  font-size: 11.5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: #d4d4d8;
+  overflow-x: auto;
+  line-height: 1.55;
+  max-height: 320px;
+}
+
+/* Modal */
+.bpmn-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.bpmn-modal {
+  width: 100%;
+  max-width: 660px;
+  max-height: 85vh;
+  border-radius: 14px;
+  border: 1px solid var(--border-strong);
+  background: #0e1016;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.bpmn-modal-head {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.bpmn-modal-head h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+}
+.bpmn-modal-body {
+  padding: 16px 18px;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.bpmn-modal-foot {
+  padding: 12px 18px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.bpmn-inline-editor {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.52);
+  backdrop-filter: blur(2px);
+  padding: 16px;
+}
+.bpmn-inline-card {
+  width: 100%;
+  max-width: 340px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: #0f1117;
+  padding: 16px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+}
+
+/* Mobile Quick Bar */
+.bpmn-mobile-bar {
+  display: none;
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  right: 8px;
+  z-index: 15;
+  gap: 6px;
+  overflow-x: auto;
+  background: rgba(13, 14, 20, 0.95);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 6px;
+  backdrop-filter: blur(8px);
+}
+
+@media (max-width: 900px) {
+  .bpmn-inspector {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 25;
+    box-shadow: -12px 0 32px rgba(0, 0, 0, 0.65);
+  }
+}
+
+@media (max-width: 680px) {
+  .bpmn-palette {
+    display: none;
+  }
+  .bpmn-mobile-bar {
+    display: flex;
+  }
+  .bpmn-hide-sm {
+    display: none !important;
+  }
+}
+`;
+
+// ---------------------------------------------------------------------------
 // Config & Constants
 // ---------------------------------------------------------------------------
 
@@ -298,21 +1169,23 @@ function computeEdgeGeometry(src, tgt, style = "ortho") {
     return { d, mid, p1, p2 };
   }
 
-  // Orthogonal routing with subtle offset so lines never hug borders
-  let d = "";
-  let mid = { x: (p1.x + p2.x) / 2, y: (p1.y + p2.y) / 2 };
-
   const horizontal = sSide === "left" || sSide === "right";
   if (horizontal) {
     const midX = (p1.x + p2.x) / 2;
-    d = `M ${p1.x} ${p1.y} L ${midX} ${p1.y} L ${midX} ${p2.y} L ${p2.x} ${p2.y}`;
-    mid = { x: midX, y: (p1.y + p2.y) / 2 };
-  } else {
-    const midY = (p1.y + p2.y) / 2;
-    d = `M ${p1.x} ${p1.y} L ${p1.x} ${midY} L ${p2.x} ${midY} L ${p2.x} ${p2.y}`;
-    mid = { x: (p1.x + p2.x) / 2, y: midY };
+    return {
+      d: `M ${p1.x} ${p1.y} L ${midX} ${p1.y} L ${midX} ${p2.y} L ${p2.x} ${p2.y}`,
+      mid: { x: midX, y: (p1.y + p2.y) / 2 },
+      p1,
+      p2,
+    };
   }
-  return { d, mid, p1, p2 };
+  const midY = (p1.y + p2.y) / 2;
+  return {
+    d: `M ${p1.x} ${p1.y} L ${p1.x} ${midY} L ${p2.x} ${midY} L ${p2.x} ${p2.y}`,
+    mid: { x: (p1.x + p2.x) / 2, y: midY },
+    p1,
+    p2,
+  };
 }
 
 function escapeXml(str = "") {
@@ -359,10 +1232,7 @@ function generateBpmnXml(doc) {
     return `      <bpmn:lane id="${escapeXml(lane.id)}" name="${escapeXml(lane.name)}">\n${refs}\n      </bpmn:lane>`;
   });
 
-  const nodeLines = doc.nodes.map((n) => {
-    const tag = tagForType(n.type);
-    return `    <bpmn:${tag} id="${escapeXml(n.id)}" name="${escapeXml(n.label)}" />`;
-  });
+  const nodeLines = doc.nodes.map((n) => `    <bpmn:${tagForType(n.type)} id="${escapeXml(n.id)}" name="${escapeXml(n.label)}" />`);
 
   const edgeLines = doc.edges.map((e) => {
     const nameAttr = e.label ? ` name="${escapeXml(e.label)}"` : "";
@@ -460,69 +1330,69 @@ function loadInitialDoc() {
 }
 
 // ---------------------------------------------------------------------------
-// Palette Icon Preview
+// Palette Glyph
 // ---------------------------------------------------------------------------
 
 function PaletteGlyph({ type }) {
   const m = NODE_META[type];
-  if (type === "start") return <span className="w-5 h-5 rounded-full border-2" style={{ borderColor: m.color, background: m.bg }} />;
+  if (type === "start") {
+    return <span className="bpmn-glyph-circle" style={{ border: `2px solid ${m.color}`, background: m.bg }} />;
+  }
   if (type === "intermediate") {
     return (
-      <span className="w-5 h-5 rounded-full border-2 flex items-center justify-center" style={{ borderColor: m.color, background: m.bg }}>
-        <span className="w-3 h-3 rounded-full border" style={{ borderColor: m.color }} />
+      <span className="bpmn-glyph-circle" style={{ border: `2px solid ${m.color}`, background: m.bg }}>
+        <span className="bpmn-glyph-inner" style={{ borderColor: m.color }} />
       </span>
     );
   }
-  if (type === "end") return <span className="w-5 h-5 rounded-full border-[3.5px]" style={{ borderColor: m.color, background: m.bg }} />;
-  if (type === "task") return <CheckSquare className="w-4 h-4" style={{ color: m.color }} />;
-  if (type === "userTask") return <User className="w-4 h-4" style={{ color: m.color }} />;
-  if (type === "serviceTask") return <Cpu className="w-4 h-4" style={{ color: m.color }} />;
+  if (type === "end") {
+    return <span className="bpmn-glyph-circle" style={{ border: `3.5px solid ${m.color}`, background: m.bg }} />;
+  }
+  if (type === "task") return <CheckSquare size={16} color={m.color} style={{ flexShrink: 0 }} />;
+  if (type === "userTask") return <User size={16} color={m.color} style={{ flexShrink: 0 }} />;
+  if (type === "serviceTask") return <Cpu size={16} color={m.color} style={{ flexShrink: 0 }} />;
   if (type.startsWith("gateway")) {
     const sym = type === "gatewayXor" ? "×" : type === "gatewayAnd" ? "+" : "○";
     return (
-      <span
-        className="w-4 h-4 rotate-45 border-[1.8px] flex items-center justify-center text-[10px] font-bold leading-none"
-        style={{ borderColor: m.color, background: m.bg, color: m.color }}
-      >
-        <span className="-rotate-45">{sym}</span>
+      <span className="bpmn-glyph-diamond" style={{ borderColor: m.color, background: m.bg, color: m.color }}>
+        <span>{sym}</span>
       </span>
     );
   }
-  return <Layers className="w-4 h-4 text-sky-400" />;
+  return <Layers size={16} color="#38bdf8" />;
 }
 
 // ---------------------------------------------------------------------------
-// Main Component: BpmnPage
+// Main Component
 // ---------------------------------------------------------------------------
 
 export default function BpmnPage() {
-  const [activeTab, setActiveTab] = useState("studio"); // "studio" | "guide"
+  const [activeTab, setActiveTab] = useState("studio");
   const [doc, setDoc] = useState(loadInitialDoc);
   const [history, setHistory] = useState(() => ({ past: [], future: [] }));
 
-  const [tool, setTool] = useState("select"); // "select" | "pan" | "connect"
+  const [tool, setTool] = useState("select");
   const [snapToGrid, setSnapToGrid] = useState(true);
-  const [edgeStyle, setEdgeStyle] = useState("ortho"); // "ortho" | "bezier"
+  const [edgeStyle, setEdgeStyle] = useState("ortho");
 
   const [zoom, setZoom] = useState(0.88);
   const [pan, setPan] = useState({ x: 24, y: 18 });
 
-  const [selection, setSelection] = useState(null); // { kind: "node"|"edge"|"lane", id }
+  const [selection, setSelection] = useState(null);
   const [hoveredNodeId, setHoveredNodeId] = useState(null);
-  const [editing, setEditing] = useState(null); // { kind, id, value }
+  const [editing, setEditing] = useState(null);
 
-  const [connectFrom, setConnectFrom] = useState(null); // { nodeId, x, y }
+  const [connectFrom, setConnectFrom] = useState(null);
   const [pointerWorld, setPointerWorld] = useState({ x: 0, y: 0 });
 
   const [showLeft, setShowLeft] = useState(true);
   const [showRight, setShowRight] = useState(true);
   const [showTemplates, setShowTemplates] = useState(false);
-  const [modalMode, setModalMode] = useState(null); // "xml" | "json" | "code" | null
+  const [modalMode, setModalMode] = useState(null);
   const [jsonInput, setJsonInput] = useState("");
   const [copied, setCopied] = useState(false);
   const [toast, setToast] = useState(null);
 
-  // Token simulation state
   const [simActive, setSimActive] = useState(false);
   const [simNodeId, setSimNodeId] = useState(null);
   const [simChoices, setSimChoices] = useState([]);
@@ -533,7 +1403,6 @@ export default function BpmnPage() {
   const docBeforeDragRef = useRef(null);
   const toastTimerRef = useRef(null);
 
-  // Persist to localStorage
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(doc));
@@ -548,7 +1417,6 @@ export default function BpmnPage() {
     toastTimerRef.current = setTimeout(() => setToast(null), 2400);
   }, []);
 
-  // History helpers
   const commitDoc = useCallback((updater, pushHistory = true) => {
     setDoc((prev) => {
       const next = typeof updater === "function" ? updater(prev) : updater;
@@ -562,7 +1430,6 @@ export default function BpmnPage() {
     });
   }, []);
 
-  // Undo / Redo
   const handleUndo = useCallback(() => {
     if (!history.past.length) return;
     const prevDoc = history.past[history.past.length - 1];
@@ -587,7 +1454,6 @@ export default function BpmnPage() {
     showToast("Acción rehecha");
   }, [doc, history, showToast]);
 
-  // Coordinate helper
   const clientToWorld = useCallback(
     (clientX, clientY) => {
       const rect = svgRef.current?.getBoundingClientRect();
@@ -602,10 +1468,9 @@ export default function BpmnPage() {
 
   const snap = useCallback((v) => (snapToGrid ? Math.round(v / 10) * 10 : v), [snapToGrid]);
 
-  // Fit to view
   const handleFitView = useCallback(() => {
     const rect = svgRef.current?.getBoundingClientRect();
-    if (!rect) return;
+    if (!rect || rect.width < 10 || rect.height < 10) return;
     const xs = [];
     const ys = [];
     doc.lanes.forEach((l) => {
@@ -628,9 +1493,9 @@ export default function BpmnPage() {
     const maxY = Math.max(...ys);
     const bw = Math.max(200, maxX - minX);
     const bh = Math.max(180, maxY - minY);
-    const pad = 44;
+    const pad = 40;
     const scale = Math.min(
-      1.6,
+      1.5,
       Math.max(0.35, Math.min((rect.width - pad * 2) / bw, (rect.height - pad * 2) / bh))
     );
     setZoom(Number(scale.toFixed(2)));
@@ -640,14 +1505,12 @@ export default function BpmnPage() {
     });
   }, [doc]);
 
-  // Auto fit once on mount
   useEffect(() => {
-    const t = setTimeout(handleFitView, 80);
+    const t = setTimeout(handleFitView, 120);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Delete selected element
   const handleDeleteSelected = useCallback(() => {
     if (!selection) return;
     commitDoc((prev) => {
@@ -676,7 +1539,6 @@ export default function BpmnPage() {
     showToast("Elemento eliminado", "warn");
   }, [commitDoc, selection, showToast]);
 
-  // Keyboard shortcuts
   useEffect(() => {
     const onKeyDown = (e) => {
       const tag = e.target?.tagName?.toLowerCase();
@@ -711,7 +1573,6 @@ export default function BpmnPage() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [handleDeleteSelected, handleRedo, handleUndo, selection]);
 
-  // Add elements
   const addNode = useCallback(
     (type, worldPos = null) => {
       const m = NODE_META[type];
@@ -784,7 +1645,6 @@ export default function BpmnPage() {
     [commitDoc, doc.edges, doc.nodes, edgeStyle, showToast]
   );
 
-  // Drag & Drop from palette onto canvas
   const handlePaletteDragStart = (e, type) => {
     e.dataTransfer.setData("application/x-bpmn-type", type);
     e.dataTransfer.effectAllowed = "copy";
@@ -808,7 +1668,6 @@ export default function BpmnPage() {
     addNode(type, { x: world.x - w / 2, y: world.y - h / 2 });
   };
 
-  // Pointer interactions on SVG canvas
   const handleSvgPointerDown = (e) => {
     if (e.button === 1 || tool === "pan" || e.shiftKey) {
       dragRef.current = {
@@ -885,9 +1744,7 @@ export default function BpmnPage() {
     const d = dragRef.current;
     if (d && (d.kind === "node" || d.kind === "laneMove" || d.kind === "laneResize")) {
       if (docBeforeDragRef.current) {
-        const before = JSON.stringify(docBeforeDragRef.current);
-        const after = JSON.stringify(doc);
-        if (before !== after) {
+        if (JSON.stringify(docBeforeDragRef.current) !== JSON.stringify(doc)) {
           setHistory((h) => ({
             past: [...h.past.slice(-39), docBeforeDragRef.current],
             future: [],
@@ -992,7 +1849,6 @@ export default function BpmnPage() {
     svgRef.current?.setPointerCapture?.(e.pointerId);
   };
 
-  // Inline label editing commit
   const commitEdit = () => {
     if (!editing) return;
     const val = editing.value.trim();
@@ -1015,7 +1871,6 @@ export default function BpmnPage() {
     setEditing(null);
   };
 
-  // Template loading
   const loadTemplate = (key) => {
     const tpl = TEMPLATES[key];
     if (!tpl) return;
@@ -1023,11 +1878,10 @@ export default function BpmnPage() {
     setSelection(null);
     setShowTemplates(false);
     stopSimulation();
-    setTimeout(handleFitView, 60);
+    setTimeout(handleFitView, 80);
     showToast(`Plantilla cargada: ${tpl.name}`);
   };
 
-  // Token Simulation
   const stopSimulation = () => {
     setSimActive(false);
     setSimNodeId(null);
@@ -1044,8 +1898,7 @@ export default function BpmnPage() {
     setSimActive(true);
     setSimNodeId(startNode.id);
     setSimVisited([startNode.id]);
-    const outgoing = doc.edges.filter((e) => e.source === startNode.id);
-    setSimChoices(outgoing);
+    setSimChoices(doc.edges.filter((e) => e.source === startNode.id));
     showToast("Simulación iniciada");
   };
 
@@ -1059,12 +1912,9 @@ export default function BpmnPage() {
     setSimVisited((v) => [...v, nextNode.id]);
     const outgoing = doc.edges.filter((e) => e.source === nextNode.id);
     setSimChoices(outgoing);
-    if (!outgoing.length) {
-      showToast(`Fin de ruta: ${nextNode.label}`);
-    }
+    if (!outgoing.length) showToast(`Fin de ruta: ${nextNode.label}`);
   };
 
-  // Selected entity data for inspector
   const selectedEntity = useMemo(() => {
     if (!selection) return null;
     if (selection.kind === "node") return doc.nodes.find((n) => n.id === selection.id) || null;
@@ -1106,7 +1956,7 @@ export default function BpmnPage() {
       commitDoc(parsed);
       setModalMode(null);
       setJsonInput("");
-      setTimeout(handleFitView, 60);
+      setTimeout(handleFitView, 80);
       showToast("Diagrama importado");
     } catch {
       showToast("Error al leer el JSON", "warn");
@@ -1128,108 +1978,84 @@ const modeler = new BpmnModeler({ container: "#canvas" });
 await modeler.importXML(bpmnXmlString);`;
 
   return (
-    <div className="min-h-screen bg-[#050507] text-zinc-100 flex flex-col font-sans selection:bg-sky-500/30 selection:text-sky-100">
+    <div className="bpmn-root">
+      <style>{BPMN_CSS}</style>
+
       {/* Header */}
-      <header className="border-b border-white/10 bg-[#0a0b0f]/95 backdrop-blur sticky top-0 z-30">
-        <div className="px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500/25 to-violet-500/20 border border-white/15 flex items-center justify-center text-lg shrink-0">
-              🧭
+      <header className="bpmn-header">
+        <div className="bpmn-brand">
+          <div className="bpmn-logo">🧭</div>
+          <div style={{ minWidth: 0 }}>
+            <div className="bpmn-crumb">
+              <span>⚙️ Operaciones</span>
+              <span>/</span>
+              <span className="bpmn-crumb-accent">bpmn-proceso</span>
             </div>
-            <div className="min-w-0">
-              <div className="flex items-center gap-2 text-[11px] uppercase tracking-wider text-zinc-400">
-                <span>⚙️ Operaciones</span>
-                <span className="text-zinc-600">/</span>
-                <span className="text-sky-400 font-medium">bpmn-proceso</span>
-              </div>
-              <h1 className="text-sm sm:text-base font-semibold tracking-tight text-white truncate">
-                BPMN 2.0 · Modelador Interactivo de Procesos
-              </h1>
-            </div>
+            <h1 className="bpmn-title">BPMN 2.0 · Modelador Interactivo de Procesos</h1>
+          </div>
+        </div>
+
+        <div className="bpmn-header-actions">
+          <div className="bpmn-tabs">
+            <button
+              onClick={() => setActiveTab("studio")}
+              className={`bpmn-tab ${activeTab === "studio" ? "active" : ""}`}
+            >
+              <Layers size={14} /> Lienzo
+            </button>
+            <button
+              onClick={() => setActiveTab("guide")}
+              className={`bpmn-tab ${activeTab === "guide" ? "active" : ""}`}
+            >
+              <BookOpen size={14} /> Guía &amp; Símbolos
+            </button>
           </div>
 
-          <div className="flex items-center gap-2 flex-wrap">
-            {/* View Tabs */}
-            <div className="flex items-center bg-black/60 border border-white/10 rounded-lg p-0.5">
-              <button
-                onClick={() => setActiveTab("studio")}
-                className={`px-3 py-1.5 rounded-md text-xs font-medium transition flex items-center gap-1.5 ${
-                  activeTab === "studio"
-                    ? "bg-white/12 text-white shadow-sm"
-                    : "text-zinc-400 hover:text-zinc-200"
-                }`}
-              >
-                <Layers className="w-3.5 h-3.5" />
-                Lienzo
-              </button>
-              <button
-                onClick={() => setActiveTab("guide")}
-                className={`px-3 py-1.5 rounded-md text-xs font-medium transition flex items-center gap-1.5 ${
-                  activeTab === "guide"
-                    ? "bg-white/12 text-white shadow-sm"
-                    : "text-zinc-400 hover:text-zinc-200"
-                }`}
-              >
-                <BookOpen className="w-3.5 h-3.5" />
-                Guía &amp; Símbolos
-              </button>
-            </div>
-
-            <button
-              onClick={() => setModalMode("xml")}
-              className="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/30 transition flex items-center gap-1.5"
-            >
-              <Download className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">BPMN XML</span>
-            </button>
-            <button
-              onClick={() => {
-                setJsonInput(JSON.stringify(doc, null, 2));
-                setModalMode("json");
-              }}
-              className="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white/5 hover:bg-white/10 text-zinc-200 border border-white/10 transition flex items-center gap-1.5"
-            >
-              <Upload className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">JSON</span>
-            </button>
-            <button
-              onClick={() => setModalMode("code")}
-              className="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-violet-500/15 hover:bg-violet-500/25 text-violet-300 border border-violet-500/30 transition flex items-center gap-1.5"
-              title="Integración con bpmn-js y @xyflow/react"
-            >
-              <Code2 className="w-3.5 h-3.5" />
-              <span className="hidden md:inline">bpmn-js</span>
-            </button>
-          </div>
+          <button onClick={() => setModalMode("xml")} className="bpmn-btn bpmn-btn-sky">
+            <Download size={14} />
+            <span className="bpmn-hide-sm">BPMN XML</span>
+          </button>
+          <button
+            onClick={() => {
+              setJsonInput(JSON.stringify(doc, null, 2));
+              setModalMode("json");
+            }}
+            className="bpmn-btn"
+          >
+            <Upload size={14} />
+            <span className="bpmn-hide-sm">JSON</span>
+          </button>
+          <button
+            onClick={() => setModalMode("code")}
+            className="bpmn-btn bpmn-btn-violet"
+            title="Integración con bpmn-js y @xyflow/react"
+          >
+            <Code2 size={14} />
+            <span className="bpmn-hide-sm">bpmn-js</span>
+          </button>
         </div>
       </header>
 
       {/* Main Content */}
       {activeTab === "studio" ? (
-        <div className="flex-1 flex flex-col min-h-0 h-[calc(100vh-65px)]">
+        <div className="bpmn-studio">
           {/* Toolbar */}
-          <div className="border-b border-white/10 bg-[#0d0e13] px-3 py-2 flex items-center justify-between gap-2 flex-wrap">
-            <div className="flex items-center gap-1.5 flex-wrap">
-              {/* Toggle Left Palette */}
+          <div className="bpmn-toolbar">
+            <div className="bpmn-toolbar-group">
               <button
                 onClick={() => setShowLeft((v) => !v)}
-                className={`p-1.5 rounded-md border text-xs transition ${
-                  showLeft
-                    ? "bg-white/10 border-white/20 text-white"
-                    : "bg-transparent border-white/10 text-zinc-400 hover:text-white"
-                }`}
+                className="bpmn-btn bpmn-btn-icon"
                 title="Mostrar/ocultar paleta"
               >
-                {showLeft ? <ChevronLeft className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
+                {showLeft ? <ChevronLeft size={15} /> : <ChevronRight size={15} />}
               </button>
 
-              <div className="h-5 w-px bg-white/10 mx-1" />
+              <div className="bpmn-sep" />
 
-              {/* Tools */}
               {[
-                { id: "select", icon: MousePointer2, title: "Seleccionar y mover (V)" },
-                { id: "pan", icon: Hand, title: "Mover lienzo (H)" },
-                { id: "connect", icon: ArrowRight, title: "Conectar elementos (C)" },
+                { id: "select", icon: MousePointer2, label: "Seleccionar", title: "Seleccionar y mover (V)" },
+                { id: "pan", icon: Hand, label: "Mano", title: "Mover lienzo (H)" },
+                { id: "connect", icon: ArrowRight, label: "Conectar", title: "Conectar elementos (C)" },
               ].map((t) => {
                 const Icon = t.icon;
                 return (
@@ -1239,285 +2065,240 @@ await modeler.importXML(bpmnXmlString);`;
                       setTool(t.id);
                       setConnectFrom(null);
                     }}
-                    className={`px-2.5 py-1.5 rounded-md border text-xs font-medium flex items-center gap-1.5 transition ${
-                      tool === t.id
-                        ? "bg-sky-500/20 border-sky-400/50 text-sky-200"
-                        : "bg-black/40 border-white/10 text-zinc-400 hover:text-zinc-100 hover:bg-white/5"
-                    }`}
+                    className={`bpmn-btn ${tool === t.id ? "bpmn-btn-sky" : ""}`}
                     title={t.title}
                   >
-                    <Icon className="w-3.5 h-3.5" />
-                    <span className="hidden lg:inline">
-                      {t.id === "select" ? "Seleccionar" : t.id === "pan" ? "Mano" : "Conectar"}
-                    </span>
+                    <Icon size={14} />
+                    <span className="bpmn-hide-sm">{t.label}</span>
                   </button>
                 );
               })}
 
-              <div className="h-5 w-px bg-white/10 mx-1" />
+              <div className="bpmn-sep" />
 
-              {/* Undo / Redo / Delete */}
               <button
                 onClick={handleUndo}
                 disabled={!history.past.length}
-                className="p-1.5 rounded-md border border-white/10 bg-black/40 text-zinc-300 hover:bg-white/10 disabled:opacity-35 disabled:cursor-not-allowed transition"
+                className="bpmn-btn bpmn-btn-icon"
                 title="Deshacer (Ctrl+Z)"
               >
-                <Undo2 className="w-3.5 h-3.5" />
+                <Undo2 size={14} />
               </button>
               <button
                 onClick={handleRedo}
                 disabled={!history.future.length}
-                className="p-1.5 rounded-md border border-white/10 bg-black/40 text-zinc-300 hover:bg-white/10 disabled:opacity-35 disabled:cursor-not-allowed transition"
+                className="bpmn-btn bpmn-btn-icon"
                 title="Rehacer (Ctrl+Shift+Z)"
               >
-                <Redo2 className="w-3.5 h-3.5" />
+                <Redo2 size={14} />
               </button>
               <button
                 onClick={handleDeleteSelected}
                 disabled={!selection}
-                className="p-1.5 rounded-md border border-rose-500/25 bg-rose-500/10 text-rose-300 hover:bg-rose-500/20 disabled:opacity-30 disabled:cursor-not-allowed transition"
+                className="bpmn-btn bpmn-btn-icon bpmn-btn-rose"
                 title="Eliminar seleccionado (Supr)"
               >
-                <Trash2 className="w-3.5 h-3.5" />
+                <Trash2 size={14} />
               </button>
 
-              <div className="h-5 w-px bg-white/10 mx-1" />
+              <div className="bpmn-sep" />
 
-              {/* Edge style & Snap */}
               <button
                 onClick={() => setEdgeStyle((s) => (s === "ortho" ? "bezier" : "ortho"))}
-                className="px-2 py-1.5 rounded-md border border-white/10 bg-black/40 text-[11px] text-zinc-300 hover:bg-white/10 transition"
+                className="bpmn-btn"
                 title="Cambiar estilo de nuevas flechas"
               >
                 {edgeStyle === "ortho" ? "Flecha: Ortogonal" : "Flecha: Curva"}
               </button>
               <button
                 onClick={() => setSnapToGrid((s) => !s)}
-                className={`p-1.5 rounded-md border transition ${
-                  snapToGrid
-                    ? "bg-emerald-500/15 border-emerald-500/40 text-emerald-300"
-                    : "bg-black/40 border-white/10 text-zinc-400 hover:text-zinc-200"
-                }`}
+                className={`bpmn-btn bpmn-btn-icon ${snapToGrid ? "bpmn-btn-emerald" : ""}`}
                 title="Ajustar a cuadrícula (10px)"
               >
-                <Grid3x3 className="w-3.5 h-3.5" />
+                <Grid3x3 size={14} />
               </button>
             </div>
 
-            <div className="flex items-center gap-1.5 flex-wrap">
-              {/* Templates dropdown */}
-              <div className="relative">
+            <div className="bpmn-toolbar-group">
+              <div className="bpmn-dropdown-wrap">
                 <button
                   onClick={() => setShowTemplates((v) => !v)}
-                  className="px-2.5 py-1.5 rounded-md border border-white/10 bg-black/40 text-xs text-zinc-200 hover:bg-white/10 flex items-center gap-1.5 transition"
+                  className="bpmn-btn"
                 >
-                  <FolderOpen className="w-3.5 h-3.5 text-amber-400" />
-                  <span className="hidden sm:inline">Plantillas</span>
+                  <FolderOpen size={14} color="#fbbf24" />
+                  <span className="bpmn-hide-sm">Plantillas</span>
                 </button>
                 {showTemplates && (
-                  <div className="absolute right-0 mt-1.5 w-52 rounded-xl border border-white/15 bg-[#101218] shadow-2xl p-1.5 z-40">
+                  <div className="bpmn-dropdown">
                     {Object.entries(TEMPLATES).map(([key, tpl]) => (
                       <button
                         key={key}
                         onClick={() => loadTemplate(key)}
-                        className="w-full text-left px-3 py-2 rounded-lg text-xs text-zinc-200 hover:bg-white/10 flex items-center justify-between transition"
+                        className="bpmn-dropdown-item"
                       >
                         <span>{tpl.name}</span>
-                        <span className="text-[10px] text-zinc-500">{tpl.nodes.length}</span>
+                        <span style={{ fontSize: 10, color: "#71717a" }}>{tpl.nodes.length}</span>
                       </button>
                     ))}
                   </div>
                 )}
               </div>
 
-              {/* Simulate */}
               <button
                 onClick={simActive ? stopSimulation : startSimulation}
-                className={`px-2.5 py-1.5 rounded-md border text-xs font-medium flex items-center gap-1.5 transition ${
-                  simActive
-                    ? "bg-amber-500/20 border-amber-400/50 text-amber-200"
-                    : "bg-emerald-500/15 border-emerald-500/35 text-emerald-300 hover:bg-emerald-500/25"
-                }`}
+                className={`bpmn-btn ${simActive ? "bpmn-btn-amber" : "bpmn-btn-emerald"}`}
               >
-                {simActive ? <Square className="w-3 h-3" /> : <Play className="w-3 h-3" />}
-                <span className="hidden sm:inline">{simActive ? "Detener" : "Simular"}</span>
+                {simActive ? <Square size={12} /> : <Play size={12} />}
+                <span className="bpmn-hide-sm">{simActive ? "Detener" : "Simular"}</span>
               </button>
 
-              <div className="h-5 w-px bg-white/10 mx-1" />
+              <div className="bpmn-sep" />
 
-              {/* Zoom Controls */}
-              <div className="flex items-center bg-black/50 border border-white/10 rounded-md overflow-hidden">
+              <div className="bpmn-zoom-box">
                 <button
                   onClick={() => setZoom((z) => Math.max(0.35, Number((z - 0.1).toFixed(2))))}
-                  className="p-1.5 text-zinc-300 hover:bg-white/10 transition"
                   title="Alejar"
                 >
-                  <Minus className="w-3.5 h-3.5" />
+                  <Minus size={14} />
                 </button>
-                <span className="px-2 text-[11px] font-mono text-zinc-200 min-w-[46px] text-center">
-                  {Math.round(zoom * 100)}%
-                </span>
+                <span className="bpmn-zoom-val">{Math.round(zoom * 100)}%</span>
                 <button
                   onClick={() => setZoom((z) => Math.min(2.0, Number((z + 0.1).toFixed(2))))}
-                  className="p-1.5 text-zinc-300 hover:bg-white/10 transition"
                   title="Acercar"
                 >
-                  <Plus className="w-3.5 h-3.5" />
+                  <Plus size={14} />
                 </button>
               </div>
               <button
                 onClick={handleFitView}
-                className="p-1.5 rounded-md border border-white/10 bg-black/40 text-zinc-300 hover:bg-white/10 transition"
+                className="bpmn-btn bpmn-btn-icon"
                 title="Encuadrar vista"
               >
-                <Maximize2 className="w-3.5 h-3.5" />
+                <Maximize2 size={14} />
               </button>
-
-              {/* Toggle Inspector */}
               <button
                 onClick={() => setShowRight((v) => !v)}
-                className={`p-1.5 rounded-md border text-xs transition ${
-                  showRight
-                    ? "bg-white/10 border-white/20 text-white"
-                    : "bg-transparent border-white/10 text-zinc-400 hover:text-white"
-                }`}
+                className="bpmn-btn bpmn-btn-icon"
                 title="Mostrar/ocultar inspector"
               >
-                <SlidersHorizontal className="w-3.5 h-3.5" />
+                <SlidersHorizontal size={14} />
               </button>
             </div>
           </div>
 
-          {/* Workspace: Palette + Canvas + Inspector */}
-          <div className="flex-1 flex min-h-0 overflow-hidden relative">
+          {/* 3-Column Workspace */}
+          <div className="bpmn-workspace">
             {/* Left Palette */}
             {showLeft && (
-              <aside className="w-56 shrink-0 border-r border-white/10 bg-[#0b0c10] overflow-y-auto p-3 hidden sm:flex flex-col gap-4">
+              <aside className="bpmn-palette">
                 <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-wider text-zinc-500 mb-2 px-1">
-                    Eventos
-                  </p>
-                  <div className="space-y-1">
+                  <p className="bpmn-section-label">Eventos</p>
+                  <div className="bpmn-palette-list">
                     {["start", "intermediate", "end"].map((type) => (
                       <button
                         key={type}
                         draggable
                         onDragStart={(e) => handlePaletteDragStart(e, type)}
                         onClick={() => addNode(type)}
-                        className="w-full px-2.5 py-2 rounded-lg bg-[#12141b] hover:bg-white/10 border border-white/5 hover:border-white/15 flex items-center gap-2.5 text-left transition cursor-grab active:cursor-grabbing"
+                        className="bpmn-palette-item"
                       >
                         <PaletteGlyph type={type} />
-                        <span className="text-xs text-zinc-200 font-medium">{NODE_META[type].label}</span>
+                        <span>{NODE_META[type].label}</span>
                       </button>
                     ))}
                   </div>
                 </div>
 
                 <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-wider text-zinc-500 mb-2 px-1">
-                    Tareas
-                  </p>
-                  <div className="space-y-1">
+                  <p className="bpmn-section-label">Tareas</p>
+                  <div className="bpmn-palette-list">
                     {["task", "userTask", "serviceTask"].map((type) => (
                       <button
                         key={type}
                         draggable
                         onDragStart={(e) => handlePaletteDragStart(e, type)}
                         onClick={() => addNode(type)}
-                        className="w-full px-2.5 py-2 rounded-lg bg-[#12141b] hover:bg-white/10 border border-white/5 hover:border-white/15 flex items-center gap-2.5 text-left transition cursor-grab active:cursor-grabbing"
+                        className="bpmn-palette-item"
                       >
                         <PaletteGlyph type={type} />
-                        <span className="text-xs text-zinc-200 font-medium">{NODE_META[type].label}</span>
+                        <span>{NODE_META[type].label}</span>
                       </button>
                     ))}
                   </div>
                 </div>
 
                 <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-wider text-zinc-500 mb-2 px-1">
-                    Compuertas
-                  </p>
-                  <div className="space-y-1">
+                  <p className="bpmn-section-label">Compuertas</p>
+                  <div className="bpmn-palette-list">
                     {["gatewayXor", "gatewayAnd", "gatewayOr"].map((type) => (
                       <button
                         key={type}
                         draggable
                         onDragStart={(e) => handlePaletteDragStart(e, type)}
                         onClick={() => addNode(type)}
-                        className="w-full px-2.5 py-2 rounded-lg bg-[#12141b] hover:bg-white/10 border border-white/5 hover:border-white/15 flex items-center gap-2.5 text-left transition cursor-grab active:cursor-grabbing"
+                        className="bpmn-palette-item"
                       >
                         <PaletteGlyph type={type} />
-                        <span className="text-xs text-zinc-200 font-medium">{NODE_META[type].label}</span>
+                        <span>{NODE_META[type].label}</span>
                       </button>
                     ))}
                   </div>
                 </div>
 
                 <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-wider text-zinc-500 mb-2 px-1">
-                    Contenedores
-                  </p>
+                  <p className="bpmn-section-label">Contenedores</p>
                   <button
                     draggable
                     onDragStart={(e) => handlePaletteDragStart(e, "lane")}
                     onClick={addLane}
-                    className="w-full px-2.5 py-2 rounded-lg bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/25 flex items-center gap-2.5 text-left transition cursor-pointer"
+                    className="bpmn-palette-item bpmn-palette-lane"
                   >
-                    <Layers className="w-4 h-4 text-sky-400" />
-                    <span className="text-xs text-sky-200 font-medium">Carril (Swimlane)</span>
+                    <Layers size={16} color="#38bdf8" />
+                    <span>Carril (Swimlane)</span>
                   </button>
                 </div>
 
-                <div className="mt-auto rounded-lg bg-black/50 border border-white/10 p-2.5 text-[11px] text-zinc-400 leading-relaxed">
-                  <p className="text-zinc-200 font-medium mb-1">Atajos rápidos</p>
+                <div className="bpmn-hints">
+                  <p><strong>Atajos rápidos</strong></p>
                   <p>• Arrastra o clic para crear</p>
                   <p>• Doble clic para editar texto</p>
-                  <p>• <span className="text-zinc-200">C</span> conectar · <span className="text-zinc-200">H</span> mover lienzo</p>
-                  <p>• <span className="text-zinc-200">Supr</span> borrar · <span className="text-zinc-200">Ctrl+Z</span> deshacer</p>
+                  <p>• <strong>C</strong> conectar · <strong>H</strong> mover lienzo</p>
+                  <p>• <strong>Supr</strong> borrar · <strong>Ctrl+Z</strong> deshacer</p>
                 </div>
               </aside>
             )}
 
             {/* Central Editing Canvas */}
             <main
-              className="flex-1 relative overflow-hidden bg-[#050507]"
+              className="bpmn-canvas-wrap"
               onDragOver={handleCanvasDragOver}
               onDrop={handleCanvasDrop}
               style={{
-                backgroundImage:
-                  "radial-gradient(rgba(255,255,255,0.11) 1px, transparent 1px)",
+                backgroundImage: "radial-gradient(rgba(255,255,255,0.11) 1px, transparent 1px)",
                 backgroundSize: `${22 * zoom}px ${22 * zoom}px`,
                 backgroundPosition: `${pan.x}px ${pan.y}px`,
               }}
             >
-              {/* Status banner while connecting */}
               {connectFrom && (
-                <div className="absolute top-3 left-1/2 -translate-x-1/2 z-20 px-3 py-1.5 rounded-full bg-sky-500/20 border border-sky-400/50 text-sky-100 text-xs flex items-center gap-2 backdrop-blur">
-                  <ArrowRight className="w-3.5 h-3.5" />
+                <div className="bpmn-banner">
+                  <ArrowRight size={14} />
                   Haz clic en otro elemento para conectar el flujo
-                  <button
-                    onClick={() => setConnectFrom(null)}
-                    className="ml-1 text-sky-300 hover:text-white"
-                  >
-                    <X className="w-3.5 h-3.5" />
+                  <button onClick={() => setConnectFrom(null)} style={{ color: "#bae6fd", display: "flex" }}>
+                    <X size={14} />
                   </button>
                 </div>
               )}
 
-              {/* Simulation floating controller */}
               {simActive && (
-                <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 max-w-[92%] rounded-xl bg-[#0e1017]/95 border border-emerald-500/40 shadow-2xl px-4 py-3 backdrop-blur flex flex-wrap items-center gap-3">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-                    <span className="text-xs text-zinc-200 font-medium">
-                      Token en:{" "}
-                      <span className="text-emerald-300">
-                        {doc.nodes.find((n) => n.id === simNodeId)?.label || "—"}
-                      </span>
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-1.5 flex-wrap">
+                <div className="bpmn-sim-bar">
+                  <span className="bpmn-sim-dot" />
+                  <span style={{ fontSize: 12, color: "#e4e4e7" }}>
+                    Token en:{" "}
+                    <strong style={{ color: "#6ee7b7" }}>
+                      {doc.nodes.find((n) => n.id === simNodeId)?.label || "—"}
+                    </strong>
+                  </span>
+                  <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
                     {simChoices.length > 0 ? (
                       simChoices.map((edge) => {
                         const tgt = doc.nodes.find((n) => n.id === edge.target);
@@ -1525,92 +2306,51 @@ await modeler.importXML(bpmnXmlString);`;
                           <button
                             key={edge.id}
                             onClick={() => advanceSimulation(edge)}
-                            className="px-2.5 py-1 rounded-md text-xs font-medium bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/40 text-emerald-100 transition flex items-center gap-1"
+                            className="bpmn-btn bpmn-btn-emerald"
                           >
-                            <ArrowRight className="w-3 h-3" />
+                            <ArrowRight size={12} />
                             {edge.label ? `${edge.label} → ` : ""}
                             {tgt?.label || "Siguiente"}
                           </button>
                         );
                       })
                     ) : (
-                      <button
-                        onClick={startSimulation}
-                        className="px-2.5 py-1 rounded-md text-xs font-medium bg-white/10 hover:bg-white/20 text-zinc-100 flex items-center gap-1"
-                      >
-                        <RotateCcw className="w-3 h-3" /> Reiniciar
+                      <button onClick={startSimulation} className="bpmn-btn">
+                        <RotateCcw size={12} /> Reiniciar
                       </button>
                     )}
-                    <button
-                      onClick={stopSimulation}
-                      className="px-2 py-1 rounded-md text-xs text-zinc-400 hover:text-white"
-                    >
+                    <button onClick={stopSimulation} className="bpmn-btn">
                       Salir
                     </button>
                   </div>
                 </div>
               )}
 
-              {/* Toast */}
               {toast && (
-                <div
-                  className={`absolute top-3 right-3 z-30 px-3 py-1.5 rounded-lg text-xs font-medium border shadow-lg backdrop-blur ${
-                    toast.tone === "warn"
-                      ? "bg-amber-950/90 border-amber-500/40 text-amber-200"
-                      : "bg-[#11131a]/95 border-white/15 text-zinc-100"
-                  }`}
-                >
+                <div className={`bpmn-toast ${toast.tone === "warn" ? "warn" : ""}`}>
                   {toast.msg}
                 </div>
               )}
 
               <svg
                 ref={svgRef}
-                className={`w-full h-full select-none ${
-                  tool === "pan"
-                    ? "cursor-grab active:cursor-grabbing"
-                    : tool === "connect"
-                    ? "cursor-crosshair"
-                    : "cursor-default"
-                }`}
+                className="bpmn-svg"
+                style={{
+                  cursor: tool === "pan" ? "grab" : tool === "connect" ? "crosshair" : "default",
+                }}
                 onPointerDown={handleSvgPointerDown}
                 onPointerMove={handleSvgPointerMove}
                 onPointerUp={handleSvgPointerUp}
                 onWheel={handleWheel}
-                style={{ touchAction: "none" }}
               >
                 <defs>
-                  <marker
-                    id="bpmn-arrow"
-                    viewBox="0 0 10 10"
-                    refX="9"
-                    refY="5"
-                    markerWidth="6.5"
-                    markerHeight="6.5"
-                    orient="auto-start-reverse"
-                  >
+                  <marker id="bpmn-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
                     <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
                   </marker>
-                  <marker
-                    id="bpmn-arrow-active"
-                    viewBox="0 0 10 10"
-                    refX="9"
-                    refY="5"
-                    markerWidth="6.5"
-                    markerHeight="6.5"
-                    orient="auto-start-reverse"
-                  >
+                  <marker id="bpmn-arrow-active" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
                     <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
                   </marker>
-                  <marker
-                    id="bpmn-arrow-sim"
-                    viewBox="0 0 10 10"
-                    refX="9"
-                    refY="5"
-                    markerWidth="6.5"
-                    markerHeight="6.5"
-                    orient="auto-start-reverse"
-                  >
+                  <marker id="bpmn-arrow-sim" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
                     <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
                   </marker>
                   <filter id="glow-sim" x="-40%" y="-40%" width="180%" height="180%">
@@ -1623,12 +2363,11 @@ await modeler.importXML(bpmnXmlString);`;
                 </defs>
 
                 <g transform={`translate(${pan.x}, ${pan.y}) scale(${zoom})`}>
-                  {/* 1. Swimlanes */}
+                  {/* Swimlanes */}
                   {doc.lanes.map((lane) => {
                     const isSel = selection?.kind === "lane" && selection.id === lane.id;
                     return (
                       <g key={lane.id}>
-                        {/* Body */}
                         <rect
                           x={lane.x}
                           y={lane.y}
@@ -1636,11 +2375,10 @@ await modeler.importXML(bpmnXmlString);`;
                           height={lane.h}
                           rx={6}
                           fill="#0b0d12"
-                          fillOpacity={0.78}
+                          fillOpacity={0.82}
                           stroke={isSel ? lane.color : "rgba(255,255,255,0.14)"}
                           strokeWidth={isSel ? 2 : 1}
                         />
-                        {/* Header strip */}
                         <rect
                           x={lane.x}
                           y={lane.y}
@@ -1648,17 +2386,16 @@ await modeler.importXML(bpmnXmlString);`;
                           height={lane.h}
                           rx={6}
                           fill={lane.color}
-                          fillOpacity={0.13}
+                          fillOpacity={0.14}
                           stroke={isSel ? lane.color : "rgba(255,255,255,0.14)"}
                           strokeWidth={1}
-                          className="cursor-move"
+                          style={{ cursor: "move" }}
                           onPointerDown={(e) => startLaneDrag(e, lane)}
                           onDoubleClick={(e) => {
                             e.stopPropagation();
                             setEditing({ kind: "lane", id: lane.id, value: lane.name });
                           }}
                         />
-                        {/* Vertical Label */}
                         <text
                           x={lane.x + 20}
                           y={lane.y + lane.h / 2}
@@ -1669,45 +2406,33 @@ await modeler.importXML(bpmnXmlString);`;
                           fontSize={12}
                           fontWeight={600}
                           letterSpacing={0.5}
-                          className="pointer-events-none"
+                          style={{ pointerEvents: "none" }}
                         >
                           {lane.name}
                         </text>
-                        {/* Bottom resize handle */}
                         <rect
                           x={lane.x + 48}
                           y={lane.y + lane.h - 6}
                           width={lane.w - 64}
                           height={10}
                           fill="transparent"
-                          className="cursor-ns-resize"
+                          style={{ cursor: "ns-resize" }}
                           onPointerDown={(e) => startLaneResize(e, lane, "h")}
                         />
-                        {/* Right resize handle */}
                         <rect
                           x={lane.x + lane.w - 6}
                           y={lane.y + 10}
                           width={10}
                           height={lane.h - 24}
                           fill="transparent"
-                          className="cursor-ew-resize"
+                          style={{ cursor: "ew-resize" }}
                           onPointerDown={(e) => startLaneResize(e, lane, "w")}
                         />
-                        {/* Corner resize grip */}
-                        <g
-                          className="cursor-nwse-resize"
-                          onPointerDown={(e) => startLaneResize(e, lane, "wh")}
-                        >
-                          <rect
-                            x={lane.x + lane.w - 16}
-                            y={lane.y + lane.h - 16}
-                            width={16}
-                            height={16}
-                            fill="transparent"
-                          />
+                        <g style={{ cursor: "nwse-resize" }} onPointerDown={(e) => startLaneResize(e, lane, "wh")}>
+                          <rect x={lane.x + lane.w - 16} y={lane.y + lane.h - 16} width={16} height={16} fill="transparent" />
                           <path
                             d={`M ${lane.x + lane.w - 11} ${lane.y + lane.h - 4} L ${lane.x + lane.w - 4} ${lane.y + lane.h - 11} M ${lane.x + lane.w - 7} ${lane.y + lane.h - 4} L ${lane.x + lane.w - 4} ${lane.y + lane.h - 7}`}
-                            stroke={isSel ? lane.color : "rgba(255,255,255,0.28)"}
+                            stroke={isSel ? lane.color : "rgba(255,255,255,0.3)"}
                             strokeWidth={1.5}
                             strokeLinecap="round"
                           />
@@ -1716,7 +2441,7 @@ await modeler.importXML(bpmnXmlString);`;
                     );
                   })}
 
-                  {/* 2. Sequence Flows (Edges) */}
+                  {/* Sequence Flows */}
                   {doc.edges.map((edge) => {
                     const src = doc.nodes.find((n) => n.id === edge.source);
                     const tgt = doc.nodes.find((n) => n.id === edge.target);
@@ -1734,7 +2459,7 @@ await modeler.importXML(bpmnXmlString);`;
                     return (
                       <g
                         key={edge.id}
-                        className="cursor-pointer"
+                        style={{ cursor: "pointer" }}
                         onPointerDown={(e) => {
                           e.stopPropagation();
                           setSelection({ kind: "edge", id: edge.id });
@@ -1744,7 +2469,6 @@ await modeler.importXML(bpmnXmlString);`;
                           setEditing({ kind: "edge", id: edge.id, value: edge.label || "" });
                         }}
                       >
-                        {/* Hit target */}
                         <path d={d} fill="none" stroke="transparent" strokeWidth={14} />
                         <path
                           d={d}
@@ -1763,7 +2487,7 @@ await modeler.importXML(bpmnXmlString);`;
                               height={22}
                               rx={6}
                               fill="#0a0c12"
-                              stroke={isSel ? "#38bdf8" : "rgba(255,255,255,0.18)"}
+                              stroke={isSel ? "#38bdf8" : "rgba(255,255,255,0.2)"}
                               strokeWidth={1}
                             />
                             <text
@@ -1783,7 +2507,6 @@ await modeler.importXML(bpmnXmlString);`;
                     );
                   })}
 
-                  {/* Live connection preview */}
                   {connectFrom && (
                     <line
                       x1={connectFrom.x}
@@ -1794,11 +2517,11 @@ await modeler.importXML(bpmnXmlString);`;
                       strokeWidth={2}
                       strokeDasharray="6 4"
                       markerEnd="url(#bpmn-arrow-active)"
-                      className="pointer-events-none"
+                      style={{ pointerEvents: "none" }}
                     />
                   )}
 
-                  {/* 3. BPMN Nodes */}
+                  {/* Nodes */}
                   {doc.nodes.map((node) => {
                     const meta = NODE_META[node.type] || NODE_META.task;
                     const { w, h } = getNodeSize(node.type);
@@ -1812,7 +2535,7 @@ await modeler.importXML(bpmnXmlString);`;
                     return (
                       <g
                         key={node.id}
-                        className="cursor-move"
+                        style={{ cursor: "move" }}
                         onPointerDown={(e) => startNodeDrag(e, node)}
                         onPointerEnter={() => setHoveredNodeId(node.id)}
                         onPointerLeave={() => setHoveredNodeId(null)}
@@ -1822,7 +2545,6 @@ await modeler.importXML(bpmnXmlString);`;
                         }}
                         filter={isSimCurrent ? "url(#glow-sim)" : undefined}
                       >
-                        {/* Selection outline */}
                         {isSel && (
                           <rect
                             x={node.x - 6}
@@ -1837,7 +2559,6 @@ await modeler.importXML(bpmnXmlString);`;
                           />
                         )}
 
-                        {/* Events */}
                         {meta.category === "event" && (
                           <g>
                             <circle
@@ -1849,38 +2570,17 @@ await modeler.importXML(bpmnXmlString);`;
                               strokeWidth={node.type === "end" ? 4.5 : 2.5}
                             />
                             {node.type === "intermediate" && (
-                              <circle
-                                cx={cx}
-                                cy={cy}
-                                r={w / 2 - 5.5}
-                                fill="none"
-                                stroke={meta.color}
-                                strokeWidth={1.6}
-                              />
+                              <>
+                                <circle cx={cx} cy={cy} r={w / 2 - 5.5} fill="none" stroke={meta.color} strokeWidth={1.6} />
+                                <Clock x={cx - 8} y={cy - 8} width={16} height={16} color={meta.color} />
+                              </>
                             )}
-                            {node.type === "intermediate" && (
-                              <Clock
-                                x={cx - 8}
-                                y={cy - 8}
-                                width={16}
-                                height={16}
-                                color={meta.color}
-                              />
-                            )}
-                            <text
-                              x={cx}
-                              y={node.y + h + 16}
-                              textAnchor="middle"
-                              fill="#e4e4e7"
-                              fontSize={11.5}
-                              fontWeight={500}
-                            >
+                            <text x={cx} y={node.y + h + 16} textAnchor="middle" fill="#e4e4e7" fontSize={11.5} fontWeight={500}>
                               {node.label}
                             </text>
                           </g>
                         )}
 
-                        {/* Tasks */}
                         {meta.category === "task" && (
                           <g>
                             <rect
@@ -1893,40 +2593,18 @@ await modeler.importXML(bpmnXmlString);`;
                               stroke={isSimCurrent ? "#34d399" : isSel ? "#38bdf8" : meta.color}
                               strokeWidth={isSimCurrent ? 2.5 : 1.7}
                             />
-                            {/* Badge icon */}
-                            {node.type === "userTask" && (
-                              <User x={node.x + 10} y={node.y + 9} width={14} height={14} color={meta.color} />
-                            )}
-                            {node.type === "serviceTask" && (
-                              <Cpu x={node.x + 10} y={node.y + 9} width={14} height={14} color={meta.color} />
-                            )}
-                            {node.type === "task" && (
-                              <CheckSquare x={node.x + 10} y={node.y + 9} width={14} height={14} color={meta.color} />
-                            )}
-                            <text
-                              x={cx}
-                              y={cy + 6}
-                              textAnchor="middle"
-                              fill="#f4f4f5"
-                              fontSize={12.5}
-                              fontWeight={500}
-                            >
+                            {node.type === "userTask" && <User x={node.x + 10} y={node.y + 9} width={14} height={14} color={meta.color} />}
+                            {node.type === "serviceTask" && <Cpu x={node.x + 10} y={node.y + 9} width={14} height={14} color={meta.color} />}
+                            {node.type === "task" && <CheckSquare x={node.x + 10} y={node.y + 9} width={14} height={14} color={meta.color} />}
+                            <text x={cx} y={cy + 6} textAnchor="middle" fill="#f4f4f5" fontSize={12.5} fontWeight={500}>
                               {node.label.length > 22 ? `${node.label.slice(0, 21)}…` : node.label}
                             </text>
-                            <text
-                              x={node.x + 28}
-                              y={node.y + 20}
-                              fill={meta.color}
-                              fontSize={9.5}
-                              fontWeight={600}
-                              letterSpacing={0.3}
-                            >
+                            <text x={node.x + 28} y={node.y + 20} fill={meta.color} fontSize={9.5} fontWeight={600} letterSpacing={0.3}>
                               {meta.label.toUpperCase()}
                             </text>
                           </g>
                         )}
 
-                        {/* Gateways */}
                         {meta.category === "gateway" && (
                           <g>
                             <polygon
@@ -1937,55 +2615,24 @@ await modeler.importXML(bpmnXmlString);`;
                               strokeLinejoin="round"
                             />
                             {node.type === "gatewayXor" && (
-                              <text
-                                x={cx}
-                                y={cy + 1}
-                                textAnchor="middle"
-                                dominantBaseline="middle"
-                                fill={meta.color}
-                                fontSize={26}
-                                fontWeight={700}
-                              >
+                              <text x={cx} y={cy + 1} textAnchor="middle" dominantBaseline="middle" fill={meta.color} fontSize={26} fontWeight={700}>
                                 ×
                               </text>
                             )}
                             {node.type === "gatewayAnd" && (
-                              <text
-                                x={cx}
-                                y={cy + 1}
-                                textAnchor="middle"
-                                dominantBaseline="middle"
-                                fill={meta.color}
-                                fontSize={26}
-                                fontWeight={700}
-                              >
+                              <text x={cx} y={cy + 1} textAnchor="middle" dominantBaseline="middle" fill={meta.color} fontSize={26} fontWeight={700}>
                                 +
                               </text>
                             )}
                             {node.type === "gatewayOr" && (
-                              <circle
-                                cx={cx}
-                                cy={cy}
-                                r={11}
-                                fill="none"
-                                stroke={meta.color}
-                                strokeWidth={3}
-                              />
+                              <circle cx={cx} cy={cy} r={11} fill="none" stroke={meta.color} strokeWidth={3} />
                             )}
-                            <text
-                              x={cx}
-                              y={node.y + h + 16}
-                              textAnchor="middle"
-                              fill="#e4e4e7"
-                              fontSize={11.5}
-                              fontWeight={500}
-                            >
+                            <text x={cx} y={node.y + h + 16} textAnchor="middle" fill="#e4e4e7" fontSize={11.5} fontWeight={500}>
                               {node.label}
                             </text>
                           </g>
                         )}
 
-                        {/* Quick Connection Port Dots */}
                         {showPorts &&
                           ["right", "bottom", "left", "top"].map((side) => {
                             const pt = getAnchor(node, side);
@@ -1998,7 +2645,7 @@ await modeler.importXML(bpmnXmlString);`;
                                 fill="#0ea5e9"
                                 stroke="#050507"
                                 strokeWidth={1.8}
-                                className="cursor-crosshair"
+                                style={{ cursor: "crosshair" }}
                                 onPointerDown={(e) => startConnectFromPort(e, node)}
                               />
                             );
@@ -2009,34 +2656,28 @@ await modeler.importXML(bpmnXmlString);`;
                 </g>
               </svg>
 
-              {/* Inline Text Editor Overlay */}
+              {/* Inline Label Editor */}
               {editing && (
-                <div className="absolute inset-0 z-30 flex items-center justify-center bg-black/50 backdrop-blur-[2px] p-4">
-                  <div className="w-full max-w-sm rounded-xl border border-white/15 bg-[#0f1117] p-4 shadow-2xl">
-                    <p className="text-xs font-semibold text-zinc-200 mb-2">
+                <div className="bpmn-inline-editor">
+                  <div className="bpmn-inline-card">
+                    <p style={{ margin: "0 0 8px 0", fontSize: 12, fontWeight: 600, color: "#e4e4e7" }}>
                       Editar etiqueta ({editing.kind === "lane" ? "Carril" : editing.kind === "edge" ? "Flujo" : "Elemento"})
                     </p>
                     <input
                       autoFocus
+                      className="bpmn-input"
                       value={editing.value}
                       onChange={(e) => setEditing({ ...editing, value: e.target.value })}
                       onKeyDown={(e) => {
                         if (e.key === "Enter") commitEdit();
                         if (e.key === "Escape") setEditing(null);
                       }}
-                      className="w-full px-3 py-2 rounded-lg bg-black border border-white/15 text-sm text-white focus:outline-none focus:border-sky-400"
                     />
-                    <div className="flex justify-end gap-2 mt-3">
-                      <button
-                        onClick={() => setEditing(null)}
-                        className="px-3 py-1.5 rounded-lg text-xs text-zinc-400 hover:text-white"
-                      >
+                    <div style={{ display: "flex", justifyContent: "flex-end", gap: 8, marginTop: 12 }}>
+                      <button onClick={() => setEditing(null)} className="bpmn-btn">
                         Cancelar
                       </button>
-                      <button
-                        onClick={commitEdit}
-                        className="px-3 py-1.5 rounded-lg text-xs font-medium bg-sky-500 hover:bg-sky-400 text-black"
-                      >
+                      <button onClick={commitEdit} className="bpmn-btn bpmn-btn-primary">
                         Guardar
                       </button>
                     </div>
@@ -2044,13 +2685,14 @@ await modeler.importXML(bpmnXmlString);`;
                 </div>
               )}
 
-              {/* Bottom Mobile Quick-Add Bar */}
-              <div className="sm:hidden absolute bottom-2 left-2 right-2 z-10 flex items-center gap-1.5 overflow-x-auto bg-[#0d0e14]/95 border border-white/10 rounded-xl p-1.5 backdrop-blur">
+              {/* Mobile Quick-Add */}
+              <div className="bpmn-mobile-bar">
                 {["start", "userTask", "serviceTask", "gatewayXor", "intermediate", "end"].map((type) => (
                   <button
                     key={type}
                     onClick={() => addNode(type)}
-                    className="shrink-0 px-2 py-1.5 rounded-lg bg-white/5 border border-white/10 flex items-center gap-1.5 text-[11px] text-zinc-200"
+                    className="bpmn-btn"
+                    style={{ flexShrink: 0, fontSize: 11, padding: "6px 8px" }}
                   >
                     <PaletteGlyph type={type} />
                     {NODE_META[type].label.split(" ")[0]}
@@ -2058,87 +2700,77 @@ await modeler.importXML(bpmnXmlString);`;
                 ))}
                 <button
                   onClick={addLane}
-                  className="shrink-0 px-2 py-1.5 rounded-lg bg-sky-500/15 border border-sky-500/30 flex items-center gap-1 text-[11px] text-sky-200"
+                  className="bpmn-btn bpmn-btn-sky"
+                  style={{ flexShrink: 0, fontSize: 11, padding: "6px 8px" }}
                 >
-                  <Layers className="w-3.5 h-3.5" /> Carril
+                  <Layers size={13} /> Carril
                 </button>
               </div>
             </main>
 
-            {/* Right Inspector Panel */}
+            {/* Right Inspector */}
             {showRight && (
-              <aside className="w-64 shrink-0 border-l border-white/10 bg-[#0b0c10] overflow-y-auto p-3.5 hidden md:flex flex-col gap-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
-                    Propiedades
-                  </span>
+              <aside className="bpmn-inspector">
+                <div className="bpmn-inspector-head">
+                  <span className="bpmn-section-label" style={{ margin: 0 }}>Propiedades</span>
                   {selectedEntity && (
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-zinc-300">
-                      {selection.kind === "node"
-                        ? "Nodo"
-                        : selection.kind === "lane"
-                        ? "Carril"
-                        : "Flujo"}
+                    <span className="bpmn-badge">
+                      {selection.kind === "node" ? "Nodo" : selection.kind === "lane" ? "Carril" : "Flujo"}
                     </span>
                   )}
                 </div>
 
                 {!selectedEntity ? (
-                  <div className="rounded-xl border border-white/10 bg-[#111319] p-3.5 text-xs text-zinc-400 space-y-2.5">
-                    <div className="flex items-center gap-2 text-zinc-200 font-medium">
-                      <Info className="w-4 h-4 text-sky-400" />
-                      Resumen del modelo
+                  <div className="bpmn-summary-card">
+                    <div style={{ display: "flex", alignItems: "center", gap: 8, color: "#f4f4f5", fontWeight: 600 }}>
+                      <Info size={15} color="#38bdf8" /> Resumen del modelo
                     </div>
-                    <div className="grid grid-cols-3 gap-2 text-center pt-1">
-                      <div className="rounded-lg bg-black/50 border border-white/5 py-2">
-                        <div className="text-base font-semibold text-white">{doc.lanes.length}</div>
-                        <div className="text-[10px] text-zinc-500">Carriles</div>
+                    <div className="bpmn-summary-grid">
+                      <div className="bpmn-stat">
+                        <div className="bpmn-stat-num">{doc.lanes.length}</div>
+                        <div className="bpmn-stat-lbl">Carriles</div>
                       </div>
-                      <div className="rounded-lg bg-black/50 border border-white/5 py-2">
-                        <div className="text-base font-semibold text-white">{doc.nodes.length}</div>
-                        <div className="text-[10px] text-zinc-500">Nodos</div>
+                      <div className="bpmn-stat">
+                        <div className="bpmn-stat-num">{doc.nodes.length}</div>
+                        <div className="bpmn-stat-lbl">Nodos</div>
                       </div>
-                      <div className="rounded-lg bg-black/50 border border-white/5 py-2">
-                        <div className="text-base font-semibold text-white">{doc.edges.length}</div>
-                        <div className="text-[10px] text-zinc-500">Flujos</div>
+                      <div className="bpmn-stat">
+                        <div className="bpmn-stat-num">{doc.edges.length}</div>
+                        <div className="bpmn-stat-lbl">Flujos</div>
                       </div>
                     </div>
-                    <p className="leading-relaxed text-[11px] text-zinc-500 pt-1">
+                    <p style={{ margin: 0, fontSize: 11, color: "#71717a", lineHeight: 1.5 }}>
                       Selecciona cualquier evento, tarea, compuerta, flecha o carril en el lienzo para editar sus propiedades.
                     </p>
                   </div>
                 ) : selection.kind === "node" ? (
-                  <div className="space-y-3">
-                    <div>
-                      <label className="block text-[11px] text-zinc-400 mb-1">Etiqueta</label>
+                  <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+                    <div className="bpmn-field">
+                      <label>Etiqueta</label>
                       <input
+                        className="bpmn-input"
                         value={selectedEntity.label}
                         onChange={(e) => {
                           const v = e.target.value;
                           setDoc((prev) => ({
                             ...prev,
-                            nodes: prev.nodes.map((n) =>
-                              n.id === selectedEntity.id ? { ...n, label: v } : n
-                            ),
+                            nodes: prev.nodes.map((n) => (n.id === selectedEntity.id ? { ...n, label: v } : n)),
                           }));
                         }}
-                        className="w-full px-2.5 py-1.5 rounded-lg bg-black border border-white/15 text-xs text-white focus:outline-none focus:border-sky-400"
                       />
                     </div>
-                    <div>
-                      <label className="block text-[11px] text-zinc-400 mb-1">Tipo BPMN</label>
+                    <div className="bpmn-field">
+                      <label>Tipo BPMN</label>
                       <select
+                        className="bpmn-select"
                         value={selectedEntity.type}
                         onChange={(e) => {
                           const nextType = e.target.value;
                           commitDoc((prev) => ({
                             ...prev,
-                            nodes: prev.nodes.map((n) =>
-                              n.id === selectedEntity.id ? { ...n, type: nextType } : n
-                            ),
+                            nodes: prev.nodes.map((n) => (n.id === selectedEntity.id ? { ...n, type: nextType } : n)),
                           }));
                         }}
-                        className="w-full px-2.5 py-1.5 rounded-lg bg-black border border-white/15 text-xs text-zinc-100 focus:outline-none focus:border-sky-400"
                       >
                         {Object.entries(NODE_META).map(([k, v]) => (
                           <option key={k} value={k}>
@@ -2147,22 +2779,20 @@ await modeler.importXML(bpmnXmlString);`;
                         ))}
                       </select>
                     </div>
-                    <div>
-                      <label className="block text-[11px] text-zinc-400 mb-1">Notas / Regla</label>
+                    <div className="bpmn-field">
+                      <label>Notas / Regla</label>
                       <textarea
                         rows={3}
+                        className="bpmn-textarea"
                         value={selectedEntity.note || ""}
                         placeholder="Describe criterios, SLA o responsable..."
                         onChange={(e) => {
                           const v = e.target.value;
                           setDoc((prev) => ({
                             ...prev,
-                            nodes: prev.nodes.map((n) =>
-                              n.id === selectedEntity.id ? { ...n, note: v } : n
-                            ),
+                            nodes: prev.nodes.map((n) => (n.id === selectedEntity.id ? { ...n, note: v } : n)),
                           }));
                         }}
-                        className="w-full px-2.5 py-1.5 rounded-lg bg-black border border-white/15 text-xs text-zinc-200 focus:outline-none focus:border-sky-400 resize-none"
                       />
                     </div>
                     <button
@@ -2171,39 +2801,39 @@ await modeler.importXML(bpmnXmlString);`;
                         setConnectFrom({ nodeId: selectedEntity.id, x: c.x, y: c.y });
                         setTool("connect");
                       }}
-                      className="w-full py-2 rounded-lg text-xs font-medium bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-300 flex items-center justify-center gap-1.5 transition"
+                      className="bpmn-btn bpmn-btn-sky"
+                      style={{ width: "100%", padding: "8px 10px" }}
                     >
-                      <ArrowRight className="w-3.5 h-3.5" /> Conectar desde aquí
+                      <ArrowRight size={14} /> Conectar desde aquí
                     </button>
                     <button
                       onClick={handleDeleteSelected}
-                      className="w-full py-2 rounded-lg text-xs font-medium bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/25 text-rose-300 flex items-center justify-center gap-1.5 transition"
+                      className="bpmn-btn bpmn-btn-rose"
+                      style={{ width: "100%", padding: "8px 10px" }}
                     >
-                      <Trash2 className="w-3.5 h-3.5" /> Eliminar elemento
+                      <Trash2 size={14} /> Eliminar elemento
                     </button>
                   </div>
                 ) : selection.kind === "edge" ? (
-                  <div className="space-y-3">
-                    <div>
-                      <label className="block text-[11px] text-zinc-400 mb-1">Etiqueta de condición</label>
+                  <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+                    <div className="bpmn-field">
+                      <label>Etiqueta de condición</label>
                       <input
+                        className="bpmn-input"
                         value={selectedEntity.label || ""}
                         placeholder="Ej: Sí, No, Aprobado"
                         onChange={(e) => {
                           const v = e.target.value;
                           setDoc((prev) => ({
                             ...prev,
-                            edges: prev.edges.map((ed) =>
-                              ed.id === selectedEntity.id ? { ...ed, label: v } : ed
-                            ),
+                            edges: prev.edges.map((ed) => (ed.id === selectedEntity.id ? { ...ed, label: v } : ed)),
                           }));
                         }}
-                        className="w-full px-2.5 py-1.5 rounded-lg bg-black border border-white/15 text-xs text-white focus:outline-none focus:border-sky-400"
                       />
                     </div>
-                    <div>
-                      <label className="block text-[11px] text-zinc-400 mb-1">Trazado</label>
-                      <div className="grid grid-cols-2 gap-1.5">
+                    <div className="bpmn-field">
+                      <label>Trazado</label>
+                      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6 }}>
                         {[
                           { id: "ortho", label: "Ortogonal" },
                           { id: "bezier", label: "Curva" },
@@ -2213,16 +2843,10 @@ await modeler.importXML(bpmnXmlString);`;
                             onClick={() =>
                               commitDoc((prev) => ({
                                 ...prev,
-                                edges: prev.edges.map((ed) =>
-                                  ed.id === selectedEntity.id ? { ...ed, style: s.id } : ed
-                                ),
+                                edges: prev.edges.map((ed) => (ed.id === selectedEntity.id ? { ...ed, style: s.id } : ed)),
                               }))
                             }
-                            className={`py-1.5 rounded-lg text-xs border transition ${
-                              (selectedEntity.style || "ortho") === s.id
-                                ? "bg-sky-500/20 border-sky-400/50 text-sky-200"
-                                : "bg-black/40 border-white/10 text-zinc-400"
-                            }`}
+                            className={`bpmn-btn ${(selectedEntity.style || "ortho") === s.id ? "bpmn-btn-sky" : ""}`}
                           >
                             {s.label}
                           </button>
@@ -2231,33 +2855,30 @@ await modeler.importXML(bpmnXmlString);`;
                     </div>
                     <button
                       onClick={handleDeleteSelected}
-                      className="w-full py-2 rounded-lg text-xs font-medium bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/25 text-rose-300 flex items-center justify-center gap-1.5 transition"
+                      className="bpmn-btn bpmn-btn-rose"
+                      style={{ width: "100%", padding: "8px 10px" }}
                     >
-                      <Trash2 className="w-3.5 h-3.5" /> Eliminar flujo
+                      <Trash2 size={14} /> Eliminar flujo
                     </button>
                   </div>
                 ) : (
-                  <div className="space-y-3">
-                    <div>
-                      <label className="block text-[11px] text-zinc-400 mb-1">Nombre del carril</label>
+                  <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+                    <div className="bpmn-field">
+                      <label>Nombre del carril</label>
                       <input
+                        className="bpmn-input"
                         value={selectedEntity.name}
                         onChange={(e) => {
                           const v = e.target.value;
                           setDoc((prev) => ({
                             ...prev,
-                            lanes: prev.lanes.map((l) =>
-                              l.id === selectedEntity.id ? { ...l, name: v } : l
-                            ),
+                            lanes: prev.lanes.map((l) => (l.id === selectedEntity.id ? { ...l, name: v } : l)),
                           }));
                         }}
-                        className="w-full px-2.5 py-1.5 rounded-lg bg-black border border-white/15 text-xs text-white focus:outline-none focus:border-sky-400"
                       />
                     </div>
-                    <div>
-                      <label className="block text-[11px] text-zinc-400 mb-1">
-                        Alto ({Math.round(selectedEntity.h)}px)
-                      </label>
+                    <div className="bpmn-field">
+                      <label>Alto ({Math.round(selectedEntity.h)}px)</label>
                       <input
                         type="range"
                         min={110}
@@ -2268,31 +2889,25 @@ await modeler.importXML(bpmnXmlString);`;
                           const h = Number(e.target.value);
                           setDoc((prev) => ({
                             ...prev,
-                            lanes: prev.lanes.map((l) =>
-                              l.id === selectedEntity.id ? { ...l, h } : l
-                            ),
+                            lanes: prev.lanes.map((l) => (l.id === selectedEntity.id ? { ...l, h } : l)),
                           }));
                         }}
-                        className="w-full accent-sky-400"
+                        style={{ width: "100%", accentColor: "#38bdf8" }}
                       />
                     </div>
-                    <div>
-                      <label className="block text-[11px] text-zinc-400 mb-1">Color identificador</label>
-                      <div className="flex items-center gap-2">
+                    <div className="bpmn-field">
+                      <label>Color identificador</label>
+                      <div className="bpmn-swatches">
                         {LANE_COLORS.map((c) => (
                           <button
                             key={c}
                             onClick={() =>
                               commitDoc((prev) => ({
                                 ...prev,
-                                lanes: prev.lanes.map((l) =>
-                                  l.id === selectedEntity.id ? { ...l, color: c } : l
-                                ),
+                                lanes: prev.lanes.map((l) => (l.id === selectedEntity.id ? { ...l, color: c } : l)),
                               }))
                             }
-                            className={`w-6 h-6 rounded-full border-2 transition ${
-                              selectedEntity.color === c ? "border-white scale-110" : "border-transparent"
-                            }`}
+                            className={`bpmn-swatch ${selectedEntity.color === c ? "active" : ""}`}
                             style={{ backgroundColor: c }}
                           />
                         ))}
@@ -2300,23 +2915,24 @@ await modeler.importXML(bpmnXmlString);`;
                     </div>
                     <button
                       onClick={handleDeleteSelected}
-                      className="w-full py-2 rounded-lg text-xs font-medium bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/25 text-rose-300 flex items-center justify-center gap-1.5 transition"
+                      className="bpmn-btn bpmn-btn-rose"
+                      style={{ width: "100%", padding: "8px 10px" }}
                     >
-                      <Trash2 className="w-3.5 h-3.5" /> Eliminar carril
+                      <Trash2 size={14} /> Eliminar carril
                     </button>
                   </div>
                 )}
 
-                <div className="mt-auto pt-3 border-t border-white/10 text-[11px] text-zinc-500 space-y-1">
-                  <div className="flex items-center justify-between">
+                <div className="bpmn-inspector-footer">
+                  <div className="bpmn-footer-row">
                     <span>Historial</span>
-                    <span className="font-mono text-zinc-300">
+                    <span style={{ fontFamily: "monospace", color: "#d4d4d8" }}>
                       {history.past.length} atrás · {history.future.length} adelante
                     </span>
                   </div>
-                  <div className="flex items-center justify-between">
+                  <div className="bpmn-footer-row">
                     <span>Guardado</span>
-                    <span className="text-emerald-400">Local automático</span>
+                    <span style={{ color: "#34d399" }}>Local automático</span>
                   </div>
                 </div>
               </aside>
@@ -2324,164 +2940,143 @@ await modeler.importXML(bpmnXmlString);`;
           </div>
         </div>
       ) : (
-        /* Guide & Symbols Tab */
-        <div className="max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8">
-          <section className="rounded-2xl border border-white/10 bg-[#0d0e14] p-6 space-y-3">
-            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-300 text-xs font-medium">
-              <Sparkles className="w-3.5 h-3.5" />
-              Estándar BPMN 2.0
-            </div>
-            <h2 className="text-xl sm:text-2xl font-semibold text-white tracking-tight">
-              Notación visual para modelar procesos claros
-            </h2>
-            <p className="text-sm text-zinc-400 leading-relaxed max-w-3xl">
+        /* Guide Tab */
+        <div className="bpmn-guide">
+          <section className="bpmn-guide-hero">
+            <span className="bpmn-guide-pill">
+              <Sparkles size={13} /> Estándar BPMN 2.0
+            </span>
+            <h2>Notación visual para modelar procesos claros</h2>
+            <p>
               BPMN (Business Process Model and Notation) unifica el lenguaje entre negocio, operaciones y tecnología. Usa carriles para asignar responsables, eventos para marcar estados, tareas para ejecutar trabajo y compuertas para controlar decisiones.
             </p>
           </section>
 
-          <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <section className="bpmn-guide-grid">
             {Object.entries(NODE_META).map(([key, m]) => (
-              <div
-                key={key}
-                className="rounded-xl border border-white/10 bg-[#0c0d12] p-4 flex flex-col gap-2.5"
-              >
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
+              <div key={key} className="bpmn-guide-card">
+                <div className="bpmn-guide-card-head">
+                  <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                     <PaletteGlyph type={key} />
-                    <h3 className="text-sm font-semibold text-white">{m.label}</h3>
+                    <h3>{m.label}</h3>
                   </div>
                   <span
-                    className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full border"
                     style={{
+                      fontSize: 10,
+                      textTransform: "uppercase",
+                      letterSpacing: "0.06em",
+                      padding: "2px 8px",
+                      borderRadius: 999,
                       color: m.color,
-                      borderColor: `${m.color}44`,
-                      backgroundColor: `${m.color}14`,
+                      border: `1px solid ${m.color}44`,
+                      background: `${m.color}14`,
                     }}
                   >
-                    {m.category === "event"
-                      ? "Evento"
-                      : m.category === "task"
-                      ? "Tarea"
-                      : "Compuerta"}
+                    {m.category === "event" ? "Evento" : m.category === "task" ? "Tarea" : "Compuerta"}
                   </span>
                 </div>
-                <p className="text-xs text-zinc-400 leading-relaxed">{m.desc}</p>
+                <p>{m.desc}</p>
               </div>
             ))}
           </section>
 
-          <section className="rounded-2xl border border-white/10 bg-[#0d0e14] p-6 space-y-3">
-            <h3 className="text-base font-semibold text-white">
+          <section className="bpmn-guide-hero">
+            <h3 style={{ margin: 0, fontSize: 16, color: "#fff" }}>
               Integración con bpmn-js o @xyflow/react
             </h3>
-            <p className="text-xs text-zinc-400 leading-relaxed">
-              Este componente funciona de forma autónoma sin dependencias pesadas. Cuando quieras conectar el motor oficial XML de <code className="text-sky-300">bpmn-js</code> o flujos personalizados con <code className="text-violet-300">@xyflow/react</code>, exporta el archivo <code className="text-emerald-300">.bpmn</code> desde el botón superior e impórtalo directamente:
+            <p style={{ fontSize: 12.5 }}>
+              Este componente no depende de Tailwind ni de librerías externas. Cuando quieras conectar el motor XML oficial de{" "}
+              <code style={{ color: "#7dd3fc" }}>bpmn-js</code> o flujos personalizados con{" "}
+              <code style={{ color: "#c4b5fd" }}>@xyflow/react</code>, exporta el archivo{" "}
+              <code style={{ color: "#6ee7b7" }}>.bpmn</code> desde el botón superior e impórtalo directamente:
             </p>
-            <pre className="rounded-xl bg-black border border-white/10 p-4 text-xs text-zinc-300 overflow-x-auto leading-relaxed">
+            <pre className="bpmn-pre">
               <code>{integrationSnippet}</code>
             </pre>
           </section>
         </div>
       )}
 
-      {/* Modals: XML / JSON / Integration */}
+      {/* Modals */}
       {modalMode && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-2xl rounded-2xl border border-white/15 bg-[#0e1016] shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
-            <div className="px-5 py-3.5 border-b border-white/10 flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-white">
+        <div className="bpmn-modal-backdrop">
+          <div className="bpmn-modal">
+            <div className="bpmn-modal-head">
+              <h3>
                 {modalMode === "xml"
                   ? "Exportar estándar BPMN 2.0 XML"
                   : modalMode === "json"
                   ? "Importar / Exportar JSON"
                   : "Integración con bpmn-js / @xyflow/react"}
               </h3>
-              <button
-                onClick={() => setModalMode(null)}
-                className="text-zinc-400 hover:text-white p-1"
-              >
-                <X className="w-4 h-4" />
+              <button onClick={() => setModalMode(null)} style={{ color: "#a1a1aa", padding: 4 }}>
+                <X size={16} />
               </button>
             </div>
 
-            <div className="p-5 overflow-y-auto flex-1 space-y-3">
+            <div className="bpmn-modal-body">
               {modalMode === "xml" && (
                 <>
-                  <p className="text-xs text-zinc-400">
-                    XML compatible con <code className="text-sky-300">bpmn-js</code>, Camunda Modeler y herramientas BPMN 2.0 estándar.
+                  <p style={{ margin: 0, fontSize: 12, color: "#a1a1aa" }}>
+                    XML compatible con <code style={{ color: "#7dd3fc" }}>bpmn-js</code>, Camunda Modeler y herramientas BPMN 2.0 estándar.
                   </p>
-                  <pre className="rounded-xl bg-black border border-white/10 p-3.5 text-[11px] font-mono text-zinc-300 overflow-x-auto max-h-80">
-                    {xmlOutput}
-                  </pre>
+                  <pre className="bpmn-pre">{xmlOutput}</pre>
                 </>
               )}
               {modalMode === "json" && (
                 <>
-                  <p className="text-xs text-zinc-400">
+                  <p style={{ margin: 0, fontSize: 12, color: "#a1a1aa" }}>
                     Copia este JSON para respaldar tu diagrama o pega uno válido para cargarlo en el lienzo.
                   </p>
                   <textarea
                     rows={12}
+                    className="bpmn-textarea"
+                    style={{ fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontSize: 11.5 }}
                     value={jsonInput}
                     onChange={(e) => setJsonInput(e.target.value)}
-                    className="w-full rounded-xl bg-black border border-white/15 p-3 text-[11px] font-mono text-zinc-200 focus:outline-none focus:border-sky-400"
                   />
                 </>
               )}
               {modalMode === "code" && (
                 <>
-                  <p className="text-xs text-zinc-400">
-                    Usa este patrón dentro de tu proyecto React para enlazar el XML generado con <code className="text-sky-300">bpmn-js</code> o <code className="text-violet-300">@xyflow/react</code>.
+                  <p style={{ margin: 0, fontSize: 12, color: "#a1a1aa" }}>
+                    Usa este patrón dentro de tu proyecto React para enlazar el XML generado con{" "}
+                    <code style={{ color: "#7dd3fc" }}>bpmn-js</code> o <code style={{ color: "#c4b5fd" }}>@xyflow/react</code>.
                   </p>
-                  <pre className="rounded-xl bg-black border border-white/10 p-4 text-xs font-mono text-zinc-300 overflow-x-auto">
-                    {integrationSnippet}
-                  </pre>
+                  <pre className="bpmn-pre">{integrationSnippet}</pre>
                 </>
               )}
             </div>
 
-            <div className="px-5 py-3.5 border-t border-white/10 flex items-center justify-end gap-2">
+            <div className="bpmn-modal-foot">
               {modalMode === "xml" && (
                 <>
-                  <button
-                    onClick={() => handleCopy(xmlOutput)}
-                    className="px-3 py-1.5 rounded-lg text-xs font-medium bg-white/10 hover:bg-white/15 text-zinc-100 flex items-center gap-1.5"
-                  >
-                    {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                  <button onClick={() => handleCopy(xmlOutput)} className="bpmn-btn">
+                    {copied ? <Check size={14} color="#34d399" /> : <Copy size={14} />}
                     Copiar XML
                   </button>
                   <button
                     onClick={() => handleDownloadFile(xmlOutput, "proceso-bpmn.bpmn", "application/xml")}
-                    className="px-3 py-1.5 rounded-lg text-xs font-medium bg-sky-500 hover:bg-sky-400 text-black flex items-center gap-1.5"
+                    className="bpmn-btn bpmn-btn-primary"
                   >
-                    <Download className="w-3.5 h-3.5" />
-                    Descargar .bpmn
+                    <Download size={14} /> Descargar .bpmn
                   </button>
                 </>
               )}
               {modalMode === "json" && (
                 <>
-                  <button
-                    onClick={() => handleCopy(jsonInput)}
-                    className="px-3 py-1.5 rounded-lg text-xs font-medium bg-white/10 hover:bg-white/15 text-zinc-100 flex items-center gap-1.5"
-                  >
-                    {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                  <button onClick={() => handleCopy(jsonInput)} className="bpmn-btn">
+                    {copied ? <Check size={14} color="#34d399" /> : <Copy size={14} />}
                     Copiar
                   </button>
-                  <button
-                    onClick={handleImportJson}
-                    className="px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-500 hover:bg-emerald-400 text-black"
-                  >
+                  <button onClick={handleImportJson} className="bpmn-btn bpmn-btn-emerald">
                     Cargar en lienzo
                   </button>
                 </>
               )}
               {modalMode === "code" && (
-                <button
-                  onClick={() => handleCopy(integrationSnippet)}
-                  className="px-3 py-1.5 rounded-lg text-xs font-medium bg-violet-500 hover:bg-violet-400 text-black flex items-center gap-1.5"
-                >
-                  {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                <button onClick={() => handleCopy(integrationSnippet)} className="bpmn-btn bpmn-btn-violet">
+                  {copied ? <Check size={14} color="#34d399" /> : <Copy size={14} />}
                   Copiar código
                 </button>
               )}
