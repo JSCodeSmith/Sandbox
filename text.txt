@@ -1,4 +1,91 @@
-Controles interactivos para los simuladores :
+1. Elementos visuales interactivos para BPMN
+A. Diagramas y estructuras visuales
+
+2. simulador interactivo de diagramas Swimlane (carriles)
+Visualizar cómo interactúan los departamentos:  
+    * Proceso de Compra E-Commerce (Flujo clásico)
+    * Evaluación de Crédito Vehicular o Personal
+    * Onboarding de Nuevo Empleado
+    * Atención de Reclamos y Devoluciones
+    * Atención al Cliente, Cocina, Almacén y Caja.
+3. Laboratorio de compuertas
+
+Manipular decisiones XOR, AND y OR para observar cómo se bifurcan o sincronizan los procesos.
+
+4. Explorador de subprocesos
+
+Entrar en actividades complejas y visualizar sus procesos internos.
+
+B. Simuladores dinámicos
+5. Simulador de ejecución BPMN
+
+Un token animado recorre el diagrama. Las tareas se iluminan cuando comienzan y terminan.
+6. Simulador de escenarios empresariales
+
+7. Simulador de colas
+
+Observar clientes esperando, acumulación de pedidos, tiempos de atención y congestión.
+
+8. Detector de cuellos de botella
+
+Identificar las actividades que ralentizan todo el proceso.
+ 
+
+9. Simulador What-if
+
+Modificar empleados, tiempos, demanda y recursos para comparar escenarios.
+
+C. Visualización de escenas empresariales
+10. Escenario empresarial 2D/3D
+11. Personajes y agentes
+
+12. Simulador de objetos empresariales
+13. Animación de recursos
+
+D. Herramientas de análisis y diagnóstico
+14. Mapa de calor
+15. Dashboard de KPIs
+16. Comparador de escenarios
+17. Analizador de errores y riesgos
+
+
+Escena 1. Restaurante Sazón Urbano
+- Cliente realiza un pedido.
+- Atención registra la solicitud.
+- Cocina recibe el pedido.
+- Cocina prepara los alimentos.
+- Caja procesa el pago.
+- Cliente recibe su pedido.
+Interacciones: pedidos acumulados, empleados ocupados, errores de facturación y retrasos.
+
+Escena 2. Supermercado
+- Cliente selecciona productos.
+- Cajero escanea artículos.
+- Sistema comprueba existencias.
+- Se procesa el pago.
+- Se actualiza el inventario.
+Interacciones: productos agotados, devoluciones, errores de inventario y colas.
+
+Escena 3. Hospital
+- Registro del paciente.
+- Evaluación médica.
+- Decisión de atención.
+- Exámenes.
+- Diagnóstico.
+- Alta o seguimiento.
+Interacciones: prioridades, disponibilidad de médicos y tiempos de espera
+
+Escena 4. Almacén y logística
+- Recepción de mercancías.
+- Inspección.
+- Clasificación.
+- Almacenamiento.
+- Preparación del pedido.
+- Despacho.
+Interacciones: falta de stock, acumulación de mercancías y retrasos de despacho.
+
+3. Controles interactivos para los simuladores
+No basta con tener animaciones. El estudiante debe poder controlar el comportamiento del proceso.
 Panel de controles del laboratorio
 
 Selecciona los controles que quieres incorporar a tu simulador.
@@ -44,206 +131,35 @@ Provocar fallos, retrasos y falta de inventario.
 
 [x] Comparar escenarios
 
-Comparar resultados antes y después.
+Comparar resultados antes y después
 
-Simuladores dinámicos: 
-5. Simulador de ejecución BPMN
-
-Un token animado recorre el diagrama. Las tareas se iluminan cuando comienzan y terminan.
-6. Simulador de escenarios empresariales
-
-Representar empleados, clientes, pedidos, productos y recursos trabajando en tiempo real simulado.
-7. Simulador de colas
-
-Observar clientes esperando, acumulación de pedidos, tiempos de atención y congestión.
-8. Detector de cuellos de botella
-
-Identificar las actividades que ralentizan todo el proceso.
-9. Simulador What-if
-
-Modificar empleados, tiempos, demanda y recursos para comparar escenarios.
-
-C. Visualización de escenas empresariales
-10. Escenario empresarial 2D/3D
-
-Recrear un restaurante, supermercado, hospital, banco o fábrica. Cada departamento representa un carril BPMN
-11. Personajes y agentes
-
-Clientes, empleados, cajeros y administradores que ejecutan actividades. Sus movimientos dependen del estado del proceso.
-12. Simulador de objetos empresariales
-
-Pedidos, facturas, documentos, productos y solicitudes que se desplazan entre departamentos.
-13. Animación de recursos
-
-Máquinas, trabajadores, cajas, almacenes y estaciones de trabajo que cambian de estado según la ejecución.
-
-D. Herramientas de análisis y diagnóstico
-14. Mapa de calor
-
-Colorear las actividades según tiempo de espera, coste, frecuencia o retrasos.
-5. Dashboard de KPIs
-
-Tiempo de ciclo, productividad, costes, pedidos completados y utilización de recursos.
-16. Comparador de escenarios
-
-Comparar el proceso original con uno optimizado para observar las diferencias.
-17. Analizador de errores y riesgos
-
-Detectar actividades sin salida, rutas incorrectas, tareas sin responsable y posibles bloqueos.
-BPMN LEARNING LAB
+Librerías y tecnologías que investigaría:
+Tecnología	Función
+bpmn-js	Modelador BPMN 2.0
+bpmn-js-token-simulation	Animación de tokens
+LogicFlow	Diagramas y flujos interactivos
+React Flow	Interfaces de nodos y conexiones
+Three.js	Escenarios empresariales 3D
+PixiJS	Simulaciones 2D animadas
+Recharts	Gráficos y estadísticas
+Hay dos niveles de simulación que conviene distinguir:
+- Simulación de tokens: enseña cómo circula una instancia por las actividades y compuertas. Puedes apoyarte en bpmn-js-token-simulation. 
+  Camunda 8 Docs+1
+- Simulación empresarial: calcula tiempos, recursos, costes, colas y múltiples instancias. BIMP es una referencia interesante para estudiar este nivel. 
+  Ultimate Business Process Simulator for BPMN+1
 
 
 
-
-Simuladores de escenas que construiría
-Escena 1. Restaurante Sazón Urbano
-- Cliente realiza un pedido.
-- Atención registra la solicitud.
-- Cocina recibe el pedido.
-- Cocina prepara los alimentos.
-- Caja procesa el pago.
-- Cliente recibe su pedido.
-Interacciones: pedidos acumulados, empleados ocupados, errores de facturación y retrasos.
-Escena 2. Supermercado
-- Cliente selecciona productos.
-- Cajero escanea artículos.
-- Sistema comprueba existencias.
-- Se procesa el pago.
-- Se actualiza el inventario.
-Interacciones: productos agotados, devoluciones, errores de inventario y colas.
-Escena 3. Hospital
-- Registro del paciente.
-- Evaluación médica.
-- Decisión de atención.
-- Exámenes.
-- Diagnóstico.
-- Alta o seguimiento.
-Interacciones: prioridades, disponibilidad de médicos y tiempos de espera.
-Escena 4. Almacén y logística
-- Recepción de mercancías.
-- Inspección.
-- Clasificación.
-- Almacenamiento.
-- Preparación del pedido.
-- Despacho.
-Interacciones: falta de stock, acumulación de mercancías y retrasos de despacho.
-1. Proceso de Onboarding de Nuevos Empleados (RRHH)
-Descripción: Modelar el flujo completo desde la aceptación de la oferta hasta la integración del empleado.
-Elementos BPMN clave:
-- Pool: Departamento de RRHH y Área de TI (colaboración)
-- Evento de inicio: Contrato firmado
-- Tareas: Alta en nómina, solicitud de equipos, creación de credenciales, sesión de inducción
-- Gateway exclusivo: ¿Documentación completa? → Sí (continúa) / No (solicitar corrección)
-- Evento de fin: Empleado integrado y operativo
-Valor: Reducción de tiempos de incorporación y eliminación de cuellos de botella entre RRHH y TI.
-2. Gestión de Solicitudes de Crédito (Banca)
-Descripción: Proceso de evaluación y aprobación de créditos hipotecarios o de consumo.
-Elementos BPMN clave:
-- Evento de inicio: Solicitud recibida del cliente
-- Subproceso: Análisis de riesgo crediticio
-- Gateway paralelo: Verificación de documentación + consulta a centrales de riesgo (simultáneo)
-- Gateway inclusivo: ¿Cumple requisitos? → Aprobación directa / Requiere garantía adicional / Rechazo
-- Tareas de servicio: Consulta automática a buró de crédito (tarea de servicio BPMN)
-- Evento de fin: Crédito aprobado / Rechazado / Pendiente de documentación
-Valor: Estandarización del análisis, trazabilidad regulatoria y reducción de tiempos de respuesta.
-3. Atención de Incidentes TI (ITSM)
-Descripción: Gestión de tickets de soporte desde la recepción hasta la resolución.
-Elementos BPMN clave:
-- Evento de inicio (mensaje): Ticket creado en el sistema
-- Gateway exclusivo: Clasificación por prioridad (Alta/Media/Baja)
-- Tareas: Diagnóstico, escalamiento a nivel 2, resolución, cierre
-- Evento intermedio (temporizador): SLA de respuesta (si no se atiende en X horas → escalar)
-- Compensación: Reasignación de ticket si el especialista no está disponible
-- Evento de fin: Incidente resuelto y confirmado por el usuario
-Valor: Cumplimiento de SLAs, visibilidad del estado de cada incidente y mejora continua.
-4. Proceso de Compra y Aprobación de Proveedores (Procurement)
-Descripción: Desde la solicitud de compra hasta la emisión de la orden de pago.
-Elementos BPMN clave:
-- Pool: Solicitante, Departamento de Compras, Finanzas
-- Evento de inicio: Necesidad identificada (solicitud de compra)
-- Gateway exclusivo: ¿Monto supera umbral? → Requiere aprobación gerencial / Aprobación automática
-- Tareas: Cotización (mínimo 3 proveedores), evaluación, emisión de orden de compra
-- Evento intermedio (señal): Recepción de mercancía
-- Gateway paralelo: Verificación de factura + conformidad de recepción
-- Evento de fin: Pago autorizado
-Valor: Control de gastos, transparencia en licitaciones y reducción de tiempos de ciclo.
-5. Gestión de Reclamaciones de Clientes (Seguros)
-Descripción: Proceso de recepción, evaluación y liquidación de siniestros.
-Elementos BPMN clave:
-- Evento de inicio (mensaje): Reclamación recibida
-- Tarea de usuario: Registro y validación inicial
-- Gateway exclusivo: ¿Cobertura válida? → Sí (continúa) / No (notificar rechazo)
-- Subproceso: Inspección o peritaje
-- Gateway basado en eventos: Esperar documentación adicional O recibir informe de peritaje (lo que ocurra primero)
-- Tareas: Cálculo de indemnización, autorización de pago
-- Evento de fin: Siniestro liquidado / Reclamación rechazada
-Valor: Agilización de pagos, reducción de fraude y mejora en la experiencia del asegurado.
-6. Proceso de Facturación y Cobranza (Finanzas)
-Descripción: Emisión de facturas, seguimiento de pagos y gestión de morosidad.
-Elementos BPMN clave:
-- Evento de inicio (temporizador): Ciclo de facturación mensual
-- Tarea de servicio: Generación automática de facturas desde ERP
-- Gateway paralelo: Envío de factura + registro contable
-- Evento intermedio (temporizador): Vencimiento a 30 días
-- Gateway exclusivo: ¿Pago recibido? → Sí (conciliación) / No (inicio de cobranza)
-- Subproceso: Gestión de cobranza (recordatorio → llamada → escalamiento legal)
-- Evento de fin: Factura conciliada / Deuda en cobro jurídico
-Valor: Reducción de días de cobro (DSO), automatización de recordatorios y control de morosidad.
-7. Desarrollo y Aprobación de Productos (Manufactura)
-Descripción: Proceso de diseño, validación y lanzamiento de un nuevo producto.
-Elementos BPMN clave:
-- Evento de inicio: Idea de producto aprobada
-- Gateway paralelo: Diseño técnico + Estudio de mercado + Análisis de costos (en paralelo)
-- Gateway de convergencia: Todos los estudios completados
-- Gateway exclusivo: ¿Viabilidad aprobada? → Sí (prototipo) / No (rediseño o cancelación)
-- Evento intermedio (condicional): Aprobación regulatoria
-- Tareas: Prototipado, pruebas piloto, lanzamiento
-- Evento de fin: Producto lanzado al mercado
-Valor: Reducción del time-to-market, alineación interdepartamental y control de riesgos.
-8. Proceso de Matriculación y Gestión Académica (Educación)
-Descripción: Inscripción de estudiantes, asignación de materias y gestión de pagos.
-Elementos BPMN clave:
-- Pool: Estudiante, Secretaría Académica, Tesorería
-- Evento de inicio: Solicitud de inscripción
-- Gateway exclusivo: ¿Estudiante nuevo o recurrente? → Flujos diferenciados
-- Tareas: Validación de documentos, asignación de materias, generación de horario
-- Gateway paralelo: Confirmación de pago + carga académica
-- Evento intermedio (mensaje): Confirmación de matrícula enviada al estudiante
-- Evento de fin: Matrícula completada
-Valor: Automatización de procesos administrativos, reducción de errores y mejor experiencia estudiantil.
-9. Gestión de Mantenimiento Preventivo y Correctivo (Industria)
-Descripción: Programación y ejecución de mantenimiento de equipos industriales.
-Elementos BPMN clave:
-- Evento de inicio (temporizador): Calendario de mantenimiento preventivo
-- Tarea: Inspección programada
-- Gateway exclusivo: ¿Se detectan anomalías? → Sí (mantenimiento correctivo) / No (cierre)
-- Evento intermedio (error/escalación): Falla crítica en equipo → activar protocolo de emergencia
-- Tareas: Reparación, pruebas de funcionamiento, actualización de historial
-- Evento de fin: Equipo operativo y registro actualizado
-Valor: Reducción de paradas no planificadas, extensión de vida útil de equipos y cumplimiento normativo.
-10. Proceso de Gestión de Contenidos y Publicación Digital (Marketing)
-Descripción: Creación, revisión y publicación de contenido en canales digitales.
-Elementos BPMN clave:
-- Evento de inicio: Brief de campaña recibido
-- Tareas: Redacción de contenido, diseño gráfico
-- Gateway exclusivo: ¿Revisión legal requerida? → Sí (revisión jurídica) / No (revisión editorial)
-- Gateway inclusivo: Aprobación de marketing + Aprobación de marca (pueden requerirse ambas)
-- Evento intermedio (mensaje): Comentarios del revisor recibidos
-- Tarea: Programación y publicación en canales
-- Evento de fin: Contenido publicado y métricas registradas
-Valor: Control de calidad editorial, cumplimiento de plazos de campaña y trazabilidad de aprobaciones.
-
-
-Resumen Comparativo
-#	Caso	Sector	Elemento BPMN destacado
-1	Onboarding	RRHH	Colaboración entre pools
-2	Crédito	Banca	Gateway inclusivo + tarea de servicio
-3	Incidentes TI	Tecnología	Evento temporizador (SLA)
-4	Compras	Procurement	Gateway paralelo + señal
-5	Reclamaciones	Seguros	Gateway basado en eventos
-6	Facturación	Finanzas	Evento temporizador + subproceso
-7	Desarrollo producto	Manufactura	Gateway paralelo de convergencia
-8	Matriculación	Educación	Mensaje intermedio
-9	Mantenimiento	Industria	Evento de error/escalación
-10	Contenido digital	Marketing	Gateway inclusivo
-
+  Mi selección prioritaria
+Si estuviera construyendo tu plataforma, desarrollaría estas funcionalidades en este orden:
+Prioridad	Elemento	Importancia
+1	Modelador BPMN interactivo	Esencial
+2	Simulador de tokens	Esencial
+3	Simulador de compuertas	Esencial
+4	Escenas empresariales 2D	Muy alta
+5	Simulador de colas	Muy alta
+6	Simulador de recursos humanos	Muy alta
+7	Detector de cuellos de botella	Muy alta
+8	Simulador What-if	Muy alta
+9	Dashboard de KPIs	Alta
+10	Escenarios empresariales 3D	Alta
