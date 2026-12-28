@@ -1,0 +1,367 @@
+.bpmn-swimlane-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: var(--text);
+}
+
+.swim-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.swim-toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.swim-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.swim-mode-switch {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.swim-select {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 7px 10px;
+  font: inherit;
+  font-size: 13px;
+}
+.swim-select.small {
+  padding: 5px 8px;
+  font-size: 12px;
+}
+
+.swim-btn {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 7px 11px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.swim-btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-hover);
+}
+.swim-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.swim-btn.active {
+  border-color: var(--accent);
+  background: rgba(74, 158, 255, 0.16);
+  color: var(--accent);
+}
+.swim-btn.tiny {
+  padding: 4px 8px;
+  font-size: 11px;
+}
+.swim-btn.danger {
+  background: rgba(248, 113, 113, 0.18);
+  border-color: #f87171;
+  color: #fca5a5;
+}
+
+.swim-workspace {
+  display: grid;
+  grid-template-columns: 255px minmax(0, 1fr) 285px;
+  gap: 14px;
+  min-height: 560px;
+}
+
+@media (max-width: 1180px) {
+  .swim-workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+.swim-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.swim-panel-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.swim-hint-text {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.swim-lane-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.swim-lane-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.swim-lane-card.current {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.swim-lane-card.has-error {
+  border-color: #f87171;
+}
+
+.swim-lane-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12.5px;
+}
+
+.swim-badge-live {
+  font-size: 10px;
+  font-weight: 800;
+  background: var(--accent);
+  color: #fff;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.swim-mini-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.swim-canvas-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.swim-canvas-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.swim-canvas {
+  flex: 1;
+  min-height: 500px;
+  background: #ffffff;
+  background-image: radial-gradient(#d4d4d8 1px, transparent 1px);
+  background-size: 20px 20px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.swim-active-node .djs-visual > :first-child {
+  stroke: #2563eb !important;
+  stroke-width: 3.5px !important;
+}
+
+.swim-done-node .djs-visual > :first-child {
+  fill: #dcfce7 !important;
+  stroke: #16a34a !important;
+}
+
+.swim-prop-block,
+.swim-didactic-box,
+.swim-analytical-box,
+.swim-decision-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.swim-prop-name {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.swim-prop-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  color: var(--muted);
+}
+
+.swim-didactic-box h4,
+.swim-analytical-box h4,
+.swim-decision-box h4 {
+  margin: 0 0 6px;
+  font-size: 12px;
+  color: var(--accent);
+}
+
+.swim-radio-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 5px 0;
+  cursor: pointer;
+}
+
+.swim-monitor {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.swim-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+}
+
+.swim-kpi {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.swim-kpi span {
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.swim-kpi strong {
+  font-size: 14px;
+}
+.swim-kpi.highlight {
+  border-color: #fbbf24;
+}
+
+.swim-monitor-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 820px) {
+  .swim-monitor-cols {
+    grid-template-columns: 1fr;
+  }
+}
+
+.swim-subbox {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.swim-subbox h4 {
+  margin: 0 0 8px;
+  font-size: 12px;
+  color: var(--accent);
+}
+
+.swim-log-list {
+  margin: 0;
+  padding-left: 18px;
+  max-height: 150px;
+  overflow-y: auto;
+  font-size: 12px;
+  color: var(--text-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.swim-muted {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.swim-canvas .djs-palette,
+.swim-canvas .djs-context-pad {
+  display: none !important;
+}
+
+.swim-canvas .djs-palette,
+.swim-canvas .djs-context-pad,
+.swim-canvas .bts-toggle-mode {
+  display: none !important;
+}
+
+.swim-motion-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.swim-active-node .djs-visual > :first-child {
+  stroke: #2563eb !important;
+  stroke-width: 3.5px !important;
+  transition:
+    stroke 0.25s ease,
+    stroke-width 0.25s ease;
+}
+
+.swim-done-node .djs-visual > :first-child {
+  fill: #dcfce7 !important;
+  stroke: #16a34a !important;
+  transition:
+    fill 0.25s ease,
+    stroke 0.25s ease;
+}

@@ -1,0 +1,52 @@
+Crea una aplicación web completa de un Modelador BPMN 2.0 interactivo, profesional y totalmente funcional, usando React, JSX y CSS puro, más bpmn-js y @xyflow/react. Sin TypeScript, sin Tailwind. Renderiza todos los elementos BPMN con SVG nativo.
+
+STACK OBLIGATORIO, INSTALAR TODO ESTO:
+npm install bpmn-js @xyflow/react bpmn-moddle
+React: Arquitectura de componentes e interfaz.
+bpmn-js: Núcleo del modelador BPMN 2.0. Es el motor principal, gestiona el canvas, la creación, edición, conexión y validación de elementos BPMN.
+@xyflow/react: Lienzo interactivo, nodos personalizados, controles de zoom, pan y Minimapa. Se sincroniza con bpmn-js.
+bpmn-moddle: Lectura y escritura de la estructura BPMN, para importar y exportar XML BPMN 2.0 válido.
+SVG: Representación gráfica de elementos BPMN.
+CSS: Todo el diseño, animaciones y estados visuales, sin librerías de estilos.
+
+OBJETIVO:
+Desarrollar un entorno visual de modelado de procesos empresariales basado en el estándar BPMN 2.0, que permita diseñar, construir, modificar, validar, documentar, guardar y exportar diagramas de procesos mediante una interfaz gráfica interactiva real, no ilustraciones estáticas.
+
+ESTRUCTURA:
+Usa React con Vite. Archivos: App.jsx como componente principal, components/Palette.jsx, components/BpmnCanvas.jsx, components/PropertiesPanel.jsx, components/ValidationPanel.jsx, components/Toolbar.jsx, components/Minimap.jsx, styles.css para todo el diseño. Estado centralizado en App.jsx con useState y useReducer. Persistencia en localStorage con autoguardado. Monta bpmn-js con useRef en un div del lienzo y usa @xyflow/react para la capa interactiva y el minimapa.
+
+DISEÑO UI: ESTILO 【entity-NOTION¦canonical_name=Notion】 BLACK:
+Tema oscuro total, minimalista y profesional estilo 【entity-Notion¦canonical_name=Notion】 en negro. Fondo principal: #0A0A0A. Paneles: #111111 y #171717. Bordes: 1px solid #262626. Texto principal: #EDEDED, texto secundario: #A1A1AA. Acento: blanco puro y gris claro, sin colores saturados. Tipografía: Inter, sans-serif. Bordes redondeados: 8px en paneles, 6px en botones. Sin sombras fuertes, solo bordes sutiles. Interfaz limpia, mucho espacio, iconos simples en línea. Layout: barra superior fina, paleta izquierda, lienzo central con bpmn-js, panel de propiedades derecho, panel de validación inferior colapsable. Personaliza el CSS de bpmn-js para que todo el canvas, paleta y menús se vean en negro estilo 【entity-Notion¦canonical_name=Notion】, no con el tema blanco por defecto.
+
+1. CONSTRUCCIÓN Y EDICIÓN DEL DIAGRAMA:
+Con bpmn-js implementa drag and drop real desde la paleta hacia el lienzo. En el lienzo permite: mover elementos arrastrando, seleccionar con click, seleccionar múltiples con Ctrl + Click o selección por rectángulo, duplicar con Ctrl + D, eliminar con Supr o Backspace, redimensionar pools y subprocesos, y reorganizar libremente.
+Permite conectar elementos arrastrando desde los puntos de conexión de cada nodo para crear flujos de secuencia con flecha. Permite crear, modificar y eliminar conexiones. Al hacer doble click en un elemento, edita su nombre en línea. Cada elemento tiene ID único, nombre, descripción, tipo y propiedades editables con bpmn-moddle.
+
+2. BIBLIOTECA DE ELEMENTOS BPMN 2.0:
+Paleta lateral izquierda organizada por categorías colapsables, con buscador, usando los elementos nativos de bpmn-js:
+Eventos: Inicio (círculo simple), Intermedio (doble círculo), Fin (círculo con borde grueso)
+Actividades: Tarea (rectángulo con esquinas redondeadas), Tarea de usuario, Tarea de servicio, Subproceso (rectángulo con signo +)
+Compuertas: Exclusiva XOR (rombo con X), Paralela AND (rombo con +), Inclusiva OR (rombo con O), Basada en eventos (rombo con círculo)
+Conexiones: Flujo de secuencia (línea continua con flecha), Flujo de mensaje (línea discontinua con flecha), Asociación (línea punteada)
+Participantes: Pool (rectángulo contenedor horizontal) y Lane (carril dentro del Pool)
+Artefactos: Objeto de datos, Almacén de datos, Anotación de texto, Grupo
+Cada elemento debe dibujarse con SVG fiel al estándar BPMN 2.0, con su símbolo correcto. Usa @xyflow/react para renderizar nodos personalizados cuando sea necesario.
+
+3. HERRAMIENTAS DE NAVEGACIÓN:
+Toolbar superior con: Zoom in, Zoom out, Zoom al 100%, Ajustar a pantalla, Deshacer (Ctrl + Z), Rehacer (Ctrl + Shift + Z), Alinear a la izquierda, centro, derecha, arriba, abajo, Distribuir horizontal y vertical, Activar o desactivar cuadrícula y Snap, Limpiar lienzo, Guardar.
+Lienzo con Pan arrastrando con espacio vacío o rueda del mouse, zoom con Ctrl + rueda usando los controles de bpmn-js y @xyflow/react, cuadrícula de puntos sutil, snap automático a 10px, y Minimapa con @xyflow/react en la esquina inferior derecha con vista en miniatura clicable para navegar.
+
+4. PANEL DE PROPIEDADES:
+Panel derecho contextual que muestra al seleccionar un elemento: ID, nombre editable, descripción, tipo de elemento, tipo de evento, condición de salida para compuertas (ej: monto mayor a 1000, aprobado igual a si), responsable, participante o lane asignado, documentación. Si no hay selección, muestra las propiedades del diagrama: nombre del proceso, autor, descripción general. Todos los cambios se reflejan de inmediato en el lienzo y en el modelo con bpmn-js y bpmn-moddle.
+
+5. VALIDACIÓN DEL MODELO:
+Valida en tiempo real con bpmn-js y muestra errores y advertencias en el panel inferior de diagnóstico: elementos desconectados, conexiones inválidas, estructuras incompletas, falta de evento de inicio, falta de evento de fin, múltiples eventos de fin sin compuerta, compuertas sin condiciones, tareas sin nombre, flujos sin destino. Al hacer click en un error, selecciona y centra el elemento con problema y lo resalta con borde rojo en el lienzo y con punto rojo en el panel. Muestra contador de errores y advertencias y botón para limpiar.
+
+6. IMPORTACIÓN, EXPORTACIÓN Y ALMACENAMIENTO:
+Botones para: Importar archivo .bpmn y .json con bpmn-js y bpmn-moddle, Exportar a BPMN 2.0 XML válido y descargable, Exportar a SVG, Exportar a PNG, Guardar proyecto en localStorage, Cargar proyecto guardado, Crear nuevo diagrama, Duplicar proyecto. Incluye lista de proyectos guardados con nombre, fecha y opción de abrir y eliminar. El diagrama debe poder editarse después de cargarlo sin perder datos.
+
+7. DIAGRAMA INICIAL DE EJEMPLO:
+Al abrir por primera vez, carga un proceso de ejemplo completo con bpmn-js: Pool Solicitud de Compra con Lane Solicitante y Lane Aprobador. Flujo: Evento Inicio, Tarea Registrar Solicitud, Tarea Revisar Solicitud, Compuerta Exclusiva Aprobado, Tarea Comprar Insumos, Tarea Notificar Rechazo, Evento Fin. Con conexiones y condiciones ya configuradas.
+
+CRITERIOS DE CALIDAD:
+Interactividad real con bpmn-js y @xyflow/react, fidelidad BPMN 2.0, edición dinámica sin recargar, código modular por componentes, persistencia funcional, y usabilidad de software profesional. Entrega todo el código completo y funcional, sin placeholders, sin datos falsos, sin TODO, listo para ejecutar.
