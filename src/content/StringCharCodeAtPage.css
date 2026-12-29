@@ -1,0 +1,107 @@
+/* =========================================================
+   Estilos específicos para StringCharCodeAtPage
+   (Complementa ArrayPopPage.css / ArrayForEachPage.css / StringAtPage.css)
+   ========================================================= */
+
+.cca-chars-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-height: 96px;
+  align-items: center;
+  padding-top: 12px;
+}
+
+.cca-char-cell {
+  position: relative;
+  min-width: 60px;
+  height: 74px;
+  border-radius: 10px;
+  border: 1px solid #3f3f46;
+  background: #141417;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.cca-char-cell.selected {
+  border-color: #fbbf24;
+  background: rgba(251, 191, 36, 0.18);
+  box-shadow: 0 0 15px rgba(251, 191, 36, 0.24);
+  transform: translateY(-2px);
+}
+
+.cca-char-idx {
+  font-family: monospace;
+  font-size: 10px;
+  color: #a1a1aa;
+}
+
+.cca-char-val {
+  font-family: monospace;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.cca-char-code {
+  font-family: monospace;
+  font-size: 10px;
+  color: #fbbf24;
+  margin-top: 2px;
+}
+
+.cca-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.cca-text-input {
+  min-width: 140px;
+  flex: 1;
+  background: #141417;
+  border: 1px solid #3f3f46;
+  border-radius: 8px;
+  color: #ffffff;
+  padding: 6px 10px;
+  font-family: monospace;
+  font-size: 13px;
+}
+
+.cca-text-input:focus {
+  outline: none;
+  border-color: #fbbf24;
+}
+
+.cca-num-input {
+  width: 84px;
+  background: #141417;
+  border: 1px solid #3f3f46;
+  border-radius: 8px;
+  color: #ffffff;
+  padding: 6px 9px;
+  font-family: monospace;
+  font-size: 13px;
+}
+
+.cca-num-input:focus {
+  outline: none;
+  border-color: #fbbf24;
+}
+
+.state-badge.cca-ok {
+  color: #fbbf24;
+}
+
+.state-badge.cca-nan {
+  color: #f87171;
+}

@@ -41,6 +41,44 @@ import ArrayEntriesPage from "./ArrayEntriesPage";
 import ArrayKeysPage from "./ArrayKeysPage";
 import ArrayValuesPage from "./ArrayValuesPage";
 
+import StringStartsWithPage from "./StringStartsWithPage";
+import StringEndsWithPage from "./StringEndsWithPage";
+import StringIncludesPage from "./StringIncludesPage";
+import StringIndexOfPage from "./StringIndexOfPage";
+import StringSearchPage from "./StringSearchPage";
+import StringMatchPage from "./StringMatchPage";
+import StringPadStartPage from "./StringPadStartPage";
+import StringPadEndPage from "./StringPadEndPage";
+import StringToUpperCasePage from "./StringToUpperCasePage";
+import StringToLowerCasePage from "./StringToLowerCasePage";
+import StringTrimPage from "./StringTrimPage";
+import StringRepeatPage from "./StringRepeatPage";
+import StringTrimStartPage from "./StringTrimStartPage";
+import StringTrimEndPage from "./StringTrimEndPage";
+import StringRawPage from "./StringRawPage";
+import StringAtPage from "./StringAtPage";
+import StringReplacePage from "./StringReplacePage";
+import StringReplaceAllPage from "./StringReplaceAllPage";
+import StringTrimLeftPage from "./StringTrimLeftPage";
+import StringSubstrPage from "./StringSubstrPage";
+import StringTrimRightPage from "./StringTrimRightPage";
+import StringCharCodeAtPage from "./StringCharCodeAtPage";
+import StringSplitPage from "./StringSplitPage";
+import StringCharAtPage from "./StringCharAtPage";
+import StringMatchAllPage from "./StringMatchAllPage";
+import StringToLocaleLowerCasePage from "./StringToLocaleLowerCasePage";
+import StringToLocaleUpperCasePage from "./StringToLocaleUpperCasePage";
+import StringSubstringPage from "./StringSubstringPage";
+import StringSlicePage from "./StringSlicePage";
+import StringCodePointAtPage from "./StringCodePointAtPage";
+import StringFromCharCodePage from "./StringFromCharCodePage";
+import StringFromCodePointPage from "./StringFromCodePointPage";
+import StringIsWellFormedPage from "./StringIsWellFormedPage";
+import StringToWellFormedPage from "./StringToWellFormedPage";
+import StringNormalizePage from "./StringNormalizePage";
+import StringLocaleComparePage from "./StringLocaleComparePage";
+import StringLengthPage from "./StringLengthPage";
+
 export const contentPages = {
   "array-push": ArrayPushPage,
   "array-pop": ArrayPopPage,
@@ -84,4 +122,42 @@ export const contentPages = {
   "array-values": ArrayValuesPage,
 
   // Cadena de String o de Texto:
+
+  "string-startswith": StringStartsWithPage,
+  "string-endswith": StringEndsWithPage,
+  "string-includes": StringIncludesPage,
+  "string-indexof": StringIndexOfPage,
+  "string-search": StringSearchPage,
+  "string-match": StringMatchPage,
+  "string-padstart": StringPadStartPage,
+  "string-padend": StringPadEndPage,
+  "string-touppercase": StringToUpperCasePage,
+  "string-tolowercase": StringToLowerCasePage,
+  "string-trim": StringTrimPage,
+  "string-repeat": StringRepeatPage,
+  "string-trimstart": StringTrimStartPage,
+  "string-trimend": StringTrimEndPage,
+  "string-raw": StringRawPage,
+  "string-at": StringAtPage,
+  "string-replace": StringReplacePage,
+  "string-replaceall": StringReplaceAllPage,
+  "string-trimleft": StringTrimLeftPage,
+  "string-substr": StringSubstrPage,
+  "string-trimright": StringTrimRightPage,
+  "string-charcodeat": StringCharCodeAtPage,
+  "string-split": StringSplitPage,
+  "string-charat": StringCharAtPage,
+  "string-matchall": StringMatchAllPage,
+  "string-tolocalelowercase": StringToLocaleLowerCasePage,
+  "string-tolocaleuppercase": StringToLocaleUpperCasePage,
+  "string-substring": StringSubstringPage,
+  "string-slice": StringSlicePage,
+  "string-codepointat": StringCodePointAtPage,
+  "string-fromcharcode": StringFromCharCodePage,
+  "string-fromcodepoint": StringFromCodePointPage,
+  "string-iswellformed": StringIsWellFormedPage,
+  "string-towellformed": StringToWellFormedPage,
+  "string-normalize": StringNormalizePage,
+  "string-localecompare": StringLocaleComparePage,
+  "string-length": StringLengthPage,
 };

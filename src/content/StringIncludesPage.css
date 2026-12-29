@@ -1,0 +1,109 @@
+/* =========================================================
+   Estilos específicos para StringIncludesPage
+   (Complementa ArrayPopPage.css / ArrayForEachPage.css / StringStartsWithPage.css)
+   ========================================================= */
+
+.inc-chars-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-height: 92px;
+  align-items: center;
+  padding-top: 12px;
+}
+
+.inc-char-cell {
+  position: relative;
+  min-width: 54px;
+  height: 64px;
+  border-radius: 10px;
+  border: 1px solid #3f3f46;
+  background: #141417;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.inc-char-cell.matched {
+  border-color: #4ade80;
+  background: rgba(74, 222, 128, 0.16);
+  box-shadow: 0 0 16px rgba(74, 222, 128, 0.22);
+  transform: translateY(-2px);
+}
+
+.inc-char-cell.before-pos {
+  opacity: 0.45;
+  border-style: dashed;
+}
+
+.inc-char-cell.pos-marker {
+  border-color: #fbbf24;
+  background: rgba(251, 191, 36, 0.08);
+}
+
+.inc-char-idx {
+  font-family: monospace;
+  font-size: 10px;
+  color: #a1a1aa;
+}
+
+.inc-char-val {
+  font-family: monospace;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.inc-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.inc-text-input {
+  min-width: 150px;
+  background: #141417;
+  border: 1px solid #3f3f46;
+  border-radius: 8px;
+  color: #ffffff;
+  padding: 6px 10px;
+  font-family: monospace;
+  font-size: 13px;
+}
+
+.inc-text-input:focus {
+  outline: none;
+  border-color: #fbbf24;
+}
+
+.inc-num-input {
+  width: 76px;
+  background: #141417;
+  border: 1px solid #3f3f46;
+  border-radius: 8px;
+  color: #ffffff;
+  padding: 6px 9px;
+  font-family: monospace;
+  font-size: 13px;
+}
+
+.inc-num-input:focus {
+  outline: none;
+  border-color: #fbbf24;
+}
+
+.state-badge.inc-true {
+  color: #4ade80;
+}
+
+.state-badge.inc-false {
+  color: #f87171;
+}

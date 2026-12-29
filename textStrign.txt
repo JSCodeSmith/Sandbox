@@ -1,6 +1,0 @@
-length, at()
-codePointAt(), charCodeAt(), fromCharCode(), fromCodePoint(), 
-isWellFormed(), toWellFormed(), normalize()
-toLocaleUpperCase(), toLocaleLowerCase()
-slice(), substring(),  charAt(), split()
-matchAll(), localecompare

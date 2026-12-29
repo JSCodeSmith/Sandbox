@@ -1,0 +1,112 @@
+/* =========================================================
+   Estilos específicos para StringRepeatPage
+   (Complementa ArrayPopPage.css / ArrayForEachPage.css / StringPadStartPage.css)
+   ========================================================= */
+
+.rp-chars-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-height: 92px;
+  align-items: center;
+  padding-top: 12px;
+}
+
+.rp-char-cell {
+  position: relative;
+  min-width: 54px;
+  height: 64px;
+  border-radius: 10px;
+  border: 1px solid #3f3f46;
+  background: #141417;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.rp-char-cell.rep-0 {
+  border-color: #4ade80;
+  background: rgba(74, 222, 128, 0.14);
+}
+
+.rp-char-cell.rep-1 {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.14);
+}
+
+.rp-char-cell.rep-2 {
+  border-color: #fbbf24;
+  background: rgba(251, 191, 36, 0.14);
+}
+
+.rp-char-cell.rep-3 {
+  border-color: #c084fc;
+  background: rgba(192, 132, 252, 0.14);
+}
+
+.rp-char-idx {
+  font-family: monospace;
+  font-size: 10px;
+  color: #a1a1aa;
+}
+
+.rp-char-val {
+  font-family: monospace;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.rp-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.rp-text-input {
+  min-width: 120px;
+  background: #141417;
+  border: 1px solid #3f3f46;
+  border-radius: 8px;
+  color: #ffffff;
+  padding: 6px 10px;
+  font-family: monospace;
+  font-size: 13px;
+}
+
+.rp-text-input:focus {
+  outline: none;
+  border-color: #fbbf24;
+}
+
+.rp-num-input {
+  width: 82px;
+  background: #141417;
+  border: 1px solid #3f3f46;
+  border-radius: 8px;
+  color: #ffffff;
+  padding: 6px 9px;
+  font-family: monospace;
+  font-size: 13px;
+}
+
+.rp-num-input:focus {
+  outline: none;
+  border-color: #fbbf24;
+}
+
+.state-badge.rp-ok {
+  color: #4ade80;
+}
+
+.state-badge.rp-err {
+  color: #f87171;
+}

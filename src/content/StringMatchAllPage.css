@@ -1,0 +1,89 @@
+/* =========================================================
+   Estilos específicos para StringMatchAllPage
+   (Complementa ArrayPopPage.css / ArrayForEachPage.css)
+   ========================================================= */
+
+.ma-matches-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-height: 92px;
+  align-items: center;
+  padding-top: 12px;
+}
+
+.ma-match-cell {
+  position: relative;
+  min-width: 112px;
+  height: 74px;
+  border-radius: 10px;
+  border: 1px solid #c084fc;
+  background: rgba(192, 132, 252, 0.14);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.ma-match-cell:hover {
+  transform: translateY(-2px);
+  border-color: #4ade80;
+}
+
+.ma-match-idx {
+  font-family: monospace;
+  font-size: 10px;
+  color: #a1a1aa;
+}
+
+.ma-match-val {
+  font-family: monospace;
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.ma-match-grp {
+  font-family: monospace;
+  font-size: 10px;
+  color: #c084fc;
+  margin-top: 2px;
+}
+
+.ma-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.ma-text-input {
+  min-width: 150px;
+  flex: 1;
+  background: #141417;
+  border: 1px solid #3f3f46;
+  border-radius: 8px;
+  color: #ffffff;
+  padding: 6px 10px;
+  font-family: monospace;
+  font-size: 13px;
+}
+
+.ma-text-input:focus {
+  outline: none;
+  border-color: #c084fc;
+}
+
+.state-badge.ma-iter {
+  color: #c084fc;
+}
+
+.state-badge.ma-empty {
+  color: #a1a1aa;
+}

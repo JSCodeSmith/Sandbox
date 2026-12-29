@@ -1,0 +1,84 @@
+/* =========================================================
+   Estilos específicos para StringReplaceAllPage
+   (Complementa ArrayPopPage.css / ArrayForEachPage.css / StringReplacePage.css)
+   ========================================================= */
+
+.sra-chars-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-height: 92px;
+  align-items: center;
+  padding-top: 12px;
+}
+
+.sra-char-cell {
+  position: relative;
+  min-width: 54px;
+  height: 64px;
+  border-radius: 10px;
+  border: 1px solid #3f3f46;
+  background: #141417;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.sra-char-cell.replaced {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.16);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.22);
+  transform: translateY(-2px);
+}
+
+.sra-char-idx {
+  font-family: monospace;
+  font-size: 10px;
+  color: #a1a1aa;
+}
+
+.sra-char-val {
+  font-family: monospace;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.sra-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.sra-text-input {
+  min-width: 120px;
+  flex: 1;
+  background: #141417;
+  border: 1px solid #3f3f46;
+  border-radius: 8px;
+  color: #ffffff;
+  padding: 6px 10px;
+  font-family: monospace;
+  font-size: 13px;
+}
+
+.sra-text-input:focus {
+  outline: none;
+  border-color: #38bdf8;
+}
+
+.state-badge.sra-hit {
+  color: #38bdf8;
+}
+
+.state-badge.sra-miss {
+  color: #a1a1aa;
+}

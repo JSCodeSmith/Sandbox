@@ -1,0 +1,100 @@
+/* =========================================================
+   Estilos específicos para StringAtPage
+   (Complementa ArrayPopPage.css / ArrayForEachPage.css)
+   ========================================================= */
+
+.at-units-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-height: 92px;
+  align-items: center;
+  padding-top: 12px;
+}
+
+.at-unit-cell {
+  position: relative;
+  min-width: 66px;
+  height: 72px;
+  border-radius: 10px;
+  border: 1px solid #3f3f46;
+  background: #141417;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.at-unit-cell.target {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.2);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.24);
+  transform: translateY(-2px);
+}
+
+.at-unit-idx {
+  font-family: monospace;
+  font-size: 10px;
+  color: #a1a1aa;
+}
+
+.at-unit-val {
+  font-family: monospace;
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.at-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.at-text-input {
+  min-width: 150px;
+  flex: 1;
+  background: #141417;
+  border: 1px solid #3f3f46;
+  border-radius: 8px;
+  color: #ffffff;
+  padding: 6px 10px;
+  font-family: monospace;
+  font-size: 13px;
+}
+
+.at-text-input:focus {
+  outline: none;
+  border-color: #38bdf8;
+}
+
+.at-num-input {
+  width: 96px;
+  background: #141417;
+  border: 1px solid #3f3f46;
+  border-radius: 8px;
+  color: #ffffff;
+  padding: 6px 10px;
+  font-family: monospace;
+  font-size: 13px;
+}
+
+.at-num-input:focus {
+  outline: none;
+  border-color: #38bdf8;
+}
+
+.state-badge.at-hit {
+  color: #38bdf8;
+}
+
+.state-badge.at-miss {
+  color: #f87171;
+}

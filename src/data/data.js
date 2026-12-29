@@ -389,7 +389,264 @@ export const knowledge = [
                 emoji: "🔤",
                 title: "Strings",
                 description: "Texto, plantillas y manipulación.",
-                children: [],
+                children: [
+                  {
+                    id: "string-startswith",
+                    emoji: "🚦",
+                    title: "String.prototype.startsWith()",
+                    description:
+                      "Determina si una cadena comienza con los caracteres de otra cadena especificada.",
+                  },
+                  {
+                    id: "string-endswith",
+                    emoji: "🏁",
+                    title: "String.prototype.endsWith()",
+                    description:
+                      "Determina si una cadena termina con los caracteres de otra cadena especificada.",
+                  },
+                  {
+                    id: "string-includes",
+                    emoji: "🔍",
+                    title: "String.prototype.includes()",
+                    description:
+                      "Determina si una cadena se encuentra dentro de otra, devolviendo true o false.",
+                  },
+                  {
+                    id: "string-indexof",
+                    emoji: "🔢",
+                    title: "String.prototype.indexOf()",
+                    description:
+                      "Devuelve el índice de la primera aparición de un valor de búsqueda, o -1 si no se encuentra.",
+                  },
+                  {
+                    id: "string-search",
+                    emoji: "🔎",
+                    title: "String.prototype.search()",
+                    description:
+                      "Busca una coincidencia entre una expresión regular y la cadena, devolviendo el índice.",
+                  },
+                  {
+                    id: "string-match",
+                    emoji: "🎯",
+                    title: "String.prototype.match()",
+                    description:
+                      "Recupera las coincidencias de una cadena con una expresión regular.",
+                  },
+                  {
+                    id: "string-matchall",
+                    emoji: "🎯",
+                    title: "String.prototype.matchAll()",
+                    description:
+                      "Devuelve un iterador con todas las coincidencias de una expresión regular global.",
+                  },
+                  {
+                    id: "string-padstart",
+                    emoji: "⬅️",
+                    title: "String.prototype.padStart()",
+                    description:
+                      "Rellena la cadena al inicio con otra cadena hasta alcanzar la longitud indicada.",
+                  },
+                  {
+                    id: "string-padend",
+                    emoji: "➡️",
+                    title: "String.prototype.padEnd()",
+                    description:
+                      "Rellena la cadena al final con otra cadena hasta alcanzar la longitud indicada.",
+                  },
+                  {
+                    id: "string-touppercase",
+                    emoji: "🔠",
+                    title: "String.prototype.toUpperCase()",
+                    description: "Devuelve la cadena convertida a mayúsculas.",
+                  },
+                  {
+                    id: "string-tolowercase",
+                    emoji: "🔡",
+                    title: "String.prototype.toLowerCase()",
+                    description: "Devuelve la cadena convertida a minúsculas.",
+                  },
+                  {
+                    id: "string-trim",
+                    emoji: "🧹",
+                    title: "String.prototype.trim()",
+                    description:
+                      "Elimina los espacios en blanco de ambos extremos de la cadena.",
+                  },
+                  {
+                    id: "string-trimstart",
+                    emoji: "🧹",
+                    title: "String.prototype.trimStart()",
+                    description:
+                      "Elimina los espacios en blanco del inicio de la cadena.",
+                  },
+                  {
+                    id: "string-trimend",
+                    emoji: "🧹",
+                    title: "String.prototype.trimEnd()",
+                    description:
+                      "Elimina los espacios en blanco del final de la cadena.",
+                  },
+                  {
+                    id: "string-trimleft",
+                    emoji: "🧹",
+                    title: "String.prototype.trimLeft()",
+                    description:
+                      "Alias obsoleto de trimStart(): elimina espacios del inicio.",
+                  },
+                  {
+                    id: "string-trimright",
+                    emoji: "🧹",
+                    title: "String.prototype.trimRight()",
+                    description:
+                      "Alias obsoleto de trimEnd(): elimina espacios del final.",
+                  },
+                  {
+                    id: "string-repeat",
+                    emoji: "🔁",
+                    title: "String.prototype.repeat()",
+                    description:
+                      "Devuelve una nueva cadena con un número determinado de copias concatenadas.",
+                  },
+                  {
+                    id: "string-raw",
+                    emoji: "📜",
+                    title: "String.raw()",
+                    description:
+                      "Devuelve la forma cruda de una plantilla literal sin procesar secuencias de escape.",
+                  },
+                  {
+                    id: "string-at",
+                    emoji: "🎯",
+                    title: "String.prototype.at()",
+                    description:
+                      "Devuelve el carácter en el índice indicado (positivo o negativo desde el final).",
+                  },
+                  {
+                    id: "string-replace",
+                    emoji: "🔄",
+                    title: "String.prototype.replace()",
+                    description:
+                      "Reemplaza la primera coincidencia de un patrón por un reemplazo.",
+                  },
+                  {
+                    id: "string-replaceall",
+                    emoji: "🔁",
+                    title: "String.prototype.replaceAll()",
+                    description:
+                      "Reemplaza todas las coincidencias de un patrón por un reemplazo.",
+                  },
+                  {
+                    id: "string-substr",
+                    emoji: "✂️",
+                    title: "String.prototype.substr()",
+                    description:
+                      "Devuelve una subcadena desde un índice inicial y una longitud (obsoleto).",
+                  },
+                  {
+                    id: "string-substring",
+                    emoji: "✂️",
+                    title: "String.prototype.substring()",
+                    description:
+                      "Devuelve una subcadena entre dos índices, intercambiando valores si es necesario.",
+                  },
+                  {
+                    id: "string-slice",
+                    emoji: "🍰",
+                    title: "String.prototype.slice()",
+                    description:
+                      "Extrae una sección de una cadena y la devuelve como nueva cadena, admitiendo índices negativos.",
+                  },
+                  {
+                    id: "string-charcodeat",
+                    emoji: "🔢",
+                    title: "String.prototype.charCodeAt()",
+                    description:
+                      "Devuelve el código UTF-16 del carácter en el índice indicado.",
+                  },
+                  {
+                    id: "string-codepointat",
+                    emoji: "🔢",
+                    title: "String.prototype.codePointAt()",
+                    description:
+                      "Devuelve el valor de punto de código Unicode del carácter en el índice indicado.",
+                  },
+                  {
+                    id: "string-charat",
+                    emoji: "🔤",
+                    title: "String.prototype.charAt()",
+                    description: "Devuelve el carácter en el índice indicado.",
+                  },
+                  {
+                    id: "string-fromcharcode",
+                    emoji: "🏗️",
+                    title: "String.fromCharCode()",
+                    description:
+                      "Crea una cadena a partir de una secuencia de valores UTF-16.",
+                  },
+                  {
+                    id: "string-fromcodepoint",
+                    emoji: "🏗️",
+                    title: "String.fromCodePoint()",
+                    description:
+                      "Crea una cadena a partir de una secuencia de puntos de código Unicode.",
+                  },
+                  {
+                    id: "string-tolocalelowercase",
+                    emoji: "🌍",
+                    title: "String.prototype.toLocaleLowerCase()",
+                    description:
+                      "Convierte la cadena a minúsculas según la configuración regional indicada.",
+                  },
+                  {
+                    id: "string-tolocaleuppercase",
+                    emoji: "🌍",
+                    title: "String.prototype.toLocaleUpperCase()",
+                    description:
+                      "Convierte la cadena a mayúsculas según la configuración regional indicada.",
+                  },
+                  {
+                    id: "string-iswellformed",
+                    emoji: "✅",
+                    title: "String.prototype.isWellFormed()",
+                    description:
+                      "Comprueba si la cadena está bien formada en UTF-16 (sin subrogados solitarios).",
+                  },
+                  {
+                    id: "string-towellformed",
+                    emoji: "🛠️",
+                    title: "String.prototype.toWellFormed()",
+                    description:
+                      "Devuelve una copia de la cadena con los subrogados solitarios reemplazados por U+FFFD.",
+                  },
+                  {
+                    id: "string-normalize",
+                    emoji: "⚖️",
+                    title: "String.prototype.normalize()",
+                    description:
+                      "Devuelve la forma Unicode normalizada de la cadena.",
+                  },
+                  {
+                    id: "string-localecompare",
+                    emoji: "🌍",
+                    title: "String.prototype.localeCompare()",
+                    description:
+                      "Compara dos cadenas según la configuración regional y devuelve un número.",
+                  },
+                  {
+                    id: "string-split",
+                    emoji: "✂️",
+                    title: "String.prototype.split()",
+                    description:
+                      "Divide una cadena en un arreglo de subcadenas usando un separador.",
+                  },
+                  {
+                    id: "string-length",
+                    emoji: "📏",
+                    title: "String.prototype.length",
+                    description:
+                      "Devuelve la longitud de la cadena en unidades de código UTF-16.",
+                  },
+                ],
               },
               {
                 id: "objetos",

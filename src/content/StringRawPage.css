@@ -1,0 +1,90 @@
+/* =========================================================
+   Estilos específicos para StringRawPage
+   (Complementa ArrayPopPage.css / ArrayForEachPage.css / StringRepeatPage.css)
+   ========================================================= */
+
+.sr-chars-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-height: 92px;
+  align-items: center;
+  padding-top: 12px;
+}
+
+.sr-char-cell {
+  position: relative;
+  min-width: 54px;
+  height: 64px;
+  border-radius: 10px;
+  border: 1px solid #3f3f46;
+  background: #141417;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.sr-char-cell.raw-seq {
+  border-color: #c084fc;
+  background: rgba(192, 132, 252, 0.15);
+  box-shadow: 0 0 14px rgba(192, 132, 252, 0.2);
+}
+
+.sr-char-cell.interp {
+  border-color: #4ade80;
+  background: rgba(74, 222, 128, 0.15);
+  box-shadow: 0 0 14px rgba(74, 222, 128, 0.2);
+}
+
+.sr-char-cell.plain {
+  border-color: #3f3f46;
+  background: #141417;
+}
+
+.sr-char-idx {
+  font-family: monospace;
+  font-size: 10px;
+  color: #a1a1aa;
+}
+
+.sr-char-val {
+  font-family: monospace;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.sr-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.sr-text-input {
+  min-width: 150px;
+  flex: 1;
+  background: #141417;
+  border: 1px solid #3f3f46;
+  border-radius: 8px;
+  color: #ffffff;
+  padding: 6px 10px;
+  font-family: monospace;
+  font-size: 13px;
+}
+
+.sr-text-input:focus {
+  outline: none;
+  border-color: #c084fc;
+}
+
+.state-badge.sr-raw {
+  color: #c084fc;
+}

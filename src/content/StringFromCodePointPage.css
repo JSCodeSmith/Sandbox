@@ -1,0 +1,88 @@
+/* =========================================================
+   Estilos específicos para StringFromCodePointPage
+   (Complementa ArrayPopPage.css / ArrayForEachPage.css)
+   ========================================================= */
+
+.fcp-points-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-height: 92px;
+  align-items: center;
+  padding-top: 12px;
+}
+
+.fcp-point-cell {
+  position: relative;
+  min-width: 72px;
+  height: 68px;
+  border-radius: 10px;
+  border: 1px solid #3f3f46;
+  background: #141417;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.fcp-point-cell.built {
+  border-color: #fbbf24;
+  background: rgba(251, 191, 36, 0.16);
+  transform: translateY(-2px);
+}
+
+.fcp-point-cell.error {
+  border-color: #f87171;
+  background: rgba(248, 113, 113, 0.16);
+}
+
+.fcp-point-idx {
+  font-family: monospace;
+  font-size: 10px;
+  color: #a1a1aa;
+}
+
+.fcp-point-val {
+  font-family: monospace;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.fcp-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.fcp-text-input {
+  min-width: 190px;
+  flex: 1;
+  background: #141417;
+  border: 1px solid #3f3f46;
+  border-radius: 8px;
+  color: #ffffff;
+  padding: 6px 10px;
+  font-family: monospace;
+  font-size: 13px;
+}
+
+.fcp-text-input:focus {
+  outline: none;
+  border-color: #fbbf24;
+}
+
+.state-badge.fcp-ok {
+  color: #fbbf24;
+}
+
+.state-badge.fcp-err {
+  color: #f87171;
+}

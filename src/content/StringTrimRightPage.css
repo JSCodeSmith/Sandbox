@@ -1,0 +1,89 @@
+/* =========================================================
+   Estilos específicos para StringTrimRightPage
+   (Complementa ArrayPopPage.css / ArrayForEachPage.css)
+   ========================================================= */
+
+.tr-chars-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-height: 92px;
+  align-items: center;
+  padding-top: 12px;
+}
+
+.tr-char-cell {
+  position: relative;
+  min-width: 54px;
+  height: 64px;
+  border-radius: 10px;
+  border: 1px solid #3f3f46;
+  background: #141417;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.tr-char-cell.removed {
+  border-color: #f87171;
+  background: rgba(248, 113, 113, 0.14);
+  opacity: 0.72;
+}
+
+.tr-char-cell.kept {
+  border-color: #4ade80;
+  background: rgba(74, 222, 128, 0.14);
+  transform: translateY(-2px);
+}
+
+.tr-char-idx {
+  font-family: monospace;
+  font-size: 10px;
+  color: #a1a1aa;
+}
+
+.tr-char-val {
+  font-family: monospace;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.tr-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.tr-text-input {
+  min-width: 180px;
+  flex: 1;
+  background: #141417;
+  border: 1px solid #3f3f46;
+  border-radius: 8px;
+  color: #ffffff;
+  padding: 6px 10px;
+  font-family: monospace;
+  font-size: 13px;
+}
+
+.tr-text-input:focus {
+  outline: none;
+  border-color: #38bdf8;
+}
+
+.state-badge.tr-trimmed {
+  color: #4ade80;
+}
+
+.state-badge.tr-clean {
+  color: #38bdf8;
+}

@@ -1,0 +1,87 @@
+/* =========================================================
+   Estilos específicos para StringLocaleComparePage
+   (Complementa ArrayPopPage.css / ArrayForEachPage.css)
+   ========================================================= */
+
+.lc-pair-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  min-height: 92px;
+  align-items: center;
+  padding-top: 12px;
+}
+
+.lc-string-card {
+  position: relative;
+  min-width: 140px;
+  flex: 1;
+  min-height: 68px;
+  border-radius: 10px;
+  border: 1px solid #3f3f46;
+  background: #141417;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.lc-string-card.highlight {
+  border-color: #fb7185;
+  background: rgba(251, 113, 133, 0.16);
+}
+
+.lc-card-role {
+  font-family: monospace;
+  font-size: 10px;
+  color: #a1a1aa;
+}
+
+.lc-card-val {
+  font-family: monospace;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.lc-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.lc-text-input {
+  min-width: 140px;
+  flex: 1;
+  background: #141417;
+  border: 1px solid #3f3f46;
+  border-radius: 8px;
+  color: #ffffff;
+  padding: 6px 10px;
+  font-family: monospace;
+  font-size: 13px;
+}
+
+.lc-text-input:focus {
+  outline: none;
+  border-color: #fb7185;
+}
+
+.state-badge.lc-neg {
+  color: #38bdf8;
+}
+
+.state-badge.lc-pos {
+  color: #fb7185;
+}
+
+.state-badge.lc-zero {
+  color: #4ade80;
+}

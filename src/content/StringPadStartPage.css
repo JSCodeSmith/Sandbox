@@ -1,0 +1,104 @@
+/* =========================================================
+   Estilos específicos para StringPadStartPage
+   (Complementa ArrayPopPage.css / ArrayForEachPage.css / StringMatchPage.css)
+   ========================================================= */
+
+.ps-chars-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-height: 92px;
+  align-items: center;
+  padding-top: 12px;
+}
+
+.ps-char-cell {
+  position: relative;
+  min-width: 54px;
+  height: 64px;
+  border-radius: 10px;
+  border: 1px solid #3f3f46;
+  background: #141417;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.ps-char-cell.padded {
+  border-color: #4ade80;
+  background: rgba(74, 222, 128, 0.16);
+  box-shadow: 0 0 16px rgba(74, 222, 128, 0.22);
+  transform: translateY(-2px);
+}
+
+.ps-char-cell.original {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.12);
+}
+
+.ps-char-idx {
+  font-family: monospace;
+  font-size: 10px;
+  color: #a1a1aa;
+}
+
+.ps-char-val {
+  font-family: monospace;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.ps-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.ps-text-input {
+  min-width: 110px;
+  background: #141417;
+  border: 1px solid #3f3f46;
+  border-radius: 8px;
+  color: #ffffff;
+  padding: 6px 10px;
+  font-family: monospace;
+  font-size: 13px;
+}
+
+.ps-text-input:focus {
+  outline: none;
+  border-color: #4ade80;
+}
+
+.ps-num-input {
+  width: 78px;
+  background: #141417;
+  border: 1px solid #3f3f46;
+  border-radius: 8px;
+  color: #ffffff;
+  padding: 6px 9px;
+  font-family: monospace;
+  font-size: 13px;
+}
+
+.ps-num-input:focus {
+  outline: none;
+  border-color: #4ade80;
+}
+
+.state-badge.ps-padded {
+  color: #4ade80;
+}
+
+.state-badge.ps-unchanged {
+  color: #38bdf8;
+}
