@@ -82,4 +82,6 @@ export const contentPages = {
   "array-entries": ArrayEntriesPage,
   "array-keys": ArrayKeysPage,
   "array-values": ArrayValuesPage,
+
+  // Cadena de String o de Texto:
 };
