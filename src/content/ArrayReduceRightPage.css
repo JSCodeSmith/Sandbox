@@ -1,0 +1,55 @@
+/* =========================================================
+   Estilos específicos para ArrayReduceRightPage
+   (Complementa ArrayPopPage.css / ArrayForEachPage.css / ArrayReducePage.css)
+   ========================================================= */
+
+.rr-array {
+  gap: 12px;
+  min-height: 102px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding-top: 14px;
+}
+
+.sim-cell.rr-current {
+  border-color: #f472b6;
+  background: rgba(244, 114, 182, 0.16);
+  box-shadow: 0 0 18px rgba(244, 114, 182, 0.25);
+  transform: translateY(-2px);
+}
+
+.sim-cell.rr-consumed {
+  border-color: rgba(74, 222, 128, 0.55);
+  background: rgba(74, 222, 128, 0.07);
+}
+
+.sim-cell.rr-seed {
+  border-color: rgba(251, 191, 36, 0.75);
+  background: rgba(251, 191, 36, 0.08);
+}
+
+.rr-dir-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: monospace;
+  font-size: 11px;
+  color: #f9a8d4;
+  background: rgba(244, 114, 182, 0.12);
+  border: 1px solid rgba(244, 114, 182, 0.35);
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.state-badge.rr-running {
+  color: #f472b6;
+}
+
+.state-badge.rr-done {
+  color: #4ade80;
+}
+
+.state-badge.rr-idle {
+  color: #a1a1aa;
+}

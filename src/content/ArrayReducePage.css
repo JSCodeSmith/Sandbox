@@ -1,0 +1,62 @@
+/* =========================================================
+   Estilos específicos para ArrayReducePage
+   (Complementa ArrayPopPage.css / ArrayForEachPage.css)
+   ========================================================= */
+
+.rd-array {
+  gap: 12px;
+  min-height: 102px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding-top: 14px;
+}
+
+.sim-cell.rd-current {
+  border-color: #a78bfa;
+  background: rgba(167, 139, 250, 0.16);
+  box-shadow: 0 0 18px rgba(167, 139, 250, 0.25);
+  transform: translateY(-2px);
+}
+
+.sim-cell.rd-consumed {
+  border-color: rgba(74, 222, 128, 0.55);
+  background: rgba(74, 222, 128, 0.07);
+}
+
+.sim-cell.rd-seed {
+  border-color: rgba(251, 191, 36, 0.7);
+  background: rgba(251, 191, 36, 0.08);
+}
+
+.rd-acc-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(167, 139, 250, 0.09);
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  font-family: monospace;
+  font-size: 13px;
+}
+
+.rd-acc-val {
+  font-size: 16px;
+  font-weight: 700;
+  color: #c4b5fd;
+}
+
+.state-badge.rd-running {
+  color: #a78bfa;
+}
+
+.state-badge.rd-done {
+  color: #4ade80;
+}
+
+.state-badge.rd-idle {
+  color: #a1a1aa;
+}

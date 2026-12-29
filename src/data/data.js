@@ -318,6 +318,70 @@ export const knowledge = [
                     description:
                       "Crea un nuevo Array con cada argumento como elemento, evitando la trampa de un solo número en new Array(n).",
                   },
+                  {
+                    id: "array-foreach",
+                    emoji: "🔁",
+                    title: "Array.prototype.forEach()",
+                    description:
+                      "Permite recorre cada elemento de una colección (como un array, lista o conjunto) sin tener que manejar un contador manual de índices",
+                  },
+                  {
+                    id: "array-reduce",
+                    emoji: "🧮",
+                    title: "Array.prototype.reduce()",
+                    description:
+                      "Permite acumular todos los elementos de un array en un único valor final (como una suma, un objeto o un nuevo array) ejecutando una función reductora en cada paso",
+                  },
+                  {
+                    id: "array-reduceright",
+                    emoji: "⏪",
+                    title: "Array.prototype.reduceRight()",
+                    description:
+                      "Permite acumular todos los elementos de un array en un único valor final, igual que reduce(), pero recorriendo el array de derecha a izquierda (del último al primero)",
+                  },
+                  {
+                    id: "array-length",
+                    emoji: "📏",
+                    title: "Array.prototype.length",
+                    description:
+                      "Devuelve o establece la cantidad total de elementos que contiene un array, permitiendo también truncarlo o expandirlo si se modifica su valor",
+                  },
+
+                  {
+                    id: "array-map",
+                    emoji: "🗺️",
+                    title: "Array.prototype.map()",
+                    description:
+                      "Crea un nuevo array aplicando una función de transformación a cada elemento del array original, manteniendo la misma longitud sin modificar el original",
+                  },
+                  {
+                    id: "array-slice",
+                    emoji: "🍰",
+                    title: "Array.prototype.slice()",
+                    description:
+                      "Devuelve una copia superficial de una porción del array dentro de un nuevo array, seleccionando desde un índice de inicio hasta un fin (sin incluirlo) y sin alterar el original",
+                  },
+                  {
+                    id: "array-entries",
+                    emoji: "🗂️",
+                    title: "Array.prototype.entries()",
+                    description:
+                      "Devuelve un nuevo objeto iterador que contiene los pares [índice, valor] por cada posición del array",
+                  },
+                  {
+                    id: "array-keys",
+                    emoji: "🔑",
+                    title: "Array.prototype.keys()",
+                    description:
+                      "Devuelve un nuevo objeto iterador que contiene únicamente las claves (índices numéricos) de cada elemento del array",
+                  },
+                  {
+                    id: "array-values",
+                    emoji: "💎",
+                    title: "Array.prototype.values()",
+                    description:
+                      "Devuelve un nuevo objeto iterador que contiene únicamente los valores de cada elemento del array en su orden original",
+                  },
                 ],
               },
               {

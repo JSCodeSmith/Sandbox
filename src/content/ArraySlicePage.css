@@ -1,0 +1,55 @@
+/* =========================================================
+   Estilos específicos para ArraySlicePage
+   (Complementa ArrayPopPage.css / ArrayForEachPage.css)
+   ========================================================= */
+
+.sl-array {
+  gap: 12px;
+  min-height: 102px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding-top: 14px;
+}
+
+.sim-cell.sl-selected {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.16);
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.25);
+  transform: translateY(-2px);
+}
+
+.sim-cell.sl-outside {
+  opacity: 0.52;
+}
+
+.sl-range-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.sl-num-input {
+  width: 78px;
+  background: #141417;
+  border: 1px solid #3f3f46;
+  border-radius: 8px;
+  color: #ffffff;
+  padding: 6px 9px;
+  font-family: monospace;
+  font-size: 13px;
+}
+
+.sl-num-input:focus {
+  outline: none;
+  border-color: #38bdf8;
+}
+
+.state-badge.sl-copied {
+  color: #38bdf8;
+}
+
+.state-badge.sl-ready {
+  color: #4ade80;
+}

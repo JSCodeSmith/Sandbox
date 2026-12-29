@@ -1,0 +1,58 @@
+/* =========================================================
+   Estilos específicos para ArrayMapPage
+   (Complementa ArrayPopPage.css / ArrayForEachPage.css)
+   ========================================================= */
+
+.mp-array {
+  gap: 12px;
+  min-height: 102px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding-top: 14px;
+}
+
+.sim-cell.mp-current {
+  border-color: #4ade80;
+  background: rgba(74, 222, 128, 0.16);
+  box-shadow: 0 0 18px rgba(74, 222, 128, 0.25);
+  transform: translateY(-2px);
+}
+
+.sim-cell.mp-mapped {
+  border-color: rgba(96, 165, 250, 0.65);
+  background: rgba(96, 165, 250, 0.09);
+}
+
+.sim-cell.mp-hole {
+  border-style: dashed;
+  border-color: rgba(251, 191, 36, 0.7);
+  background: rgba(251, 191, 36, 0.06);
+  opacity: 0.78;
+}
+
+.mp-output-box {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(74, 222, 128, 0.07);
+  border: 1px solid rgba(74, 222, 128, 0.35);
+}
+
+.mp-output-title {
+  font-family: monospace;
+  font-size: 12px;
+  color: #86efac;
+  margin-bottom: 8px;
+}
+
+.state-badge.mp-running {
+  color: #4ade80;
+}
+
+.state-badge.mp-done {
+  color: #60a5fa;
+}
+
+.state-badge.mp-idle {
+  color: #a1a1aa;
+}

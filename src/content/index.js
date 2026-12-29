@@ -31,6 +31,15 @@ import ArrayFlatPage from "./ArrayFlatPage";
 import ArrayFlatMapPage from "./ArrayFlatMapPage";
 import ArrayOfPage from "./ArrayOfPage";
 import BpmnPageHome from "./BpmnPageHome";
+import ArrayForEachPage from "./ArrayForEachPage";
+import ArrayReducePage from "./ArrayReducePage";
+import ArrayReduceRightPage from "./ArrayReduceRightPage";
+import ArrayLengthPage from "./ArrayLengthPage";
+import ArrayMapPage from "./ArrayMapPage";
+import ArraySlicePage from "./ArraySlicePage";
+import ArrayEntriesPage from "./ArrayEntriesPage";
+import ArrayKeysPage from "./ArrayKeysPage";
+import ArrayValuesPage from "./ArrayValuesPage";
 
 export const contentPages = {
   "array-push": ArrayPushPage,
@@ -63,5 +72,14 @@ export const contentPages = {
   "array-flat": ArrayFlatPage,
   "array-flatmap": ArrayFlatMapPage,
   "array-of": ArrayOfPage,
+  "array-foreach": ArrayForEachPage,
   "bpmn-proceso": BpmnPageHome,
+  "array-reduce": ArrayReducePage,
+  "array-reduceright": ArrayReduceRightPage,
+  "array-length": ArrayLengthPage,
+  "array-map": ArrayMapPage,
+  "array-slice": ArraySlicePage,
+  "array-entries": ArrayEntriesPage,
+  "array-keys": ArrayKeysPage,
+  "array-values": ArrayValuesPage,
 };
