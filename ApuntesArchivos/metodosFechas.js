@@ -203,7 +203,7 @@ new Date(year, month, day, hours, minutes, seconds, milliseconds)`,
         code: `Date() // "Mon Dec 25 2024 15:30:45 GMT+0100 (CET)"`,
       },
     ],
-    nota: "**Parámetros:** todos opcionales. **Retorno:** un objeto `Date` (o un `string` si se llama a `Date()` sin `new`). Un `Date` inválido devuelve `\"Invalid Date\"` y `getTime()` devuelve `NaN`.",
+    nota: '**Parámetros:** todos opcionales. **Retorno:** un objeto `Date` (o un `string` si se llama a `Date()` sin `new`). Un `Date` inválido devuelve `"Invalid Date"` y `getTime()` devuelve `NaN`.',
     ejemplos: [
       {
         titulo: "Ejemplo 1: Fecha y hora actual",
@@ -254,7 +254,8 @@ console.log(Number.isNaN(invalid.getTime())); // true`,
     ],
     errores: [
       {
-        texto: "**Usar `Date()` sin `new` esperando un objeto:** devuelve un string y no tiene métodos de `Date`.",
+        texto:
+          "**Usar `Date()` sin `new` esperando un objeto:** devuelve un string y no tiene métodos de `Date`.",
         code: `const date = Date();
 console.log(typeof date); // "string"
 
@@ -266,7 +267,8 @@ const date2 = new Date();
 console.log(typeof date2.getTime()); // "number"`,
       },
       {
-        texto: "**Olvidar que los meses empiezan en 0:** diciembre es `11`, no `12`.",
+        texto:
+          "**Olvidar que los meses empiezan en 0:** diciembre es `11`, no `12`.",
         code: `const mal = new Date(2024, 12, 25);
 console.log(mal.getMonth()); // 0 (enero del año siguiente)
 
@@ -274,17 +276,20 @@ const bien = new Date(2024, 11, 25);
 console.log(bien.getMonth()); // 11 (diciembre)`,
       },
       {
-        texto: "**Usar años de 2 dígitos:** `99` se interpreta como el año 99 d.C., no como 1999.",
+        texto:
+          "**Usar años de 2 dígitos:** `99` se interpreta como el año 99 d.C., no como 1999.",
         code: `console.log(new Date(99, 11, 25).getFullYear());   // 99
 console.log(new Date(1999, 11, 25).getFullYear()); // 1999`,
       },
       {
-        texto: "**Usar formatos de string ambiguos:** `\"01/02/2024\"` puede ser 2 de enero o 1 de febrero según el navegador. Prefiere el formato ISO `AAAA-MM-DD`.",
+        texto:
+          '**Usar formatos de string ambiguos:** `"01/02/2024"` puede ser 2 de enero o 1 de febrero según el navegador. Prefiere el formato ISO `AAAA-MM-DD`.',
         code: `new Date("01/02/2024"); // ⚠️ ambiguo
 new Date("2024-01-02"); // ✅ 2 de enero`,
       },
       {
-        texto: "**No considerar la zona horaria:** un string ISO sin hora se interpreta como UTC; los componentes individuales se interpretan como hora local.",
+        texto:
+          "**No considerar la zona horaria:** un string ISO sin hora se interpreta como UTC; los componentes individuales se interpretan como hora local.",
         code: `new Date("2024-12-25");        // 2024-12-25 00:00:00 UTC
 new Date(2024, 11, 25);        // 2024-12-25 00:00:00 local`,
       },
@@ -306,17 +311,22 @@ new Date(2024, 11, 25);        // 2024-12-25 00:00:00 local`,
       "**`toLocaleString()`:** formatea la fecha según la configuración regional.",
     ],
     analogia:
-      "Imagina que `new Date()` es un **relojero** que puede crear un reloj para cualquier momento. `new Date()` te entrega un reloj que marca la hora actual; `new Date(timestamp)` te da uno configurado a un instante exacto en milisegundos; `new Date(\"2024-12-25\")` te da un reloj ajustado a Navidad; y `new Date(2024, 11, 25)` te lo entrega armado con piezas separadas (año, mes, día).",
+      'Imagina que `new Date()` es un **relojero** que puede crear un reloj para cualquier momento. `new Date()` te entrega un reloj que marca la hora actual; `new Date(timestamp)` te da uno configurado a un instante exacto en milisegundos; `new Date("2024-12-25")` te da un reloj ajustado a Navidad; y `new Date(2024, 11, 25)` te lo entrega armado con piezas separadas (año, mes, día).',
     fuente: "MDN Web Docs | ECMAScript Specification | MDN – Date constructor",
     notasPersonales: [
       "**Regla para memorizar:** siempre usa `new`; los meses empiezan en `0` y los años se escriben con 4 dígitos.",
       "Para strings, prefiere el formato ISO `AAAA-MM-DDTHH:mm:ss` para evitar ambigüedades entre navegadores.",
-      "Un `Date` inválido no lanza error al crearse: falla después (`NaN` o `\"Invalid Date\"`).",
+      'Un `Date` inválido no lanza error al crearse: falla después (`NaN` o `"Invalid Date"`).',
     ],
     quiz: Q([
       [
         "¿Qué devuelve Date() sin la palabra new?",
-        ["Un objeto Date", "Un string con la fecha", "Un timestamp", "undefined"],
+        [
+          "Un objeto Date",
+          "Un string con la fecha",
+          "Un timestamp",
+          "undefined",
+        ],
         1,
       ],
       [
@@ -361,12 +371,22 @@ new Date(2024, 11, 25);        // 2024-12-25 00:00:00 local`,
       ],
       [
         "¿Cuál es la forma recomendada de escribir una fecha en string?",
-        ["DD/MM/AAAA", "MM/DD/AAAA", "AAAA-MM-DD (ISO 8601)", "Cualquiera da igual"],
+        [
+          "DD/MM/AAAA",
+          "MM/DD/AAAA",
+          "AAAA-MM-DD (ISO 8601)",
+          "Cualquiera da igual",
+        ],
         2,
       ],
       [
         "¿Qué método crea una copia independiente de una fecha?",
-        ["const copia = original", "new Date(original.getTime())", "original.clone()", "Date(original)"],
+        [
+          "const copia = original",
+          "new Date(original.getTime())",
+          "original.clone()",
+          "Date(original)",
+        ],
         1,
       ],
     ]),
@@ -477,7 +497,8 @@ console.log(msUntil("2024-12-31T23:59:59Z"));`,
     ],
     errores: [
       {
-        texto: "**Crear una instancia innecesaria:** `new Date().getTime()` funciona, pero `Date.now()` es más eficiente.",
+        texto:
+          "**Crear una instancia innecesaria:** `new Date().getTime()` funciona, pero `Date.now()` es más eficiente.",
         code: `// ❌ Menos eficiente
 const ahora = new Date().getTime();
 
@@ -490,7 +511,8 @@ const ahora2 = Date.now();`,
 const s  = Math.floor(Date.now() / 1000);   // 1703539200`,
       },
       {
-        texto: "**Usarlo para mediciones de altísima precisión:** puede devolver `0` en operaciones muy rápidas. Usa `performance.now()`.",
+        texto:
+          "**Usarlo para mediciones de altísima precisión:** puede devolver `0` en operaciones muy rápidas. Usa `performance.now()`.",
         code: `const start = Date.now();
 // operación muy rápida
 const duracion = Date.now() - start; // puede ser 0
@@ -500,7 +522,8 @@ const startPerf = performance.now();
 const duracionPerf = performance.now() - startPerf; // microsegundos`,
       },
       {
-        texto: "**Asumir que los *timestamps* son únicos:** dos llamadas seguidas pueden coincidir. Combínalo con un valor aleatorio o un contador.",
+        texto:
+          "**Asumir que los *timestamps* son únicos:** dos llamadas seguidas pueden coincidir. Combínalo con un valor aleatorio o un contador.",
         code: `const id1 = Date.now();
 const id2 = Date.now(); // puede ser igual a id1
 
@@ -543,12 +566,22 @@ const id = \`\${Date.now()}-\${Math.random().toString(36).slice(2, 6)}\`;`,
       ],
       [
         "¿Date.now() depende de la zona horaria local?",
-        ["Sí, siempre", "No, siempre está en UTC", "Solo en Node.js", "Solo en el navegador"],
+        [
+          "Sí, siempre",
+          "No, siempre está en UTC",
+          "Solo en Node.js",
+          "Solo en el navegador",
+        ],
         1,
       ],
       [
         "¿Cómo se obtienen segundos a partir de Date.now()?",
-        ["Date.now() / 1000 sin más", "Math.floor(Date.now() / 1000)", "Date.now() * 1000", "Date.now().seconds"],
+        [
+          "Date.now() / 1000 sin más",
+          "Math.floor(Date.now() / 1000)",
+          "Date.now() * 1000",
+          "Date.now().seconds",
+        ],
         1,
       ],
       [
@@ -563,7 +596,12 @@ const id = \`\${Date.now()}-\${Math.random().toString(36).slice(2, 6)}\`;`,
       ],
       [
         "¿Date.now() puede lanzar un error?",
-        ["Sí, si la fecha es inválida", "No, siempre devuelve un número", "Solo con new", "Solo en modo estricto"],
+        [
+          "Sí, si la fecha es inválida",
+          "No, siempre devuelve un número",
+          "Solo con new",
+          "Solo en modo estricto",
+        ],
         1,
       ],
       [
@@ -678,7 +716,8 @@ console.log(getUnixTimestamp());`,
     ],
     errores: [
       {
-        texto: "**Comparar fechas con `===`:** dos objetos distintos nunca son iguales, aunque representen el mismo instante.",
+        texto:
+          "**Comparar fechas con `===`:** dos objetos distintos nunca son iguales, aunque representen el mismo instante.",
         code: `const d1 = new Date(2024, 0, 1);
 const d2 = new Date(2024, 0, 1);
 console.log(d1 === d2);            // false
@@ -690,7 +729,8 @@ console.log(d1.getTime() === d2.getTime()); // true`,
 const s  = Math.floor(ms / 1000);          // 1703539200`,
       },
       {
-        texto: "**Crear objetos `Date` innecesariamente** para obtener el instante actual.",
+        texto:
+          "**Crear objetos `Date` innecesariamente** para obtener el instante actual.",
         code: `// ❌
 const ahora = new Date().getTime();
 
@@ -698,7 +738,8 @@ const ahora = new Date().getTime();
 const ahora2 = Date.now();`,
       },
       {
-        texto: "**No comprobar fechas inválidas:** `getTime()` devuelve `NaN` y cualquier comparación con `NaN` es `false`.",
+        texto:
+          "**No comprobar fechas inválidas:** `getTime()` devuelve `NaN` y cualquier comparación con `NaN` es `false`.",
         code: `const mala = new Date("abc");
 console.log(mala.getTime());        // NaN
 console.log(Number.isNaN(mala.getTime())); // true`,
@@ -730,7 +771,12 @@ console.log(Number.isNaN(mala.getTime())); // true`,
     quiz: Q([
       [
         "¿Qué devuelve getTime()?",
-        ["Un objeto Date", "Milisegundos desde el Epoch", "Segundos desde 1970", "Un string ISO"],
+        [
+          "Un objeto Date",
+          "Milisegundos desde el Epoch",
+          "Segundos desde 1970",
+          "Un string ISO",
+        ],
         1,
       ],
       [
@@ -770,7 +816,12 @@ console.log(Number.isNaN(mala.getTime())); // true`,
       ],
       [
         "¿Cómo se obtienen segundos Unix desde getTime()?",
-        ["getTime() / 1000 sin redondear", "Math.floor(getTime() / 1000)", "getTime() * 1000", "getTime().seconds"],
+        [
+          "getTime() / 1000 sin redondear",
+          "Math.floor(getTime() / 1000)",
+          "getTime() * 1000",
+          "getTime().seconds",
+        ],
         1,
       ],
     ]),
@@ -879,7 +930,8 @@ console.log(del2024.length); // 1`,
     ],
     errores: [
       {
-        texto: "**Usar `getYear()` en lugar de `getFullYear()`:** está obsoleto y devuelve el año menos 1900.",
+        texto:
+          "**Usar `getYear()` en lugar de `getFullYear()`:** está obsoleto y devuelve el año menos 1900.",
         code: `// ❌ Obsoleto
 date.getYear(); // 124 para 2024
 
@@ -893,13 +945,15 @@ console.log(d.getFullYear());    // puede ser 2025 según la zona
 console.log(d.getUTCFullYear()); // 2024`,
       },
       {
-        texto: "**Pensar que devuelve un string:** devuelve un `number`. Si necesitas texto, usa `String()` o `padStart()`.",
+        texto:
+          "**Pensar que devuelve un string:** devuelve un `number`. Si necesitas texto, usa `String()` o `padStart()`.",
         code: `const year = new Date().getFullYear();
 console.log(typeof year);            // "number"
 console.log(String(year).padStart(4, "0"));`,
       },
       {
-        texto: "**Asumir que los años negativos son un error:** JavaScript los admite para representar años a.C.",
+        texto:
+          "**Asumir que los años negativos son un error:** JavaScript los admite para representar años a.C.",
         code: `console.log(new Date(-500, 0, 1).getFullYear()); // -500`,
       },
     ],
@@ -945,7 +999,12 @@ console.log(String(year).padStart(4, "0"));`,
       ],
       [
         "¿getFullYear() modifica la fecha original?",
-        ["Sí, siempre", "No, es un getter", "Solo en modo estricto", "Solo si es bisiesto"],
+        [
+          "Sí, siempre",
+          "No, es un getter",
+          "Solo en modo estricto",
+          "Solo si es bisiesto",
+        ],
         1,
       ],
       [
@@ -1059,13 +1118,15 @@ console.log(fecha.getMonth()); // NaN`,
 console.log(fecha.getMonth()); // 0`,
       },
       {
-        texto: "**Mostrar el número del mes directamente:** para el usuario hay que sumar `1`.",
+        texto:
+          "**Mostrar el número del mes directamente:** para el usuario hay que sumar `1`.",
         code: `const fecha = new Date("2026-07-22");
 console.log(fecha.getMonth());     // 6
 console.log(fecha.getMonth() + 1); // 7`,
       },
       {
-        texto: "**Llamarlo sobre una fecha inválida:** devuelve `NaN` sin lanzar error.",
+        texto:
+          "**Llamarlo sobre una fecha inválida:** devuelve `NaN` sin lanzar error.",
         code: `const fecha = new Date("abc");
 console.log(fecha.getMonth()); // NaN`,
       },
@@ -1093,21 +1154,9 @@ console.log(fecha.getMonth()); // NaN`,
       "Devuelve un `number`, no un string.",
     ],
     quiz: Q([
-      [
-        "¿Qué devuelve getMonth() para julio?",
-        ["7", "6", "06", "Julio"],
-        1,
-      ],
-      [
-        "¿Qué número corresponde a enero?",
-        ["1", "0", "12", "11"],
-        1,
-      ],
-      [
-        "¿Qué número corresponde a diciembre?",
-        ["12", "11", "0", "10"],
-        1,
-      ],
+      ["¿Qué devuelve getMonth() para julio?", ["7", "6", "06", "Julio"], 1],
+      ["¿Qué número corresponde a enero?", ["1", "0", "12", "11"], 1],
+      ["¿Qué número corresponde a diciembre?", ["12", "11", "0", "10"], 1],
       [
         "¿Cómo se muestra el mes en formato humano (1-12)?",
         ["getMonth()", "getMonth() + 1", "getMonth() - 1", "getDate()"],
@@ -1197,13 +1246,15 @@ console.log(fecha.getDate()); // NaN`,
     ],
     errores: [
       {
-        texto: "**Confundir `getDate()` con `getDay()`:** el primero es el día del mes; el segundo, el día de la semana.",
+        texto:
+          "**Confundir `getDate()` con `getDay()`:** el primero es el día del mes; el segundo, el día de la semana.",
         code: `const fecha = new Date("2026-07-22");
 console.log(fecha.getDate()); // 22
 console.log(fecha.getDay());  // 3`,
       },
       {
-        texto: "**Pensar que los días empiezan en 0:** el primer día del mes es `1`.",
+        texto:
+          "**Pensar que los días empiezan en 0:** el primer día del mes es `1`.",
         code: `console.log(new Date("2026-07-01").getDate()); // 1`,
       },
       {
@@ -1349,13 +1400,15 @@ console.log(fecha.getDay()); // NaN`,
     ],
     errores: [
       {
-        texto: "**Confundir `getDay()` con `getDate()`:** `getDay()` es el día de la semana; `getDate()`, el día del mes.",
+        texto:
+          "**Confundir `getDay()` con `getDate()`:** `getDay()` es el día de la semana; `getDate()`, el día del mes.",
         code: `const fecha = new Date("2026-07-22");
 console.log(fecha.getDay());  // 3
 console.log(fecha.getDate()); // 22`,
       },
       {
-        texto: "**Pensar que el lunes es 0:** la semana empieza en **domingo**.",
+        texto:
+          "**Pensar que el lunes es 0:** la semana empieza en **domingo**.",
         code: `// 0 → Domingo, 1 → Lunes, ..., 6 → Sábado
 console.log(new Date(2026, 6, 20).getDay()); // 1 (lunes)`,
       },
@@ -1387,11 +1440,7 @@ console.log(new Date(2026, 6, 20).getDay()); // 1 (lunes)`,
       "Devuelve un `number`.",
     ],
     quiz: Q([
-      [
-        "¿Qué devuelve getDay() para un miércoles?",
-        ["3", "22", "2", "4"],
-        0,
-      ],
+      ["¿Qué devuelve getDay() para un miércoles?", ["3", "22", "2", "4"], 0],
       [
         "¿Qué día corresponde al valor 0?",
         ["Lunes", "Domingo", "Sábado", "Viernes"],
@@ -1402,11 +1451,7 @@ console.log(new Date(2026, 6, 20).getDay()); // 1 (lunes)`,
         ["Domingo", "Sábado", "Viernes", "Lunes"],
         1,
       ],
-      [
-        "¿Cuál es el rango de getDay()?",
-        ["1-7", "0-6", "1-31", "0-11"],
-        1,
-      ],
+      ["¿Cuál es el rango de getDay()?", ["1-7", "0-6", "1-31", "0-11"], 1],
       [
         "¿Qué devuelve getDay() en una fecha inválida?",
         ["0", "NaN", "null", "Un error"],
@@ -1492,12 +1537,14 @@ console.log(fecha.getHours()); // NaN`,
     ],
     errores: [
       {
-        texto: "**Pensar que devuelve el formato de 12 horas:** devuelve `15`, no `3 PM`.",
+        texto:
+          "**Pensar que devuelve el formato de 12 horas:** devuelve `15`, no `3 PM`.",
         code: `const fecha = new Date("2026-07-22T15:00:00");
 console.log(fecha.getHours()); // 15`,
       },
       {
-        texto: "**Confundir `getHours()` con `getUTCHours()`:** el primero usa la hora local.",
+        texto:
+          "**Confundir `getHours()` con `getUTCHours()`:** el primero usa la hora local.",
         code: `const fecha = new Date();
 console.log(fecha.getHours());    // local
 console.log(fecha.getUTCHours()); // UTC`,
@@ -1535,16 +1582,8 @@ console.log(fecha.getUTCHours()); // UTC`,
         ["18", "45", "30", "6"],
         0,
       ],
-      [
-        "¿Cuál es el rango de getHours()?",
-        ["0-12", "0-23", "1-24", "0-59"],
-        1,
-      ],
-      [
-        "¿Qué devuelve getHours() a medianoche?",
-        ["0", "12", "24", "NaN"],
-        0,
-      ],
+      ["¿Cuál es el rango de getHours()?", ["0-12", "0-23", "1-24", "0-59"], 1],
+      ["¿Qué devuelve getHours() a medianoche?", ["0", "12", "24", "NaN"], 0],
       [
         "¿Qué método devuelve la hora en UTC?",
         ["getHours()", "getUTCHours()", "getTime()", "getDay()"],
@@ -1634,13 +1673,15 @@ console.log(fecha.getMinutes()); // NaN`,
     ],
     errores: [
       {
-        texto: "**Confundir `getMinutes()` con `getMonth()`:** uno devuelve los minutos y el otro el mes.",
+        texto:
+          "**Confundir `getMinutes()` con `getMonth()`:** uno devuelve los minutos y el otro el mes.",
         code: `const fecha = new Date("2026-07-22T18:45:30");
 console.log(fecha.getMinutes()); // 45
 console.log(fecha.getMonth());   // 6`,
       },
       {
-        texto: "**Pensar que devuelve la hora completa:** solo devuelve los minutos.",
+        texto:
+          "**Pensar que devuelve la hora completa:** solo devuelve los minutos.",
         code: `const fecha = new Date("2026-07-22T18:45:30");
 console.log(fecha.getMinutes()); // 45 (no "18:45")`,
       },
@@ -1782,13 +1823,15 @@ console.log(fecha.getSeconds()); // NaN`,
     ],
     errores: [
       {
-        texto: "**Confundir `getSeconds()` con `getMilliseconds()`:** uno devuelve segundos y el otro milisegundos.",
+        texto:
+          "**Confundir `getSeconds()` con `getMilliseconds()`:** uno devuelve segundos y el otro milisegundos.",
         code: `const fecha = new Date("2026-07-22T18:45:30.500");
 console.log(fecha.getSeconds());      // 30
 console.log(fecha.getMilliseconds()); // 500`,
       },
       {
-        texto: "**Pensar que devuelve la hora completa:** solo devuelve los segundos.",
+        texto:
+          "**Pensar que devuelve la hora completa:** solo devuelve los segundos.",
         code: `const fecha = new Date("2026-07-22T18:45:30");
 console.log(fecha.getSeconds()); // 30 (no "18:45:30")`,
       },
@@ -1959,7 +2002,8 @@ console.log(Number.isNaN(date.getTime())); // true`,
     ],
     errores: [
       {
-        texto: "**Usar `setYear()` en lugar de `setFullYear()`:** `setYear()` está obsoleto.",
+        texto:
+          "**Usar `setYear()` en lugar de `setFullYear()`:** `setYear()` está obsoleto.",
         code: `// ❌ Obsoleto
 date.setYear(2024);
 
@@ -1967,17 +2011,20 @@ date.setYear(2024);
 date.setFullYear(2024);`,
       },
       {
-        texto: "**Pasar años de 2 dígitos:** `99` establece el año 99 d.C., no 1999.",
+        texto:
+          "**Pasar años de 2 dígitos:** `99` establece el año 99 d.C., no 1999.",
         code: `date.setFullYear(99);   // año 99
 date.setFullYear(1999); // año 1999`,
       },
       {
-        texto: "**Olvidar que los meses empiezan en 0:** el mes `12` produce *overflow* a enero del año siguiente.",
+        texto:
+          "**Olvidar que los meses empiezan en 0:** el mes `12` produce *overflow* a enero del año siguiente.",
         code: `date.setFullYear(2024, 12, 1); // enero de 2025
 date.setFullYear(2024, 11, 1); // diciembre de 2024`,
       },
       {
-        texto: "**Olvidar que modifica el objeto original:** si necesitas conservar la fecha, clónala antes.",
+        texto:
+          "**Olvidar que modifica el objeto original:** si necesitas conservar la fecha, clónala antes.",
         code: `const original = new Date(2024, 0, 1);
 const copy = original; // ⚠️ misma referencia
 copy.setFullYear(2025);
@@ -2027,12 +2074,22 @@ const copia = new Date(original);`,
       ],
       [
         "¿setFullYear() modifica el objeto original?",
-        ["Sí, es mutable", "No, devuelve uno nuevo", "Solo en UTC", "Solo si el año es bisiesto"],
+        [
+          "Sí, es mutable",
+          "No, devuelve uno nuevo",
+          "Solo en UTC",
+          "Solo si el año es bisiesto",
+        ],
         0,
       ],
       [
         "¿Qué devuelve setFullYear()?",
-        ["El objeto Date", "El año", "El timestamp en milisegundos", "undefined"],
+        [
+          "El objeto Date",
+          "El año",
+          "El timestamp en milisegundos",
+          "undefined",
+        ],
         2,
       ],
       [
@@ -2168,19 +2225,22 @@ console.log(dateRange(new Date(2024, 6, 1), new Date(2024, 6, 10)).length); // 1
     ],
     errores: [
       {
-        texto: "**No considerar el ajuste automático:** `setDate(32)` no da error, salta al mes siguiente.",
+        texto:
+          "**No considerar el ajuste automático:** `setDate(32)` no da error, salta al mes siguiente.",
         code: `const date = new Date(2024, 0, 31);
 date.setDate(32);
 console.log(date.getDate()); // 1 (febrero)`,
       },
       {
-        texto: "**Asumir que `setDate(0)` da error:** es válido y devuelve el último día del mes anterior.",
+        texto:
+          "**Asumir que `setDate(0)` da error:** es válido y devuelve el último día del mes anterior.",
         code: `const date = new Date(2024, 0, 15);
 date.setDate(0);
 console.log(date.getDate()); // 31`,
       },
       {
-        texto: "**Buscar `setDay()`:** no existe; solo se puede establecer el día del mes.",
+        texto:
+          "**Buscar `setDay()`:** no existe; solo se puede establecer el día del mes.",
         code: `// ❌ TypeError: date.setDay is not a function
 date.setDay(1);
 
@@ -2188,7 +2248,8 @@ date.setDay(1);
 date.setDate(1);`,
       },
       {
-        texto: "**Olvidar que modifica el objeto original:** clona la fecha si necesitas conservarla.",
+        texto:
+          "**Olvidar que modifica el objeto original:** clona la fecha si necesitas conservarla.",
         code: `const original = new Date(2024, 6, 15);
 const copy = original; // ⚠️ misma referencia
 copy.setDate(20);
@@ -2227,7 +2288,12 @@ const copia = new Date(original); // ✅ independiente`,
       ],
       [
         "¿Qué ocurre con setDate(32) en enero?",
-        ["Lanza un error", "Se ajusta al 1 de febrero", "Devuelve 32", "Devuelve Invalid Date"],
+        [
+          "Lanza un error",
+          "Se ajusta al 1 de febrero",
+          "Devuelve 32",
+          "Devuelve Invalid Date",
+        ],
         1,
       ],
       [
@@ -2247,7 +2313,12 @@ const copia = new Date(original); // ✅ independiente`,
       ],
       [
         "¿Qué devuelve setDate()?",
-        ["El día", "El objeto Date", "El timestamp en milisegundos", "undefined"],
+        [
+          "El día",
+          "El objeto Date",
+          "El timestamp en milisegundos",
+          "undefined",
+        ],
         2,
       ],
       [
@@ -2389,24 +2460,28 @@ console.log(roundToNearestHour(new Date(2024, 11, 25, 10, 30)).getHours()); // 1
     ],
     errores: [
       {
-        texto: "**Pasar horas fuera de rango sin entender el ajuste:** `setHours(25)` cambia también el día.",
+        texto:
+          "**Pasar horas fuera de rango sin entender el ajuste:** `setHours(25)` cambia también el día.",
         code: `const date = new Date(2024, 11, 25, 10, 30);
 date.setHours(25);
 console.log(date.getHours()); // 1
 console.log(date.getDate());  // 26`,
       },
       {
-        texto: "**Confundir el orden de parámetros:** es `setHours(hours, minutes, seconds, milliseconds)`.",
+        texto:
+          "**Confundir el orden de parámetros:** es `setHours(hours, minutes, seconds, milliseconds)`.",
         code: `// ❌ setHours(minutes, hours)
 // ✅ setHours(hours, minutes)`,
       },
       {
-        texto: "**No considerar la zona horaria:** `setHours()` trabaja en hora local.",
+        texto:
+          "**No considerar la zona horaria:** `setHours()` trabaja en hora local.",
         code: `const date = new Date("2024-12-25T10:30:00Z");
 date.setHours(15); // modifica la hora local, no la UTC`,
       },
       {
-        texto: "**Olvidar que modifica el objeto original:** clona la fecha si necesitas conservarla.",
+        texto:
+          "**Olvidar que modifica el objeto original:** clona la fecha si necesitas conservarla.",
         code: `const original = new Date(2024, 11, 25, 10, 30);
 const copy = original; // ⚠️ misma referencia
 copy.setHours(15);
@@ -2460,7 +2535,12 @@ const copia = new Date(original); // ✅ independiente`,
       ],
       [
         "¿Qué devuelve setHours()?",
-        ["La hora", "El objeto Date", "El timestamp en milisegundos", "undefined"],
+        [
+          "La hora",
+          "El objeto Date",
+          "El timestamp en milisegundos",
+          "undefined",
+        ],
         2,
       ],
       [
@@ -2480,7 +2560,12 @@ const copia = new Date(original); // ✅ independiente`,
       ],
       [
         "¿Cómo se establece la medianoche?",
-        ["setHours(12, 0, 0, 0)", "setHours(0, 0, 0, 0)", "setHours(24, 0, 0, 0)", "setDate(0)"],
+        [
+          "setHours(12, 0, 0, 0)",
+          "setHours(0, 0, 0, 0)",
+          "setHours(24, 0, 0, 0)",
+          "setDate(0)",
+        ],
         1,
       ],
     ]),
@@ -2596,24 +2681,28 @@ console.log(date.getMinutes()); // 30`,
     ],
     errores: [
       {
-        texto: "**Pasar minutos fuera de rango sin entender el ajuste:** `setMinutes(90)` también cambia la hora.",
+        texto:
+          "**Pasar minutos fuera de rango sin entender el ajuste:** `setMinutes(90)` también cambia la hora.",
         code: `const date = new Date(2024, 11, 25, 10, 30);
 date.setMinutes(90);
 console.log(date.getMinutes()); // 30
 console.log(date.getHours());   // 11`,
       },
       {
-        texto: "**Confundir el orden de parámetros:** es `setMinutes(minutes, seconds, milliseconds)`.",
+        texto:
+          "**Confundir el orden de parámetros:** es `setMinutes(minutes, seconds, milliseconds)`.",
         code: `// ❌ setMinutes(seconds, minutes)
 // ✅ setMinutes(minutes, seconds)`,
       },
       {
-        texto: "**No considerar la zona horaria:** `setMinutes()` trabaja en hora local.",
+        texto:
+          "**No considerar la zona horaria:** `setMinutes()` trabaja en hora local.",
         code: `const date = new Date("2024-12-25T10:30:00Z");
 date.setMinutes(15); // modifica la hora local`,
       },
       {
-        texto: "**Olvidar que modifica el objeto original:** clona la fecha si necesitas conservarla.",
+        texto:
+          "**Olvidar que modifica el objeto original:** clona la fecha si necesitas conservarla.",
         code: `const original = new Date(2024, 11, 25, 10, 30);
 const copy = original; // ⚠️ misma referencia
 copy.setMinutes(15);
@@ -2665,7 +2754,12 @@ console.log(original.getMinutes()); // 15`,
       ],
       [
         "¿Qué devuelve setMinutes()?",
-        ["Los minutos", "El objeto Date", "El timestamp en milisegundos", "undefined"],
+        [
+          "Los minutos",
+          "El objeto Date",
+          "El timestamp en milisegundos",
+          "undefined",
+        ],
         2,
       ],
       [
@@ -2781,18 +2875,21 @@ try {
     ],
     errores: [
       {
-        texto: "**Pensar que usa la hora local:** el resultado siempre está en UTC.",
+        texto:
+          "**Pensar que usa la hora local:** el resultado siempre está en UTC.",
         code: `const fecha = new Date("2026-07-22T18:45:30");
 console.log(fecha.toISOString());   // ...T23:45:30.000Z (ejemplo)
 console.log(fecha.toLocaleString()); // hora local`,
       },
       {
-        texto: "**Confundir el formato ISO con el formato local:** ISO usa `AAAA-MM-DD` y `T`; el local usa separadores como `/`.",
+        texto:
+          "**Confundir el formato ISO con el formato local:** ISO usa `AAAA-MM-DD` y `T`; el local usa separadores como `/`.",
         code: `// ISO:    2026-07-22T22:35:48.125Z
 // Local:  22/07/2026 17:35:48`,
       },
       {
-        texto: "**Usarlo sobre una fecha inválida:** lanza `RangeError` en lugar de devolver `NaN`.",
+        texto:
+          "**Usarlo sobre una fecha inválida:** lanza `RangeError` en lugar de devolver `NaN`.",
         code: `const fecha = new Date("abc");
 
 // ❌ RangeError: Invalid time value
@@ -2824,7 +2921,12 @@ fecha.toISOString();`,
     quiz: Q([
       [
         "¿Qué formato devuelve toISOString()?",
-        ["DD/MM/AAAA", "AAAA-MM-DDTHH:mm:ss.sssZ", "MM/DD/AAAA", "Solo la hora"],
+        [
+          "DD/MM/AAAA",
+          "AAAA-MM-DDTHH:mm:ss.sssZ",
+          "MM/DD/AAAA",
+          "Solo la hora",
+        ],
         1,
       ],
       [
@@ -2834,7 +2936,12 @@ fecha.toISOString();`,
       ],
       [
         "¿Qué significa la letra Z al final?",
-        ["Zona local", "Que la hora está en UTC", "Que es inválida", "Que es medianoche"],
+        [
+          "Zona local",
+          "Que la hora está en UTC",
+          "Que es inválida",
+          "Que es medianoche",
+        ],
         1,
       ],
       [
@@ -2854,7 +2961,12 @@ fecha.toISOString();`,
       ],
       [
         "¿Cómo se vuelve de ISO a un objeto Date?",
-        ["Date.toISO(texto)", "new Date(texto)", "Date.parse() solo", "texto.toDate()"],
+        [
+          "Date.toISO(texto)",
+          "new Date(texto)",
+          "Date.parse() solo",
+          "texto.toDate()",
+        ],
         1,
       ],
       [
@@ -2949,18 +3061,21 @@ console.log(
     ],
     errores: [
       {
-        texto: "**Pensar que todos ven el mismo formato:** depende del idioma y la configuración del dispositivo.",
+        texto:
+          "**Pensar que todos ven el mismo formato:** depende del idioma y la configuración del dispositivo.",
         code: `// En Perú: 22/7/2026, 18:45:30
 // En EE.UU.: 7/22/2026, 6:45:30 PM
 console.log(new Date().toLocaleString());`,
       },
       {
-        texto: "**Confundirlo con `toISOString()`:** `toISOString()` usa UTC y un formato fijo; `toLocaleString()` usa la hora local y un formato para personas.",
+        texto:
+          "**Confundirlo con `toISOString()`:** `toISOString()` usa UTC y un formato fijo; `toLocaleString()` usa la hora local y un formato para personas.",
         code: `fecha.toISOString();    // 2026-07-22T23:45:30.000Z
 fecha.toLocaleString(); // 22/7/2026, 18:45:30`,
       },
       {
-        texto: "**Esperar un formato fijo:** no siempre es idéntico en todos los navegadores o sistemas operativos.",
+        texto:
+          "**Esperar un formato fijo:** no siempre es idéntico en todos los navegadores o sistemas operativos.",
         code: `// Para un formato estable usa toISOString()
 fecha.toISOString();`,
       },
@@ -2990,7 +3105,12 @@ fecha.toISOString();`,
     quiz: Q([
       [
         "¿Qué devuelve toLocaleString()?",
-        ["Un objeto Date", "Un string con fecha y hora formateadas", "Un timestamp", "Solo la fecha"],
+        [
+          "Un objeto Date",
+          "Un string con fecha y hora formateadas",
+          "Un timestamp",
+          "Solo la fecha",
+        ],
         1,
       ],
       [
@@ -3015,12 +3135,22 @@ fecha.toISOString();`,
       ],
       [
         "¿Qué opción muestra la fecha en estilo completo?",
-        ["{ dateStyle: 'full' }", "{ full: true }", "{ style: 'full' }", "{ format: 'full' }"],
+        [
+          "{ dateStyle: 'full' }",
+          "{ full: true }",
+          "{ style: 'full' }",
+          "{ format: 'full' }",
+        ],
         0,
       ],
       [
         "¿El formato de toLocaleString() es idéntico en todos los dispositivos?",
-        ["Sí, siempre", "No, puede variar", "Solo en Node.js", "Solo con es-ES"],
+        [
+          "Sí, siempre",
+          "No, puede variar",
+          "Solo en Node.js",
+          "Solo con es-ES",
+        ],
         1,
       ],
     ]),
@@ -3140,22 +3270,26 @@ console.log(formatDateRange(new Date(2024, 0, 1), new Date(2024, 11, 31)));
     ],
     errores: [
       {
-        texto: "**No especificar el locale:** el formato puede variar según la configuración del sistema.",
+        texto:
+          "**No especificar el locale:** el formato puede variar según la configuración del sistema.",
         code: `date.toLocaleDateString();        // depende del sistema
 date.toLocaleDateString("es-ES"); // predecible`,
       },
       {
-        texto: "**Confundirlo con `toLocaleString()`:** el primero solo muestra la fecha; el segundo, fecha y hora.",
+        texto:
+          "**Confundirlo con `toLocaleString()`:** el primero solo muestra la fecha; el segundo, fecha y hora.",
         code: `date.toLocaleDateString(); // "25/12/2024"
 date.toLocaleString();     // "25/12/2024, 15:30:45"`,
       },
       {
-        texto: "**Asumir un formato fijo:** el formato depende del locale y puede cambiar.",
+        texto:
+          "**Asumir un formato fijo:** el formato depende del locale y puede cambiar.",
         code: `date.toLocaleDateString("en-US"); // "12/25/2024"
 date.toLocaleDateString("es-ES"); // "25/12/2024"`,
       },
       {
-        texto: "**Olvidar que los meses empiezan en 0:** `new Date(2024, 11, 25)` es diciembre, no noviembre.",
+        texto:
+          "**Olvidar que los meses empiezan en 0:** `new Date(2024, 11, 25)` es diciembre, no noviembre.",
         code: `new Date(2024, 11, 25).toLocaleDateString("es-ES"); // 25/12/2024
 new Date(2024, 10, 25).toLocaleDateString("es-ES"); // 25/11/2024`,
       },
@@ -3200,7 +3334,12 @@ new Date(2024, 10, 25).toLocaleDateString("es-ES"); // 25/11/2024`,
       ],
       [
         "¿Qué opción muestra la fecha en estilo completo?",
-        ["{ dateStyle: 'full' }", "{ style: 'full' }", "{ full: true }", "{ format: 'full' }"],
+        [
+          "{ dateStyle: 'full' }",
+          "{ style: 'full' }",
+          "{ full: true }",
+          "{ format: 'full' }",
+        ],
         0,
       ],
       [
@@ -3337,22 +3476,26 @@ console.log(
     ],
     errores: [
       {
-        texto: "**No especificar el locale:** el formato puede variar según la configuración del sistema.",
+        texto:
+          "**No especificar el locale:** el formato puede variar según la configuración del sistema.",
         code: `date.toLocaleTimeString();        // depende del sistema
 date.toLocaleTimeString("es-ES"); // predecible`,
       },
       {
-        texto: "**Confundirlo con `toLocaleString()`:** el primero solo muestra la hora; el segundo, fecha y hora.",
+        texto:
+          "**Confundirlo con `toLocaleString()`:** el primero solo muestra la hora; el segundo, fecha y hora.",
         code: `date.toLocaleTimeString(); // "15:30:45"
 date.toLocaleString();     // "25/12/2024, 15:30:45"`,
       },
       {
-        texto: "**Asumir siempre el formato de 12 horas:** depende del locale y de las opciones.",
+        texto:
+          "**Asumir siempre el formato de 12 horas:** depende del locale y de las opciones.",
         code: `date.toLocaleTimeString("en-US"); // "3:30:45 PM"
 date.toLocaleTimeString("es-ES"); // "15:30:45"`,
       },
       {
-        texto: "**No manejar zonas horarias:** por defecto las horas se convierten a la zona local.",
+        texto:
+          "**No manejar zonas horarias:** por defecto las horas se convierten a la zona local.",
         code: `date.toLocaleTimeString("es-ES", { timeZone: "UTC" });
 date.toLocaleTimeString("es-ES", { timeZone: "Asia/Tokyo" });`,
       },

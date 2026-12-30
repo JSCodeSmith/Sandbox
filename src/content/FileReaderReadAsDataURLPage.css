@@ -1,0 +1,133 @@
+/* =========================================================
+   Estilos específicos para FileReaderReadAsDataURLPage
+   (Complementa ArrayPopPage.css / ArrayForEachPage.css)
+   ========================================================= */
+
+.du-eval-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 10px;
+  border: 1px solid #3f3f46;
+  background: #141417;
+  margin-top: 10px;
+}
+
+.du-value-display {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.du-value-raw {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.du-value-type {
+  font-size: 12px;
+  color: #a1a1aa;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+.du-checks-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.du-check-pill {
+  flex: 1;
+  min-width: 145px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #3f3f46;
+  background: #141417;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+
+.du-check-pill.pass {
+  border-color: #4ade80;
+  background: rgba(74, 222, 128, 0.08);
+}
+
+.du-check-pill.warn {
+  border-color: #fbbf24;
+  background: rgba(251, 191, 36, 0.08);
+}
+
+.du-check-pill.info {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.du-check-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #a1a1aa;
+  font-weight: 700;
+}
+
+.du-check-val {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.du-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.du-preview-box {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #27272a;
+  background: #111114;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 12px;
+  color: #e4e4e7;
+  word-break: break-all;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.du-img-preview {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.du-img-preview img {
+  max-height: 76px;
+  max-width: 140px;
+  border-radius: 6px;
+  border: 1px solid #3f3f46;
+  background: #18181b;
+}
+
+.state-badge.du-loading {
+  color: #fbbf24;
+}
+
+.state-badge.du-done {
+  color: #4ade80;
+}

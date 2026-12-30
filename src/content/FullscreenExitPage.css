@@ -1,0 +1,117 @@
+/* =========================================================
+   Estilos específicos para FullscreenExitPage
+   (Complementa ArrayPopPage.css / ArrayForEachPage.css)
+   ========================================================= */
+
+.fe-exit-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 10px;
+  border: 1px solid #3f3f46;
+  background: #141417;
+  margin-top: 10px;
+}
+
+.fe-exit-display {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fe-exit-raw {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.fe-exit-type {
+  font-size: 12px;
+  color: #a1a1aa;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+.fe-exit-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.fe-exit-pill {
+  flex: 1;
+  min-width: 145px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #3f3f46;
+  background: #141417;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+
+.fe-exit-pill.pass {
+  border-color: #4ade80;
+  background: rgba(74, 222, 128, 0.08);
+}
+
+.fe-exit-pill.warn {
+  border-color: #fbbf24;
+  background: rgba(251, 191, 36, 0.08);
+}
+
+.fe-exit-pill.info {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.fe-exit-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #a1a1aa;
+  font-weight: 700;
+}
+
+.fe-exit-val {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.fe-exit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.fe-exit-stage {
+  margin-top: 12px;
+  padding: 16px;
+  border-radius: 10px;
+  border: 1px dashed #52525b;
+  background: #111114;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.state-badge.fe-ok {
+  color: #4ade80;
+}
+
+.state-badge.fe-warn {
+  color: #fbbf24;
+}

@@ -101,6 +101,222 @@ export const knowledge = [
             description: "El lenguaje de la web.",
             children: [
               {
+                id: "numeros",
+                emoji: "🔢",
+                title: "Números",
+                description:
+                  "Tipos numéricos, validación, precisión y métodos de Number.",
+                children: [
+                  {
+                    id: "number-isinteger",
+                    emoji: "🎯",
+                    title: "Number.isInteger()",
+                    description:
+                      "Determina si el valor pasado es un número entero (sin parte fraccionaria y sin coerción de tipos).",
+                  },
+                  {
+                    id: "number-issafeinteger",
+                    emoji: "🛡️",
+                    title: "Number.isSafeInteger()",
+                    description:
+                      "Determina si el valor es un entero seguro dentro del rango [-2^53 + 1, 2^53 - 1] sin coerción de tipos.",
+                  },
+                  {
+                    id: "number-isfinite",
+                    emoji: "📏",
+                    title: "Number.isFinite()",
+                    description:
+                      "Determina si el valor pasado es un número finito (de tipo number y distinto de NaN, Infinity y -Infinity) sin coerción.",
+                  },
+                  {
+                    id: "number-isnan",
+                    emoji: "🚫",
+                    title: "Number.isNaN()",
+                    description:
+                      "Determina de forma estricta (sin coerción de tipos) si el valor pasado es NaN y de tipo number.",
+                  },
+                  {
+                    id: "number-parseint",
+                    emoji: "✂️",
+                    title: "Number.parseInt()",
+                    description:
+                      "Analiza una cadena y devuelve un entero de la base (radix) especificada, truncando decimales y caracteres no válidos.",
+                  },
+                  {
+                    id: "number-parsefloat",
+                    emoji: "💧",
+                    title: "Number.parseFloat()",
+                    description:
+                      "Analiza una cadena y devuelve un número de punto flotante (decimal) en base 10, o NaN si no empieza con un número válido.",
+                  },
+                  {
+                    id: "number-tofixed",
+                    emoji: "💲",
+                    title: "Number.prototype.toFixed()",
+                    description:
+                      "Formatea un número usando notación de punto fijo con una cantidad exacta de decimales y devuelve un string.",
+                  },
+                ],
+              },
+
+              {
+                id: "json",
+                emoji: "🧾",
+                title: "JSON",
+                description: "Serialización y parseo de datos en formato JSON.",
+                children: [
+                  {
+                    id: "json-stringify",
+                    emoji: "📤",
+                    title: "JSON.stringify()",
+                    description:
+                      "Convierte un valor de JavaScript en una cadena JSON, admitiendo replacer y espaciado (space).",
+                  },
+                  {
+                    id: "json-parse",
+                    emoji: "📥",
+                    title: "JSON.parse()",
+                    description:
+                      "Analiza una cadena con formato JSON y construye el valor o estructura de JavaScript correspondiente, admitiendo reviver.",
+                  },
+                ],
+              },
+
+              {
+                id: "fullscreen-api",
+                emoji: "🖥️",
+                title: "Fullscreen API",
+                description:
+                  "Control de modo pantalla completa sobre elementos del DOM, eventos y permisos.",
+                children: [
+                  {
+                    id: "fullscreen-request",
+                    emoji: "⛶",
+                    title: "requestFullscreen()",
+                    description:
+                      "Solicita de forma asíncrona mostrar un elemento en modo pantalla completa y devuelve una Promise.",
+                  },
+                  {
+                    id: "fullscreen-exit",
+                    emoji: "🗗",
+                    title: "exitFullscreen()",
+                    description:
+                      "Solicita de forma asíncrona salir del modo pantalla completa y volver a la vista de ventana.",
+                  },
+                ],
+              },
+
+              {
+                id: "temporizadores",
+                emoji: "⏱️",
+                title: "Temporizadores",
+                description:
+                  "Programación diferida y periódica de tareas mediante el event loop de JavaScript.",
+                children: [
+                  {
+                    id: "timer-settimeout",
+                    emoji: "⏳",
+                    title: "setTimeout()",
+                    description:
+                      "Programa la ejecución de una función o fragmento de código una sola vez tras un retardo mínimo en milisegundos y devuelve un ID de temporizador.",
+                  },
+                  {
+                    id: "timer-cleartimeout",
+                    emoji: "🛑",
+                    title: "clearTimeout()",
+                    description:
+                      "Cancela un temporizador establecido previamente mediante setTimeout() usando su identificador.",
+                  },
+                  {
+                    id: "timer-setinterval",
+                    emoji: "🔁",
+                    title: "setInterval()",
+                    description:
+                      "Ejecuta repetidamente una función o fragmento de código con un retardo fijo mínimo entre cada llamada hasta que se detiene con clearInterval().",
+                  },
+                  {
+                    id: "timer-clearinterval",
+                    emoji: "⏹️",
+                    title: "clearInterval()",
+                    description:
+                      "Cancela un intervalo repetitivo establecido previamente mediante setInterval() usando su identificador.",
+                  },
+                ],
+              },
+
+              {
+                id: "filereader-api",
+                emoji: "📂",
+                title: "FileReader",
+                description:
+                  "Lectura asíncrona del contenido de objetos Blob y File en el navegador.",
+                children: [
+                  {
+                    id: "filereader-readastext",
+                    emoji: "📄",
+                    title: "FileReader.readAsText()",
+                    description:
+                      "Lee de forma asíncrona un Blob o File como cadena de texto usando la codificación indicada (por defecto UTF-8) y expone el resultado en reader.result.",
+                  },
+                  {
+                    id: "filereader-readasdataurl",
+                    emoji: "🖼️",
+                    title: "FileReader.readAsDataURL()",
+                    description:
+                      "Lee de forma asíncrona un Blob o File y expone su contenido como una URL de datos (data: URL codificada en Base64) en reader.result.",
+                  },
+                ],
+              },
+
+              {
+                id: "web-notifications-api",
+                emoji: "🔔",
+                title: "Web Notifications API",
+                description:
+                  "Consulta del estado de permisos y visualización de notificaciones del sistema desde la web.",
+                children: [
+                  {
+                    id: "notification-permission",
+                    emoji: "🔐",
+                    title: "Notification.permission",
+                    description:
+                      "Propiedad estática de solo lectura que indica el permiso actual del usuario para el origen ('default', 'granted' o 'denied').",
+                  },
+                  {
+                    id: "notification-requestpermission",
+                    emoji: "🙋",
+                    title: "Notification.requestPermission()",
+                    description:
+                      "Método estático que solicita permiso al usuario para mostrar notificaciones del origen actual y devuelve una Promise resuelta con el permiso elegido.",
+                  },
+                  {
+                    id: "notification-constructor",
+                    emoji: "🔔",
+                    title: "new Notification()",
+                    description:
+                      "Crea una instancia de notificación no persistente desde el contexto de navegación cuando el permiso del origen está concedido ('granted').",
+                  },
+                ],
+              },
+
+              {
+                id: "push-manager-api",
+                emoji: "📡",
+                title: "PushManager",
+                description:
+                  "Gestión de suscripciones push sobre el registro de un Service Worker en contextos seguros (HTTPS).",
+                children: [
+                  {
+                    id: "pushmanager-subscribe",
+                    emoji: "📬",
+                    title: "pushManager.subscribe()",
+                    description:
+                      "Suscribe el Service Worker a un servicio push y devuelve una Promise que resuelve en un objeto PushSubscription.",
+                  },
+                ],
+              },
+
+              {
                 id: "arrays",
                 emoji: "📚",
                 title: "Arrays",

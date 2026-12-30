@@ -22,9 +22,7 @@ import ArrayIsArrayPage from "./ArrayIsArrayPage";
 import ArrayWithPage from "./ArrayWithPage";
 import ArrayCopyWithinPage from "./ArrayCopyWithinPage";
 import ArrayReversePage from "./ArrayReversePage";
-
 import ArrayToReversedPage from "./ArrayToReversedPage";
-
 import ArrayFillPage from "./ArrayFillPage";
 import ArrayFromPage from "./ArrayFromPage";
 import ArrayFlatPage from "./ArrayFlatPage";
@@ -79,6 +77,34 @@ import StringNormalizePage from "./StringNormalizePage";
 import StringLocaleComparePage from "./StringLocaleComparePage";
 import StringLengthPage from "./StringLengthPage";
 
+import NumberIsIntegerPage from "./NumberIsIntegerPage";
+import NumberIsSafeIntegerPage from "./NumberIsSafeIntegerPage";
+import NumberIsFinitePage from "./NumberIsFinitePage";
+import NumberIsNaNPage from "./NumberIsNaNPage";
+import NumberParseIntPage from "./NumberParseIntPage";
+import NumberParseFloatPage from "./NumberParseFloatPage";
+import NumberToFixedPage from "./NumberToFixedPage";
+
+import JsonStringifyPage from "./JsonStringifyPage";
+import JsonParsePage from "./JsonParsePage";
+
+import FullscreenRequestPage from "./FullscreenRequestPage";
+import FullscreenExitPage from "./FullscreenExitPage";
+
+import TimerSetTimeoutPage from "./TimerSetTimeoutPage";
+import TimerClearTimeoutPage from "./TimerClearTimeoutPage";
+import TimerSetIntervalPage from "./TimerSetIntervalPage";
+import TimerClearIntervalPage from "./TimerClearIntervalPage";
+
+import FileReaderReadAsTextPage from "./FileReaderReadAsTextPage";
+import FileReaderReadAsDataURLPage from "./FileReaderReadAsDataURLPage";
+
+import NotificationPermissionPage from "./NotificationPermissionPage";
+import NotificationRequestPermissionPage from "./NotificationRequestPermissionPage";
+import NotificationConstructorPage from "./NotificationConstructorPage";
+
+import PushManagerSubscribePage from "./PushManagerSubscribePage";
+
 export const contentPages = {
   "array-push": ArrayPushPage,
   "array-pop": ArrayPopPage,
@@ -122,7 +148,6 @@ export const contentPages = {
   "array-values": ArrayValuesPage,
 
   // Cadena de String o de Texto:
-
   "string-startswith": StringStartsWithPage,
   "string-endswith": StringEndsWithPage,
   "string-includes": StringIncludesPage,
@@ -160,4 +185,32 @@ export const contentPages = {
   "string-normalize": StringNormalizePage,
   "string-localecompare": StringLocaleComparePage,
   "string-length": StringLengthPage,
+
+  "number-isinteger": NumberIsIntegerPage,
+  "number-issafeinteger": NumberIsSafeIntegerPage,
+  "number-isfinite": NumberIsFinitePage,
+  "number-isnan": NumberIsNaNPage,
+  "number-parseint": NumberParseIntPage,
+  "number-parsefloat": NumberParseFloatPage,
+  "number-tofixed": NumberToFixedPage,
+
+  "json-stringify": JsonStringifyPage,
+  "json-parse": JsonParsePage,
+
+  "fullscreen-request": FullscreenRequestPage,
+  "fullscreen-exit": FullscreenExitPage,
+
+  "timer-settimeout": TimerSetTimeoutPage,
+  "timer-cleartimeout": TimerClearTimeoutPage,
+  "timer-setinterval": TimerSetIntervalPage,
+  "timer-clearinterval": TimerClearIntervalPage,
+
+  "filereader-readastext": FileReaderReadAsTextPage,
+  "filereader-readasdataurl": FileReaderReadAsDataURLPage,
+
+  "notification-permission": NotificationPermissionPage,
+  "notification-requestpermission": NotificationRequestPermissionPage,
+  "notification-constructor": NotificationConstructorPage,
+
+  "pushmanager-subscribe": PushManagerSubscribePage,
 };
