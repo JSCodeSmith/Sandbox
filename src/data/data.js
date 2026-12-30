@@ -708,30 +708,535 @@ export const knowledge = [
       },
     ],
   },
+
   {
     id: "negocios",
     emoji: "📈",
     title: "Negocios",
-    description: "Estrategia, operaciones y gestión de equipos.",
+    description:
+      "Estrategia, emprendimiento, operaciones, tecnología y gestión empresarial.",
     children: [
+      // 1. ESTRATEGIA EMPRESARIAL
       {
         id: "estrategia",
         emoji: "♟️",
-        title: "Estrategia",
-        description: "Modelos de negocio y ventaja competitiva.",
+        title: "Estrategia Empresarial",
+        description: "Análisis estratégico, competitividad y planificación.",
+        children: [
+          {
+            id: "ventaja-competitiva",
+            emoji: "🏆",
+            title: "Ventaja Competitiva",
+          },
+          {
+            id: "estrategias-porter",
+            emoji: "📊",
+            title: "Estrategias Genéricas de Michael Porter",
+          },
+          {
+            id: "diferenciacion-mercado",
+            emoji: "🎯",
+            title: "Diferenciación del Mercado",
+          },
+          { id: "rbv", emoji: "🧩", title: "RBV · Visión Basada en Recursos" },
+          { id: "vrio", emoji: "🔍", title: "Marco VRIO" },
+          {
+            id: "recursos-estrategicos",
+            emoji: "💎",
+            title: "Recursos Estratégicos",
+          },
+          { id: "foda", emoji: "📋", title: "FODA (SWOT)" },
+          { id: "pestel", emoji: "🌍", title: "PESTEL" },
+          { id: "septe", emoji: "🌐", title: "Análisis SEPTE" },
+          { id: "porter-5", emoji: "⚖️", title: "Las 5 Fuerzas de Porter" },
+          { id: "mckinsey-7s", emoji: "🏢", title: "McKinsey 7S" },
+          {
+            id: "balanced-scorecard",
+            emoji: "📈",
+            title: "Balanced Scorecard",
+          },
+          { id: "bcg", emoji: "📊", title: "Matriz BCG" },
+          { id: "benchmarking", emoji: "🔬", title: "Benchmarking" },
+          {
+            id: "environmental-scanning",
+            emoji: "🌎",
+            title: "Environmental Scanning",
+          },
+          {
+            id: "océano-azul",
+            emoji: "🌊",
+            title: "Estrategia del Océano Azul",
+          },
+          { id: "errc", emoji: "🧮", title: "Marco ERRC" },
+          {
+            id: "ap0",
+            emoji: "🎯",
+            title: "Administración por Objetivos (APO)",
+          },
+          { id: "objetivos-smart", emoji: "📌", title: "SMART" },
+          { id: "okr", emoji: "🎯", title: "OKR" },
+          { id: "kpis", emoji: "📊", title: "KPIs" },
+          { id: "vuca", emoji: "🌪️", title: "VUCA" },
+          { id: "bani", emoji: "🌪️", title: "BANI" },
+        ],
       },
+
+      // 2. EMPRENDIMIENTO E INNOVACIÓN
+      {
+        id: "emprendimiento-innovacion",
+        emoji: "🚀",
+        title: "Emprendimiento e Innovación",
+        description:
+          "Creación, validación y crecimiento de empresas e innovaciones.",
+        children: [
+          { id: "startup", emoji: "🚀", title: "Startup (Empresa Emergente)" },
+          { id: "scaleup", emoji: "📈", title: "Scaleup" },
+          { id: "unicornio", emoji: "🦄", title: "Unicornio Empresarial" },
+          { id: "business-angel", emoji: "👼", title: "Business Angel" },
+          { id: "venture-capital", emoji: "💰", title: "Venture Capital (VC)" },
+          {
+            id: "ebt",
+            emoji: "🧪",
+            title: "Empresa de Base Tecnológica (EBT)",
+          },
+          { id: "pitch", emoji: "🎤", title: "Pitch" },
+          {
+            id: "product-market-fit",
+            emoji: "🎯",
+            title: "Product-Market Fit",
+          },
+          { id: "mvp", emoji: "🧩", title: "Producto Mínimo Viable (MVP)" },
+          { id: "mvp-humo", emoji: "💨", title: "MVP de Humo" },
+          { id: "mvp-mago-oz", emoji: "🎩", title: "MVP Mago de Oz" },
+          { id: "mvp-conserje", emoji: "🤝", title: "MVP Conserje" },
+          { id: "lean-startup", emoji: "🔄", title: "Lean Startup" },
+          { id: "design-thinking", emoji: "🎨", title: "Design Thinking" },
+          {
+            id: "innovacion-incremental",
+            emoji: "📶",
+            title: "Innovación Incremental",
+          },
+          {
+            id: "innovacion-radical",
+            emoji: "💡",
+            title: "Innovación Radical",
+          },
+          {
+            id: "innovacion-tecnologica",
+            emoji: "⚡",
+            title: "Innovación Tecnológica",
+          },
+          {
+            id: "innovacion-disruptiva",
+            emoji: "💥",
+            title:
+              "La Teoría de la Innovación Disruptiva (Clayton Christensen)",
+          },
+          { id: "curva-s", emoji: "📈", title: "Curva S de la Tecnología" },
+          {
+            id: "ciclo-vida-producto",
+            emoji: "🔄",
+            title: "Ciclo de Vida del Producto",
+          },
+          { id: "growth-hacking", emoji: "🚀", title: "Growth Hacking" },
+          {
+            id: "blitzscaling",
+            emoji: "⚡",
+            title: "Blitzscaling (Escalado Relámpago) Empresarial",
+          },
+        ],
+      },
+
+      // 3. MODELOS DE NEGOCIO
+      {
+        id: "modelos-negocio",
+        emoji: "💼",
+        title: "Modelos de Negocio",
+        description:
+          "Diseño de propuestas de valor, ingresos y relaciones comerciales.",
+        children: [
+          { id: "modelo-negocio", emoji: "💼", title: "Modelo de Negocio" },
+          {
+            id: "modelo-negocio-digital",
+            emoji: "🌐",
+            title: "Modelo de Negocio Digital",
+          },
+          {
+            id: "business-model-canvas",
+            emoji: "🧩",
+            title: "Business Model Canvas",
+          },
+          { id: "propuesta-valor", emoji: "💎", title: "Propuesta de Valor" },
+          {
+            id: "value-proposition-canvas",
+            emoji: "🎯",
+            title: "Value Proposition Canvas",
+          },
+          { id: "plan-negocio", emoji: "📑", title: "Plan de Negocio" },
+          { id: "b2b", emoji: "🏢", title: "B2B" },
+          { id: "b2c", emoji: "🛍️", title: "B2C" },
+          { id: "b2b2c", emoji: "🔗", title: "B2B2C" },
+          { id: "saas-b2b", emoji: "☁️", title: "SaaS B2B" },
+          { id: "saas-b2c", emoji: "☁️", title: "SaaS B2C" },
+          {
+            id: "suscripcion",
+            emoji: "🔁",
+            title: "Modelo de Negocio por Suscripción",
+          },
+          { id: "freemium", emoji: "🆓", title: "Modelo de Negocio Freemium" },
+          {
+            id: "plataformas-multilaterales",
+            emoji: "🔀",
+            title: "Plataformas Multilaterales (MSPs)",
+          },
+          { id: "marketplace", emoji: "🏬", title: "Modelos de Marketplace" },
+          {
+            id: "economia-plataformas",
+            emoji: "🌐",
+            title: "Economía de Plataformas",
+          },
+          {
+            id: "cloud-business",
+            emoji: "☁️",
+            title: "Modelo de Negocio Cloud-Enabled / Cloud-First",
+          },
+          { id: "winner-takes-most", emoji: "🥇", title: "Winner-Takes-Most" },
+          {
+            id: "network-effects",
+            emoji: "🔗",
+            title: "Efectos de Red (Network Effects) Empresarial",
+          },
+          { id: "economias-escala", emoji: "📉", title: "Economías de Escala" },
+          { id: "escalabilidad", emoji: "📈", title: "Escalabilidad" },
+          {
+            id: "customer-experience",
+            emoji: "❤️",
+            title: "Customer Experience (CX)",
+          },
+          { id: "ecommerce", emoji: "🛒", title: "E-commerce" },
+          {
+            id: "ecommerce-platforms",
+            emoji: "🏪",
+            title: "E-commerce Platforms",
+          },
+        ],
+      },
+
+      // 4. OPERACIONES Y PROCESOS
       {
         id: "operaciones",
         emoji: "⚙️",
-        title: "Operaciones",
-        description: "Procesos y eficiencia.",
+        title: "Operaciones y Procesos",
+        description:
+          "Diseño, gestión, control y optimización de procesos empresariales.",
         children: [
+          {
+            id: "proceso-administrativo",
+            emoji: "📋",
+            title: "Proceso Administrativo",
+          },
+          {
+            id: "bpm",
+            emoji: "🔄",
+            title: "BPM · Business Process Management",
+            description:
+              "Disciplina de gestión, análisis, diseño y mejora continua de procesos.",
+          },
           {
             id: "bpmn-proceso",
             emoji: "🧭",
             title: "BPMN 2.0 · Procesos",
             description:
-              "Modelado de procesos de negocio, símbolos, flujos, casos de uso y laboratorio interactivo.",
+              "Estándar de modelado visual, símbolos, diagramas, flujos y simulación de procesos.",
+          },
+          {
+            id: "bpms",
+            emoji: "🖥️",
+            title: "BPMS",
+            description:
+              "Plataformas de software para diseñar, ejecutar, automatizar y supervisar procesos empresariales.",
+          },
+          {
+            id: "cadena-valor",
+            emoji: "🔗",
+            title: "Cadena de Valor (Value Chain)",
+          },
+          { id: "vsm", emoji: "🗺️", title: "Value Stream Mapping (VSM)" },
+          { id: "lean-management", emoji: "♻️", title: "Lean Management" },
+          {
+            id: "lean-manufacturing",
+            emoji: "🏭",
+            title: "Lean Manufacturing",
+          },
+          {
+            id: "muda",
+            emoji: "🗑️",
+            title: "Los 7 Tipos de Desperdicios (MUDA)",
+          },
+          { id: "kaizen", emoji: "🔧", title: "Kaizen" },
+          { id: "jit", emoji: "⏱️", title: "Justo a Tiempo (JIT)" },
+          { id: "kanban", emoji: "📌", title: "Kanban" },
+          { id: "toc", emoji: "🚧", title: "Teoría de Restricciones (TOC)" },
+          {
+            id: "bottleneck",
+            emoji: "🏭",
+            title: "Cuello de Botella (Bottleneck)",
+          },
+          { id: "va", emoji: "➕", title: "VA · Valor Agregado" },
+          {
+            id: "nva",
+            emoji: "➖",
+            title: "NVA · Actividades Sin Valor Agregado",
+          },
+          {
+            id: "nnva",
+            emoji: "⚙️",
+            title: "NNVA · Actividades Necesarias Sin Valor Agregado",
+          },
+          { id: "pdca", emoji: "🔄", title: "Ciclo PDCA" },
+          { id: "outsourcing", emoji: "🤝", title: "Outsourcing" },
+          {
+            id: "soporte-itsm",
+            emoji: "🎧",
+            title: "Proceso de Atención al Cliente (Soporte ITSM)",
+          },
+          { id: "rpa", emoji: "🤖", title: "RPA · Robotic Process Automation" },
+          { id: "pos", emoji: "🧾", title: "Sistema POS · Punto de Venta" },
+          {
+            id: "sdlc",
+            emoji: "💻",
+            title: "SDLC · Ciclo de Vida del Desarrollo de Software",
+          },
+        ],
+      },
+
+      // 5. ORGANIZACIÓN Y LIDERAZGO
+      {
+        id: "organizacion-liderazgo",
+        emoji: "🏢",
+        title: "Organización y Liderazgo",
+        description:
+          "Estructuras organizacionales, personas, cultura y dirección.",
+        children: [
+          {
+            id: "cultura-organizacional",
+            emoji: "🌱",
+            title: "Cultura Organizacional",
+          },
+          {
+            id: "teoria-sociotecnica",
+            emoji: "👥",
+            title: "Teoría Sociotécnica",
+          },
+          {
+            id: "etps",
+            emoji: "🧩",
+            title: "ETPS · Estrategia, Tecnología, Personas y Sistemas",
+          },
+          {
+            id: "estructura-funcional",
+            emoji: "🏢",
+            title: "Estructura Funcional",
+          },
+          {
+            id: "estructura-divisional",
+            emoji: "🏬",
+            title: "Estructura Divisional",
+          },
+          {
+            id: "estructura-matricial",
+            emoji: "🔀",
+            title: "Estructura Matricial",
+          },
+          {
+            id: "estructura-horizontal",
+            emoji: "↔️",
+            title: "Estructura Horizontal",
+          },
+          {
+            id: "estructura-holocratica",
+            emoji: "⭕",
+            title: "Estructura Holocrática",
+          },
+          { id: "organizacion-red", emoji: "🕸️", title: "Organización en Red" },
+          { id: "organigrama", emoji: "🌳", title: "Organigrama" },
+          {
+            id: "liderazgo-transaccional",
+            emoji: "🤝",
+            title: "Liderazgo Transaccional",
+          },
+          {
+            id: "liderazgo-transformacional",
+            emoji: "🚀",
+            title: "Liderazgo Transformacional",
+          },
+          {
+            id: "liderazgo-servicial",
+            emoji: "❤️",
+            title: "Liderazgo Servicial",
+          },
+          {
+            id: "agilidad-empresarial",
+            emoji: "⚡",
+            title: "Agilidad Empresarial",
+          },
+          {
+            id: "exO",
+            emoji: "🚀",
+            title: "Filosofía ExO · Organización Exponencial",
+          },
+        ],
+      },
+
+      // 6. TECNOLOGÍA EMPRESARIAL
+      {
+        id: "tecnologia-empresarial",
+        emoji: "💻",
+        title: "Tecnología Empresarial",
+        description:
+          "Tecnologías, sistemas y transformación digital de las empresas.",
+        children: [
+          {
+            id: "transformacion-digital",
+            emoji: "🔄",
+            title: "Transformación Digital",
+          },
+          {
+            id: "transformacion-transfronteriza",
+            emoji: "🌍",
+            title: "Transformación Digital Transfronteriza",
+          },
+          {
+            id: "escalabilidad-operativa-digital",
+            emoji: "📈",
+            title: "Escalabilidad Operativa Digital",
+          },
+          { id: "digital-first", emoji: "📱", title: "Digital First" },
+          { id: "industria-4", emoji: "🏭", title: "Industria 4.0" },
+          {
+            id: "tech-companies",
+            emoji: "💻",
+            title: "Empresas Tecnológicas (Tech Companies)",
+          },
+          {
+            id: "enterprise-software",
+            emoji: "🖥️",
+            title: "Software Empresarial",
+          },
+          {
+            id: "business-ai",
+            emoji: "🤖",
+            title: "Business AI / Enterprise AI",
+          },
+          {
+            id: "business-automation",
+            emoji: "⚙️",
+            title: "Automatización Empresarial",
+          },
+          {
+            id: "erp",
+            emoji: "🗄️",
+            title: "ERP · Enterprise Resource Planning",
+          },
+          {
+            id: "crm",
+            emoji: "👥",
+            title: "CRM · Customer Relationship Management",
+          },
+          { id: "scm", emoji: "🚚", title: "SCM · Supply Chain Management" },
+          { id: "hcm", emoji: "🧑‍💼", title: "HCM · Human Capital Management" },
+          {
+            id: "plm",
+            emoji: "📦",
+            title: "PLM · Product Lifecycle Management",
+          },
+          { id: "cms", emoji: "📝", title: "CMS · Content Management System" },
+          { id: "fintech", emoji: "💳", title: "Fintech" },
+        ],
+      },
+
+      // 7. DATOS E INTELIGENCIA EMPRESARIAL
+      {
+        id: "datos-inteligencia",
+        emoji: "📊",
+        title: "Datos e Inteligencia Empresarial",
+        description:
+          "Gestión, transformación, análisis y utilización estratégica de datos.",
+        children: [
+          {
+            id: "business-intelligence",
+            emoji: "📊",
+            title: "BI · Business Intelligence",
+          },
+          {
+            id: "data-driven-decision",
+            emoji: "🧠",
+            title: "Data-Driven Decision Making",
+          },
+          {
+            id: "data-driven-culture",
+            emoji: "📈",
+            title: "Data-Driven Culture",
+          },
+          {
+            id: "data-driven-organization",
+            emoji: "🏢",
+            title: "Data-Driven Organization",
+          },
+          { id: "etl", emoji: "🔄", title: "ETL · Extract, Transform, Load" },
+          { id: "diwk", emoji: "🔺", title: "Pirámide DIKW" },
+        ],
+      },
+
+      // 8. ÉTICA Y RESPONSABILIDAD EMPRESARIAL
+      {
+        id: "etica-responsabilidad",
+        emoji: "⚖️",
+        title: "Ética y Responsabilidad Empresarial",
+        description:
+          "Principios éticos, obligaciones, cumplimiento y responsabilidad corporativa.",
+        children: [
+          { id: "etica-empresarial", emoji: "⚖️", title: "Ética Empresarial" },
+          { id: "deontologia", emoji: "📜", title: "Deontología Empresarial" },
+          { id: "compliance", emoji: "🛡️", title: "Compliance" },
+          {
+            id: "rse",
+            emoji: "🌱",
+            title: "Responsabilidad Social Empresarial (RSE)",
+          },
+          {
+            id: "cdr",
+            emoji: "🔐",
+            title: "Responsabilidad Digital Corporativa (CDR)",
+          },
+          { id: "gdpr", emoji: "🔒", title: "GDPR" },
+          { id: "ansi", emoji: "📐", title: "Estándar ANSI" },
+        ],
+      },
+
+      // 9. ENTORNO EMPRESARIAL Y GLOBALIZACIÓN
+      {
+        id: "entorno-globalizacion",
+        emoji: "🌍",
+        title: "Entorno Empresarial y Globalización",
+        description:
+          "Mercados, tendencias, internacionalización y entorno económico.",
+        children: [
+          { id: "economia-digital", emoji: "💻", title: "Economía Digital" },
+          {
+            id: "globalizacion-digital",
+            emoji: "🌐",
+            title: "Globalización Digital",
+          },
+          {
+            id: "fronteras-digitales",
+            emoji: "🗺️",
+            title: "Fronteras Digitales",
+          },
+          {
+            id: "cadenas-valor-globales",
+            emoji: "🔗",
+            title: "Cadenas de Valor Globales",
           },
         ],
       },
@@ -757,23 +1262,94 @@ export const knowledge = [
       },
     ],
   },
+
   {
     id: "aritmetica-financiera",
     emoji: "🧮",
     title: "Aritmética Financiera",
-    description: "Interés, tasas y valor del dinero en el tiempo.",
+    description: "Interés, precios, costos, ganancias y rentabilidad.",
     children: [
       {
-        id: "interes-simple",
-        emoji: "📊",
-        title: "Interés simple",
-        description: "Fórmulas y aplicaciones.",
-      },
-      {
-        id: "interes-compuesto",
+        id: "matematica-financiera",
         emoji: "📈",
-        title: "Interés compuesto",
-        description: "Capitalización y tasas.",
+        title: "Matemática Financiera",
+        description: "Intereses y operaciones financieras.",
+        children: [
+          {
+            id: "interes-simple",
+            emoji: "📊",
+            title: "Interés Simple",
+          },
+          {
+            id: "interes-compuesto",
+            emoji: "📈",
+            title: "Interés Compuesto",
+          },
+        ],
+      },
+
+      {
+        id: "precios-operaciones",
+        emoji: "🏷️",
+        title: "Precios y Operaciones Comerciales",
+        description:
+          "Determinación de precios, descuentos y operaciones de venta.",
+        children: [
+          { id: "precio-lista", emoji: "🏷️", title: "Precio de Lista (PL)" },
+          { id: "precio-costo", emoji: "📦", title: "Precio de Costo (PC)" },
+          { id: "precio-venta", emoji: "💰", title: "Precio de Venta (PV)" },
+          { id: "ganancia", emoji: "📈", title: "Ganancia" },
+          { id: "perdida", emoji: "📉", title: "Pérdida" },
+          { id: "markup", emoji: "➕", title: "Markup (Margen de Recargo)" },
+          { id: "descuento-simple", emoji: "🏷️", title: "Descuento Simple" },
+          {
+            id: "descuentos-sucesivos",
+            emoji: "🔖",
+            title: "Descuentos Sucesivos",
+          },
+          {
+            id: "regla-tres-simple",
+            emoji: "🧮",
+            title: "Regla de Tres Simple",
+          },
+        ],
+      },
+
+      {
+        id: "costos-rentabilidad",
+        emoji: "💵",
+        title: "Costos y Rentabilidad",
+        description: "Análisis de costos, beneficios y márgenes empresariales.",
+        children: [
+          { id: "cogs", emoji: "📦", title: "Costo de Ventas (COGS)" },
+          { id: "ganancia-bruta", emoji: "💰", title: "Ganancia Bruta (GB)" },
+          { id: "ganancia-neta", emoji: "💵", title: "Ganancia Neta (GN)" },
+          { id: "margen-ganancia", emoji: "📊", title: "Margen de Ganancia" },
+          {
+            id: "margen-bruto",
+            emoji: "📈",
+            title: "Margen de Ganancia Bruto",
+          },
+          {
+            id: "margen-operativo",
+            emoji: "⚙️",
+            title: "Margen Operativo (EBIT)",
+          },
+          { id: "margen-neto", emoji: "💹", title: "Margen de Ganancia Neto" },
+          { id: "ebitda", emoji: "📊", title: "EBITDA" },
+        ],
+      },
+
+      {
+        id: "evaluacion-financiera",
+        emoji: "🎯",
+        title: "Evaluación Financiera",
+        description:
+          "Medición de inversiones y análisis de viabilidad económica.",
+        children: [
+          { id: "roi", emoji: "📈", title: "ROI (Retorno sobre la Inversión)" },
+          { id: "punto-equilibrio", emoji: "⚖️", title: "Punto de Equilibrio" },
+        ],
       },
     ],
   },
