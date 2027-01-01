@@ -1,0 +1,84 @@
+/* =========================================================
+   Estilos específicos para PromiseAllPage
+   (Complementa ArrayPopPage.css / ArrayForEachPage.css)
+   ========================================================= */
+
+.pa-tasks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.pa-task-card {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #3f3f46;
+  background: #141417;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pa-task-card.fulfilled {
+  border-color: #4ade80;
+  background: rgba(74, 222, 128, 0.08);
+}
+
+.pa-task-card.rejected {
+  border-color: #f87171;
+  background: rgba(248, 113, 113, 0.08);
+}
+
+.pa-task-card.pending {
+  border-color: #fbbf24;
+  background: rgba(251, 191, 36, 0.08);
+}
+
+.pa-task-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 11px;
+  color: #a1a1aa;
+}
+
+.pa-task-name {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.pa-task-val {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 12px;
+  color: #e4e4e7;
+}
+
+.pa-log-box {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #27272a;
+  background: #111114;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 12.5px;
+  color: #e4e4e7;
+  white-space: pre-wrap;
+  min-height: 44px;
+}
+
+.state-badge.pa-ok {
+  color: #4ade80;
+}
+
+.state-badge.pa-err {
+  color: #f87171;
+}
+
+.state-badge.pa-wait {
+  color: #fbbf24;
+}

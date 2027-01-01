@@ -104,6 +104,27 @@ import NotificationRequestPermissionPage from "./NotificationRequestPermissionPa
 import NotificationConstructorPage from "./NotificationConstructorPage";
 
 import PushManagerSubscribePage from "./PushManagerSubscribePage";
+import PromiseAllPage from "./PromiseAllPage";
+import PromiseAllSettledPage from "./PromiseAllSettledPage";
+import PromiseAnyPage from "./PromiseAnyPage";
+import PromiseResolvePage from "./PromiseResolvePage";
+
+import NavigatorSharePage from "./NavigatorSharePage";
+import NavigatorCanSharePage from "./NavigatorCanSharePage";
+import ClipboardWriteTextPage from "./ClipboardWriteTextPage";
+import NavigatorCookieEnabledPage from "./NavigatorCookieEnabledPage.jsx";
+
+import NewDatePage from "./NewDatePage";
+import DateNowPage from "./DateNowPage";
+
+import DateGetTimePage from "./DateGetTimePage";
+import DateGetFullYearPage from "./DateGetFullYearPage";
+import DateGetMonthPage from "./DateGetMonthPage";
+import DateGetDatePage from "./DateGetDatePage";
+import DateGetDayPage from "./DateGetDayPage";
+import DateGetHoursPage from "./DateGetHoursPage";
+import DateGetMinutesPage from "./DateGetMinutesPage";
+import DateGetSecondsPage from "./DateGetSecondsPage";
 
 export const contentPages = {
   "array-push": ArrayPushPage,
@@ -213,4 +234,25 @@ export const contentPages = {
   "notification-constructor": NotificationConstructorPage,
 
   "pushmanager-subscribe": PushManagerSubscribePage,
+
+  "promise-all": PromiseAllPage,
+  "promise-allsettled": PromiseAllSettledPage,
+  "promise-any": PromiseAnyPage,
+  "promise-resolve": PromiseResolvePage,
+  "navigator-share": NavigatorSharePage,
+  "navigator-can-share": NavigatorCanSharePage,
+
+  "clipboard-writetext": ClipboardWriteTextPage,
+  "navigator-cookie-enabled": NavigatorCookieEnabledPage,
+  // Fechas:
+  "new-date": NewDatePage,
+  "date-now": DateNowPage,
+  "date-gettime": DateGetTimePage,
+  "date-getfullyear": DateGetFullYearPage,
+  "date-getmonth": DateGetMonthPage,
+  "date-getdate": DateGetDatePage,
+  "date-getday": DateGetDayPage,
+  "date-gethours": DateGetHoursPage,
+  "date-getminutes": DateGetMinutesPage,
+  "date-getseconds": DateGetSecondsPage,
 };

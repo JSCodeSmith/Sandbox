@@ -229,7 +229,12 @@ history.back();`,
       {
         id: 3,
         pregunta: "¿A qué método equivale history.back()?",
-        opciones: ["history.go(1)", "history.go(0)", "history.go(-1)", "history.forward()"],
+        opciones: [
+          "history.go(1)",
+          "history.go(0)",
+          "history.go(-1)",
+          "history.forward()",
+        ],
         correcta: 2,
       },
       {
@@ -416,7 +421,12 @@ history.forward(); // Ya no hay adelante hacia /b`,
       {
         id: 2,
         pregunta: "¿A qué método equivale history.forward()?",
-        opciones: ["history.go(-1)", "history.go(0)", "history.go(1)", "history.back()"],
+        opciones: [
+          "history.go(-1)",
+          "history.go(0)",
+          "history.go(1)",
+          "history.back()",
+        ],
         correcta: 2,
       },
       {
@@ -438,7 +448,8 @@ history.forward(); // Ya no hay adelante hacia /b`,
       },
       {
         id: 5,
-        pregunta: "¿Qué pasa con la rama «adelante» al hacer pushState tras un back()?",
+        pregunta:
+          "¿Qué pasa con la rama «adelante» al hacer pushState tras un back()?",
         opciones: [
           "Se conserva",
           "Se duplica",
@@ -551,7 +562,7 @@ console.log("Esto corre ANTES de popstate");`,
     ],
 
     errores: [
-      "**Pasar un string:** se convierte a número (`\"2\"` → `2`).",
+      '**Pasar un string:** se convierte a número (`"2"` → `2`).',
       "**Pasar decimales:** se truncan (`1.9` → `1`).",
       "**Esperar que devuelva algo:** devuelve `undefined`.",
       "**Asumir que es síncrono:** la navegación es asíncrona.",
@@ -627,13 +638,23 @@ console.log("Esto corre ANTES de popstate");`,
       {
         id: 4,
         pregunta: "¿A qué equivale history.go(1)?",
-        opciones: ["history.back()", "history.forward()", "history.go(0)", "location.reload()"],
+        opciones: [
+          "history.back()",
+          "history.forward()",
+          "history.go(0)",
+          "location.reload()",
+        ],
         correcta: 1,
       },
       {
         id: 5,
         pregunta: "¿Qué devuelve history.go(n)?",
-        opciones: ["La nueva URL", "El número de pasos", "undefined", "Una promesa"],
+        opciones: [
+          "La nueva URL",
+          "El número de pasos",
+          "undefined",
+          "Una promesa",
+        ],
         correcta: 2,
       },
     ],
@@ -841,7 +862,12 @@ window.addEventListener("popstate", (e) => {
       {
         id: 3,
         pregunta: "¿Qué ocurre si la URL es de otro origen?",
-        opciones: ["Se ignora", "Lanza SecurityError", "Lanza TypeError", "Se abre en otra pestaña"],
+        opciones: [
+          "Se ignora",
+          "Lanza SecurityError",
+          "Lanza TypeError",
+          "Se abre en otra pestaña",
+        ],
         correcta: 1,
       },
       {
@@ -1030,7 +1056,12 @@ history.replaceState({}, "", destino);
       {
         id: 2,
         pregunta: "¿Aumenta history.length al usar replaceState()?",
-        opciones: ["Sí, siempre", "No", "Solo con URL absoluta", "Solo en Chrome"],
+        opciones: [
+          "Sí, siempre",
+          "No",
+          "Solo con URL absoluta",
+          "Solo en Chrome",
+        ],
         correcta: 1,
       },
       {

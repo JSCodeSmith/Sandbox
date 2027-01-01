@@ -315,6 +315,92 @@ export const knowledge = [
                   },
                 ],
               },
+              {
+                id: "promises-api",
+                emoji: "🤝",
+                title: "Promise",
+                description:
+                  "Coordinación y composición de operaciones asíncronas basadas en promesas en JavaScript.",
+                children: [
+                  {
+                    id: "promise-all",
+                    emoji: "📦",
+                    title: "Promise.all()",
+                    description:
+                      "Espera a que todas las promesas de un iterable se cumplan y devuelve un arreglo con sus valores; rechaza de inmediato si alguna falla.",
+                  },
+                  {
+                    id: "promise-allsettled",
+                    emoji: "📋",
+                    title: "Promise.allSettled()",
+                    description:
+                      "Espera a que todas las promesas de un iterable se liquiden (cumplan o rechacen) y devuelve un arreglo de objetos describiendo el resultado de cada una.",
+                  },
+                  {
+                    id: "promise-any",
+                    emoji: "⚡",
+                    title: "Promise.any()",
+                    description:
+                      "Resuelve en cuanto la primera promesa del iterable se cumple; solo rechaza con un AggregateError si todas las promesas son rechazadas.",
+                  },
+                  {
+                    id: "promise-resolve",
+                    emoji: "✅",
+                    title: "Promise.resolve()",
+                    description:
+                      "Devuelve un objeto Promise resuelto con un valor dado (o adopta el estado de una promesa o thenable pasado como argumento).",
+                  },
+                ],
+              },
+
+              {
+                id: "web-share-api",
+                emoji: "📤",
+                title: "Web Share API",
+                description:
+                  "Invocación del mecanismo nativo del dispositivo para compartir texto, URLs o archivos.",
+                children: [
+                  {
+                    id: "navigator-share",
+                    emoji: "🚀",
+                    title: "navigator.share()",
+                    description:
+                      "Abre el menú nativo de compartir del sistema operativo y devuelve una Promise que se resuelve al enviarse los datos.",
+                  },
+                  {
+                    id: "navigator-can-share",
+                    emoji: "✔️",
+                    title: "navigator.canShare()",
+                    description:
+                      "Comprueba si el objeto de datos especificado (especialmente archivos) puede compartirse de forma válida mediante navigator.share().",
+                  },
+
+                  {
+                    id: "navigator-cookie-enabled",
+                    emoji: "🔎",
+                    title: "navigator.cookieEnabled",
+                    description:
+                      "Propiedad booleana de solo lectura en Navigator que indica si las cookies están habilitadas en el navegador.",
+                  },
+                ],
+              },
+
+              {
+                id: "clipboard-api",
+                emoji: "📋",
+                title: "Clipboard API",
+                description:
+                  "Lectura y escritura de contenido en el portapapeles del sistema de forma asíncrona.",
+                children: [
+                  {
+                    id: "clipboard-writetext",
+                    emoji: "✍️",
+                    title: "navigator.clipboard.writeText()",
+                    description:
+                      "Escribe una cadena de texto en el portapapeles del sistema y devuelve una Promise que se resuelve al completarse.",
+                  },
+                ],
+              },
 
               {
                 id: "arrays",

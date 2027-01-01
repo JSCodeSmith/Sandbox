@@ -1,0 +1,84 @@
+/* =========================================================
+   Estilos específicos para PromiseAnyPage
+   (Complementa ArrayPopPage.css / ArrayForEachPage.css)
+   ========================================================= */
+
+.pany-tasks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.pany-task-card {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #3f3f46;
+  background: #141417;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pany-task-card.winner {
+  border-color: #4ade80;
+  background: rgba(74, 222, 128, 0.12);
+}
+
+.pany-task-card.rejected {
+  border-color: #f87171;
+  background: rgba(248, 113, 113, 0.08);
+}
+
+.pany-task-card.pending {
+  border-color: #fbbf24;
+  background: rgba(251, 191, 36, 0.08);
+}
+
+.pany-task-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 11px;
+  color: #a1a1aa;
+}
+
+.pany-task-name {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.pany-task-val {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 12px;
+  color: #e4e4e7;
+}
+
+.pany-log-box {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #27272a;
+  background: #111114;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 12.5px;
+  color: #e4e4e7;
+  white-space: pre-wrap;
+  min-height: 44px;
+}
+
+.state-badge.pany-ok {
+  color: #4ade80;
+}
+
+.state-badge.pany-err {
+  color: #f87171;
+}
+
+.state-badge.pany-wait {
+  color: #fbbf24;
+}
