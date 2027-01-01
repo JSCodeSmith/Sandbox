@@ -160,6 +160,14 @@ export const knowledge = [
               },
 
               {
+                id: "window-print",
+                emoji: "🖨️",
+                title: "window.print()",
+                description:
+                  "Abre el diálogo de impresión del navegador para imprimir la página actual o guardar como PDF. No recibe argumentos, suele bloquear el flujo hasta cerrar el cuadro (salvo en algunos Safari recientes) y requiere allow-modal si va dentro de un <iframe>.",
+              },
+
+              {
                 id: "json",
                 emoji: "🧾",
                 title: "JSON",
@@ -401,7 +409,141 @@ export const knowledge = [
                   },
                 ],
               },
-
+              {
+                id: "dates",
+                emoji: "📅",
+                title: "Fechas",
+                description:
+                  "Creación, lectura y manipulación de fechas y marcas de tiempo en JavaScript con Date.",
+                children: [
+                  {
+                    id: "new-date",
+                    emoji: "🕒",
+                    title: "new Date()",
+                    description:
+                      "Crea una instancia de Date que representa un instante en el tiempo (fecha actual, timestamp en ms, cadena o componentes).",
+                  },
+                  {
+                    id: "date-now",
+                    emoji: "⏱️",
+                    title: "Date.now()",
+                    description:
+                      "Método estático que devuelve el número de milisegundos transcurridos desde el 1 de enero de 1970 00:00:00 UTC.",
+                  },
+                  {
+                    id: "date-gettime",
+                    emoji: "🔢",
+                    title: "Date.prototype.getTime()",
+                    description:
+                      "Devuelve el valor numérico en milisegundos (timestamp) transcurridos desde el 1 de enero de 1970 00:00:00 UTC para la instancia de Date.",
+                  },
+                  {
+                    id: "date-getfullyear",
+                    emoji: "📆",
+                    title: "Date.prototype.getFullYear()",
+                    description:
+                      "Devuelve el año de cuatro dígitos (para años entre 1000 y 9999) de la fecha especificada según la hora local.",
+                  },
+                  {
+                    id: "date-getmonth",
+                    emoji: "🗓️",
+                    title: "Date.prototype.getMonth()",
+                    description:
+                      "Devuelve el mes de la fecha especificada según la hora local, como un valor basado en cero (0 = enero, 11 = diciembre).",
+                  },
+                  {
+                    id: "date-getdate",
+                    emoji: "📍",
+                    title: "Date.prototype.getDate()",
+                    description:
+                      "Devuelve el día del mes (1–31) de la fecha especificada según la hora local, o NaN si la fecha es inválida.",
+                  },
+                  {
+                    id: "date-getday",
+                    emoji: "🧭",
+                    title: "Date.prototype.getDay()",
+                    description:
+                      "Devuelve el día de la semana (0 = domingo, 6 = sábado) de la fecha especificada según la hora local, o NaN si es inválida.",
+                  },
+                  {
+                    id: "date-gethours",
+                    emoji: "⏰",
+                    title: "Date.prototype.getHours()",
+                    description:
+                      "Devuelve la hora (0–23) de la fecha especificada según la hora local, o NaN si la fecha es inválida.",
+                  },
+                  {
+                    id: "date-getminutes",
+                    emoji: "⏱️",
+                    title: "Date.prototype.getMinutes()",
+                    description:
+                      "Devuelve los minutos (0–59) de la fecha especificada según la hora local, o NaN si la fecha es inválida.",
+                  },
+                  {
+                    id: "date-getseconds",
+                    emoji: "⏲️",
+                    title: "Date.prototype.getSeconds()",
+                    description:
+                      "Devuelve los segundos (0–59) de la fecha especificada según la hora local, o NaN si la fecha es inválida.",
+                  },
+                  {
+                    id: "date-setfullyear",
+                    emoji: "🛠️",
+                    title: "Date.prototype.setFullYear()",
+                    description:
+                      "Cambia el año completo (y opcionalmente mes y día) de una fecha según la hora local, mutando la instancia y devolviendo el nuevo timestamp en ms.",
+                  },
+                  {
+                    id: "date-setdate",
+                    emoji: "📌",
+                    title: "Date.prototype.setDate()",
+                    description:
+                      "Cambia el día del mes de una fecha según la hora local, mutando la instancia y devolviendo el nuevo timestamp en ms (o NaN si es inválida).",
+                  },
+                  {
+                    id: "date-sethours",
+                    emoji: "🎚️",
+                    title: "Date.prototype.setHours()",
+                    description:
+                      "Establece las horas (y opcionalmente minutos, segundos y milisegundos) de una fecha según la hora local, mutando la instancia y devolviendo el nuevo timestamp en ms.",
+                  },
+                  {
+                    id: "date-setminutes",
+                    emoji: "⏳",
+                    title: "Date.prototype.setMinutes()",
+                    description:
+                      "Establece los minutos (y opcionalmente segundos y milisegundos) de una fecha según la hora local, mutando la instancia y devolviendo el nuevo timestamp en ms.",
+                  },
+                  {
+                    id: "date-toisostring",
+                    emoji: "🧾",
+                    title: "Date.prototype.toISOString()",
+                    description:
+                      "Devuelve una cadena en formato ISO 8601 simplificado en UTC (YYYY-MM-DDTHH:mm:ss.sssZ o ±YYYYYY-MM-DDTHH:mm:ss.sssZ), o lanza RangeError si la fecha es inválida.",
+                  },
+                  {
+                    id: "date-tolocalestring",
+                    emoji: "🌍",
+                    title: "Date.prototype.toLocaleString()",
+                    description:
+                      "Devuelve una cadena con la representación sensible a la configuración regional de la fecha y hora, aceptando locales y opciones de formato.",
+                  },
+                  {
+                    id: "date-tolocaledatestring",
+                    emoji: "🗓️",
+                    title: "Date.prototype.toLocaleDateString()",
+                    description:
+                      "Devuelve una cadena con la representación sensible a la configuración regional solo de la parte de la fecha de una instancia Date.",
+                  },
+                  {
+                    id: "date-tolocaletimestring",
+                    emoji: "🕒",
+                    title: "Date.prototype.toLocaleTimeString()",
+                    description:
+                      "Devuelve una cadena con la representación sensible a la configuración regional solo de la parte de la hora de una instancia Date.",
+                  },
+                ],
+              },
               {
                 id: "arrays",
                 emoji: "📚",
@@ -957,16 +1099,172 @@ export const knowledge = [
                 description: "Clave-valor, prototipos y clases.",
                 children: [
                   {
-                    id: "objetos-t1",
-                    emoji: "📄",
-                    title: "Tema 1 — Propiedades",
-                    description: "Acceso, asignación y delete.",
+                    id: "object-is",
+                    emoji: "⚖️",
+                    title: "Object.is()",
+                    description:
+                      "Determina si dos valores son el mismo valor sin coerción de tipos, distinguiendo +0 de -0 y tratando NaN como igual a NaN.",
                   },
                   {
-                    id: "objetos-t2",
-                    emoji: "📄",
-                    title: "Tema 2 — Destructuring",
-                    description: "Extracción y valores por defecto.",
+                    id: "object-hasown",
+                    emoji: "🔑",
+                    title: "Object.hasOwn()",
+                    description:
+                      "Devuelve true si el objeto tiene la propiedad indicada como propiedad propia (no heredada); seguro con Object.create(null).",
+                  },
+                  {
+                    id: "object-prototype-hasownproperty",
+                    emoji: "🛡️",
+                    title: "Object.prototype.hasOwnProperty()",
+                    description:
+                      "Devuelve true si el objeto tiene la propiedad como propiedad propia; puede fallar si el objeto no hereda de Object.prototype o sobrescribe hasOwnProperty.",
+                  },
+                  {
+                    id: "object-assign",
+                    emoji: "🧬",
+                    title: "Object.assign()",
+                    description:
+                      "Copia propiedades enumerables propias de uno o más objetos de origen a un objeto destino, mutándolo y devolviéndolo (copia superficial).",
+                  },
+                  {
+                    id: "object-create",
+                    emoji: "🏗️",
+                    title: "Object.create()",
+                    description:
+                      "Crea un nuevo objeto usando el prototipo especificado (o null) y descriptores opcionales, sin mutar el prototipo.",
+                  },
+                  {
+                    id: "new-object",
+                    emoji: "🧰",
+                    title: "new Object()",
+                    description:
+                      "Crea un objeto vacío si el argumento es null/undefined, devuelve el mismo objeto si ya es un objeto, o envuelve primitivos en su objeto correspondiente.",
+                  },
+                  {
+                    id: "object-keys",
+                    emoji: "🗝️",
+                    title: "Object.keys()",
+                    description:
+                      "Devuelve un arreglo con las claves string propias y enumerables de un objeto, sin mutarlo y excluyendo propiedades heredadas o Symbols.",
+                  },
+                  {
+                    id: "object-values",
+                    emoji: "💎",
+                    title: "Object.values()",
+                    description:
+                      "Devuelve un arreglo con los valores de las propiedades string propias y enumerables de un objeto, sin mutarlo y excluyendo heredadas, no enumerables o con clave Symbol.",
+                  },
+                  {
+                    id: "object-entries",
+                    emoji: "🗂️",
+                    title: "Object.entries()",
+                    description:
+                      "Devuelve un arreglo de pares [clave, valor] de las propiedades string propias y enumerables de un objeto, sin mutarlo y excluyendo heredadas, no enumerables o con clave Symbol.",
+                  },
+                  {
+                    id: "object-from-entries",
+                    emoji: "🧩",
+                    title: "Object.fromEntries()",
+                    description:
+                      "Crea y devuelve un nuevo objeto a partir de un iterable de pares [clave, valor] (como un Array o Map), sin mutar la entrada.",
+                  },
+                  {
+                    id: "object-group-by",
+                    emoji: "🧺",
+                    title: "Object.groupBy()",
+                    description:
+                      "Agrupa los elementos de un iterable en un objeto de prototipo nulo según la clave (string o Symbol) devuelta por callbackFn, sin mutar el iterable.",
+                  },
+                  {
+                    id: "object-freeze",
+                    emoji: "🧊",
+                    title: "Object.freeze()",
+                    description:
+                      "Congela superficialmente un objeto mutándolo en el lugar y devolviendo la misma referencia; impide agregar, borrar o reconfigurar propiedades propias (en strict mode, mutar lanza TypeError).",
+                  },
+                  {
+                    id: "object-seal",
+                    emoji: "🔒",
+                    title: "Object.seal()",
+                    description:
+                      "Sella superficialmente un objeto mutándolo en el lugar y devolviendo la misma referencia; impide agregar o borrar propiedades propias, pero permite modificar valores escribibles existentes.",
+                  },
+                  {
+                    id: "object-prevent-extensions",
+                    emoji: "🚧",
+                    title: "Object.preventExtensions()",
+                    description:
+                      "Evita que se agreguen nuevas propiedades a un objeto mutándolo en el lugar y devolviendo la misma referencia; permite borrar o modificar propiedades existentes configurables/escribibles.",
+                  },
+                  {
+                    id: "object-is-frozen",
+                    emoji: "❄️",
+                    title: "Object.isFrozen()",
+                    description:
+                      "Devuelve true si el objeto está congelado (no extensible y propiedades propias no configurables ni escribibles) o si en ES2015+ no es un objeto, sin mutarlo.",
+                  },
+                  {
+                    id: "object-is-sealed",
+                    emoji: "🔏",
+                    title: "Object.isSealed()",
+                    description:
+                      "Devuelve true si el objeto está sellado (no extensible y propiedades propias no configurables) o si en ES2015+ no es un objeto, sin mutarlo.",
+                  },
+                  {
+                    id: "object-is-extensible",
+                    emoji: "🔓",
+                    title: "Object.isExtensible()",
+                    description:
+                      "Devuelve true si se pueden agregar nuevas propiedades a un objeto o false si no es extensible (o si en ES2015+ no es un objeto), sin mutarlo.",
+                  },
+                  {
+                    id: "object-define-property",
+                    emoji: "🎛️",
+                    title: "Object.defineProperty()",
+                    description:
+                      "Define o modifica una propiedad directamente sobre un objeto mutándolo en el lugar y devolviendo la misma referencia; por defecto deja writable, enumerable y configurable en false.",
+                  },
+                  {
+                    id: "object-define-properties",
+                    emoji: "📚",
+                    title: "Object.defineProperties()",
+                    description:
+                      "Define o modifica múltiples propiedades directamente sobre un objeto según un mapa de descriptores, mutándolo en el lugar y devolviendo la misma referencia.",
+                  },
+                  {
+                    id: "object-get-own-property-descriptor",
+                    emoji: "🔎",
+                    title: "Object.getOwnPropertyDescriptor()",
+                    description:
+                      "Devuelve el descriptor de una propiedad propia de un objeto (de datos o de acceso) o undefined si no es propia; no muta el objeto.",
+                  },
+                  {
+                    id: "object-get-prototype-of",
+                    emoji: "🧬",
+                    title: "Object.getPrototypeOf()",
+                    description:
+                      "Devuelve el prototipo del objeto especificado (o null si no tiene prototipo), sin mutarlo; lanza TypeError si el argumento es null o undefined.",
+                  },
+                  {
+                    id: "object-set-prototype-of",
+                    emoji: "🔀",
+                    title: "Object.setPrototypeOf()",
+                    description:
+                      "Establece el prototipo de un objeto hacia otro objeto o null, mutándolo en el lugar y devolviendo la misma referencia; lanza TypeError si el prototipo no es objeto ni null o si obj no es extensible.",
+                  },
+                  {
+                    id: "object-prototype-valueof",
+                    emoji: "🔢",
+                    title: "Object.prototype.valueOf()",
+                    description:
+                      "Devuelve el valor primitivo del objeto receptor (o el mismo objeto si no lo sobrescribe); usado durante conversiones a primitivo en JavaScript.",
+                  },
+                  {
+                    id: "object-prototype-tostring",
+                    emoji: "🔤",
+                    title: "Object.prototype.toString()",
+                    description:
+                      "Devuelve una cadena que representa al objeto en el formato '[object Tipo]'; útil con .call() para inspeccionar etiquetas de tipo sin mutar el objeto.",
                   },
                 ],
               },

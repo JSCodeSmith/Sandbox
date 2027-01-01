@@ -126,6 +126,48 @@ import DateGetHoursPage from "./DateGetHoursPage";
 import DateGetMinutesPage from "./DateGetMinutesPage";
 import DateGetSecondsPage from "./DateGetSecondsPage";
 
+import DateSetFullYearPage from "./DateSetFullYearPage";
+import DateSetDatePage from "./DateSetDatePage";
+import DateSetHoursPage from "./DateSetHoursPage";
+import DateSetMinutesPage from "./DateSetMinutesPage";
+
+import DateToISOStringPage from "./DateToISOStringPage";
+import DateToLocaleStringPage from "./DateToLocaleStringPage";
+import DateToLocaleDateStringPage from "./DateToLocaleDateStringPage";
+import DateToLocaleTimeStringPage from "./DateToLocaleTimeStringPage.jsx";
+
+import WindowPrintPage from "./WindowPrintPage";
+
+import ObjectIsPage from "./ObjectIsPage";
+import ObjectHasOwnPage from "./ObjectHasOwnPage";
+import ObjectPrototypeHasOwnPropertyPage from "./ObjectPrototypeHasOwnPropertyPage";
+import ObjectAssignPage from "./ObjectAssignPage";
+import ObjectCreatePage from "./ObjectCreatePage";
+import NewObjectPage from "./NewObjectPage";
+
+import ObjectKeysPage from "./ObjectKeysPage";
+import ObjectValuesPage from "./ObjectValuesPage";
+import ObjectEntriesPage from "./ObjectEntriesPage";
+import ObjectFromEntriesPage from "./ObjectFromEntriesPage";
+import ObjectGroupByPage from "./ObjectGroupByPage";
+
+import ObjectFreezePage from "./ObjectFreezePage";
+import ObjectSealPage from "./ObjectSealPage";
+
+import ObjectPreventExtensionsPage from "./ObjectPreventExtensionsPage";
+import ObjectIsFrozenPage from "./ObjectIsFrozenPage";
+import ObjectIsSealedPage from "./ObjectIsSealedPage";
+import ObjectIsExtensiblePage from "./ObjectIsExtensiblePage";
+import ObjectDefinePropertyPage from "./ObjectDefinePropertyPage";
+
+import ObjectDefinePropertiesPage from "./ObjectDefinePropertiesPage";
+import ObjectGetOwnPropertyDescriptorPage from "./ObjectGetOwnPropertyDescriptorPage";
+
+import ObjectGetPrototypeOfPage from "./ObjectGetPrototypeOfPage";
+
+import ObjectSetPrototypeOfPage from "./ObjectSetPrototypeOfPage.jsx";
+import ObjectPrototypeValueOfPage from "./ObjectPrototypeValueOfPage";
+import ObjectPrototypeToStringPage from "./ObjectPrototypeToStringPage";
 export const contentPages = {
   "array-push": ArrayPushPage,
   "array-pop": ArrayPopPage,
@@ -255,4 +297,39 @@ export const contentPages = {
   "date-gethours": DateGetHoursPage,
   "date-getminutes": DateGetMinutesPage,
   "date-getseconds": DateGetSecondsPage,
+
+  "date-setfullyear": DateSetFullYearPage,
+  "date-setdate": DateSetDatePage,
+  "date-sethours": DateSetHoursPage,
+  "date-setminutes": DateSetMinutesPage,
+  "date-toisostring": DateToISOStringPage,
+  "date-tolocalestring": DateToLocaleStringPage,
+  "date-tolocaledatestring": DateToLocaleDateStringPage,
+  "date-tolocaletimestring": DateToLocaleTimeStringPage,
+
+  "window-print": WindowPrintPage,
+  "object-is": ObjectIsPage,
+  "object-hasown": ObjectHasOwnPage,
+  "object-prototype-hasownproperty": ObjectPrototypeHasOwnPropertyPage,
+  "object-assign": ObjectAssignPage,
+  "object-create": ObjectCreatePage,
+  "new-object": NewObjectPage,
+  "object-keys": ObjectKeysPage,
+  "object-values": ObjectValuesPage,
+  "object-entries": ObjectEntriesPage,
+  "object-from-entries": ObjectFromEntriesPage,
+  "object-group-by": ObjectGroupByPage,
+  "object-freeze": ObjectFreezePage,
+  "object-seal": ObjectSealPage,
+  "object-prevent-extensions": ObjectPreventExtensionsPage,
+  "object-is-frozen": ObjectIsFrozenPage,
+  "object-is-sealed": ObjectIsSealedPage,
+  "object-is-extensible": ObjectIsExtensiblePage,
+  "object-define-property": ObjectDefinePropertyPage,
+  "object-define-properties": ObjectDefinePropertiesPage,
+  "object-get-own-property-descriptor": ObjectGetOwnPropertyDescriptorPage,
+  "object-get-prototype-of": ObjectGetPrototypeOfPage,
+  "object-set-prototype-of": ObjectSetPrototypeOfPage,
+  "object-prototype-valueof": ObjectPrototypeValueOfPage,
+  "object-prototype-tostring": ObjectPrototypeToStringPage,
 };
